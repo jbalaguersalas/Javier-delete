@@ -551,7 +551,11 @@ Somewhere, right now, a Javier is pushing to `main` on a Friday. You can't stop 
 | 🛡 | **Protect a main branch** · 25 € | Keeps the project alive: hosting, domain, new jokes. |
 
 <p align="center">
-  <b>☕ Donations on Ko-fi open soon.</b> Meanwhile, the best support is a ⭐ on this repo and sharing it with your own Javier.
+  <a href="https://ko-fi.com/Shema0"><img src="https://img.shields.io/badge/☕_Support_on-Ko--fi-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support on Ko-fi"></a>
+</p>
+
+<p align="center">
+  Can't donate? A ⭐ on this repo and sharing it with your own Javier helps just as much.
 </p>
 
 > Donations are voluntary and don't unlock anything: everything here is and will stay free.

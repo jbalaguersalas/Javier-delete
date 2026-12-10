@@ -551,7 +551,11 @@ En algún lugar, ahora mismo, un Javier está haciendo push a `main` un viernes.
 | 🛡 | **Protege una rama main** · 25 € | Mantiene vivo el proyecto: alojamiento, dominio y chistes nuevos. |
 
 <p align="center">
-  <b>☕ Las donaciones en Ko-fi abren pronto.</b> Mientras tanto, el mejor apoyo es una ⭐ en este repo y compartirlo con tu propio Javier.
+  <a href="https://ko-fi.com/Shema0"><img src="https://img.shields.io/badge/☕_Apoya_en-Ko--fi-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Apoya en Ko-fi"></a>
+</p>
+
+<p align="center">
+  ¿No puedes donar? Una ⭐ en este repo y compartirlo con tu propio Javier ayuda igual.
 </p>
 
 > Las donaciones son voluntarias y no desbloquean nada: todo esto es y seguirá siendo gratis.

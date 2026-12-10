@@ -1,6 +1,6 @@
 // Donations. The ONLY place to set the Ko-fi user: write it between the quotes, e.g. "shema".
 // Donaciones. El ÚNICO sitio donde poner el usuario de Ko-fi: escríbelo entre las comillas, p. ej. "shema".
-export const KOFI_USER = "";
+export const KOFI_USER = "Shema0";
 
 /** Ko-fi page, or null while there is no user yet. / Página de Ko-fi, o null mientras no haya usuario. */
 export function kofiUrl(user = KOFI_USER) {
