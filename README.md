@@ -14,7 +14,7 @@
 ![works on](https://img.shields.io/badge/works%20on-my%20machine-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
-**[▶️ Live demo](https://jbalaguersalas.github.io/Javier-delete/demo/)** · **[🔥 The command](#-the-javier-command)** · **[🪦 The Last Push](#-the-last-push)** · **[🏅 Certificate](https://jbalaguersalas.github.io/Javier-delete/certificate/)** · **[🐛 Report a bug](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose)**
+**[▶️ Live demo](https://jbalaguersalas.github.io/Javier-delete/demo/)** · **[🔥 The command](#-the-javier-command)** · **[🪦 The Last Push](#-the-last-push)** · **[🎮 Game](https://jbalaguersalas.github.io/Javier-delete/game/)** · **[🏅 Certificate](https://jbalaguersalas.github.io/Javier-delete/certificate/)** · **[🐛 Report a bug](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose)**
 
 </div>
 
@@ -38,6 +38,7 @@
 - [The `javier` command](#-the-javier-command)
 - [Live demo: break a website with CSS](#-live-demo-break-a-website-with-css)
 - [Meanwhile, Javier...](#-meanwhile-javier)
+- [Game: Catch Javier](#-game-catch-javier)
 - [Certificate: I survived Javier](#-certificate-i-survived-javier)
 - [New Year's Resolutions 2027](#-new-years-resolutions-2027)
 - [Hall of Shame](#-hall-of-shame)
@@ -91,7 +92,8 @@ javier css page.html     # Create a "javierized" copy of any web page
 javier excuse            # Get a random excuse
 javier resolution        # Javier's New Year's resolutions
 javier bugs              # Random bug from the official catalogue
-javier last-push         # Relive "The Last Push", ending in a colour meltdown
+javier last-push         # Relive "The Last Push", ending in a colour meltdown (--calm: without it)
+javier blame [author]    # Analyse YOUR real git history: what's your "Javier level"?
 javier help              # Help
 ```
 
@@ -102,6 +104,38 @@ In action (`javier push` and `javier last-push`):
 </p>
 
 > 🛡️ `javier` is **harmless**: `push` is only a simulation and `css` always works on a **copy** (`page.javier.html`). Your original files are never touched. Javier would never be this careful.
+
+### 🕵️ `javier blame`: how Javier are you?
+
+Run it inside **any** git project. It reads the real history (read-only, it changes nothing) and calculates your **Javier level**:
+
+```text
+$ javier blame
+🕵️  javier blame · your-project
+
+Analysing 8 commits...
+
+   62%  ████████████░░░░░░░░  😴 Lazy messages ("fix", "final"...) (5)
+   25%  █████░░░░░░░░░░░░░░░  🍻 Friday from 17:00 (2)
+   25%  █████░░░░░░░░░░░░░░░  🌙 From 00:00 to 05:00 (2)
+   37%  ███████░░░░░░░░░░░░░  🏖️  Weekends (3)
+   12%  ██░░░░░░░░░░░░░░░░░░  ↩️  Reverts (1)
+
+🏆 Most repeated message: "fix" ×3
+📦 Biggest commit: 8bda7b8 "fix" (31 files)
+
+Javier level: 100%  ████████████████████
+💀 THE Javier. Hide the production keys.
+```
+
+| Level | Verdict |
+| --- | --- |
+| 0-14% | 🧘 Not a Javier. Your team is lucky. |
+| 15-34% | 🐣 Javier junior. It starts with one "fix". |
+| 35-59% | 🔥 Javier senior. Your tech lead knows your name. |
+| 60-100% | 💀 THE Javier. Hide the production keys. |
+
+Only one person? `javier blame "Javier"` filters by author. Share your score in the [Wall of Javiers](#-do-you-have-a-javier-too).
 
 ## 🎨 Live demo: break a website with CSS
 
@@ -162,6 +196,22 @@ While the website burns, **where is Javier?** The demo tells you live, and you c
 | 𝕏 | Javier tweeting _"Just shipped a small CSS fix 😎"_ while the whole internet asks _"Who pushed to main on a Friday?"_ |
 | ⚽ | A live match: **Javier FC vs Deadline United**. Goals, cards and a red card for the production server. |
 | 💬 | Slack, **muted until Monday**. Messages from the tech lead, QA and the CEO (_"Who is Javier?"_). Seen: never. The unread counter explodes when you break the website. |
+
+## 🎮 Game: Catch Javier
+
+Javier pops up on the production servers ready to push. **You have 30 seconds to stop him.**
+
+<p align="center">
+  <a href="https://jbalaguersalas.github.io/Javier-delete/game/"><b>👉 Play now 👈</b></a>
+</p>
+
+- 😈 **JAVIER** (red, solid border): hit him before he pushes. Each push he gets through damages production.
+- 🧪 **TEAM** (green, dashed border): **don't hit them**. They are writing tests. You lose points.
+- 🔥 **Combos:** catch several in a row for extra points.
+- ⏱️ It gets faster and faster. If production reaches **100% damage**, you lose: _500 Internal Server Error_.
+- 🏆 Your record is saved in your browser. Ranks: ☕ Intern · 🐣 Junior · 🛡️ Senior · 🏆 Javier hunter.
+
+Play with the mouse, by touch on mobile, or with the **numeric keypad** (7 8 9 = top row, 1 2 3 = bottom row).
 
 ## 🏅 Certificate: I survived Javier
 
@@ -356,7 +406,7 @@ Everyone has a Javier. Maybe you work with one. Maybe you **are** one. Share you
 
 1. Fork this repo (unlike Javier, don't push to `main`).
 2. Add a row to the **Wall of Javiers** table, in both `README.md` and `README.es.md` if you can.
-3. Open a pull request. Javier bot will review it in 0.3 seconds. A human will review it for real.
+3. Open a pull request. A human will review it (not Javier).
 
 You can also report what your Javier broke with the [**🐛 Javier bug** form](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose). Javier bot gives it a JAV-xxx number and answers with one of his excuses.
 
@@ -377,11 +427,13 @@ Rule: **never** push directly to `main`. We are not Javier.
 Plain HTML, CSS and JavaScript modules. No framework, no build step.
 
 ```text
-demo/          The demo: index.html + demo.css + js/ (main, meltdown, phone, content, utils)
+demo/          The demo: index.html + demo.css + js/ (main, meltdown, phone, content)
+shared/        Helpers used by every page (safe DOM, timers, safe storage)
 certificate/   The certificate: index.html + certificate.css + certificate.js + validation.js
+game/          The game: index.html + game.css + game.js (screen) + game-logic.js (rules, tested)
 bin/javier     The command (Bash)
 javier.css     The CSS that breaks any website
-tests/         Tests (node:test)
+tests/         Tests (node:test): game rules, validation, helpers and the bash CLI
 ```
 
 ```bash

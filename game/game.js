@@ -1,0 +1,269 @@
+// "Catch Javier": DOM, timers and effects. The rules live in game-logic.js (tested).
+// "Atrapa a Javier": DOM, temporizadores y efectos. Las reglas están en game-logic.js (con tests).
+import {
+  GAME_SECONDS,
+  HOLES,
+  MAX_DAMAGE,
+  catchJavier,
+  createGame,
+  hitResult,
+  hitTeammate,
+  holeForKey,
+  javierEscaped,
+  nextCharacter,
+  parseRecord,
+  rank,
+  showTime,
+  tick,
+} from "./game-logic.js";
+import { $, createScheduler, el, pick, safeStorage } from "../shared/utils.js";
+
+const RECORD_KEY = "jv-catch-record";
+const CAUGHT_VISIBLE_MS = 250;
+const FEED_LINES = 4;
+
+// Each character has a different face, tag and border, so colour is never the only cue.
+// Cada personaje tiene cara, etiqueta y borde distintos: el color nunca es la única pista.
+const CHARACTERS = {
+  javier: {
+    face: "😈",
+    tag: "JAVIER",
+    label: "Javier!",
+    lines: [
+      "git push --force",
+      "small fix 😎",
+      "!important",
+      "Friday deploy 🚀",
+      "rm -rf tests/",
+      "works on my machine",
+    ],
+  },
+  teammate: {
+    face: "🧪",
+    tag: "TEAM",
+    label: "teammate / compañero",
+    lines: ["Writing tests ✅", "Code review 👀", "Fixing Javier's bug", "Reading the docs 📚"],
+  },
+};
+const CAUGHT_LINES = [
+  "Caught! / ¡Pillado!",
+  "Blocked! / ¡Bloqueado!",
+  "PR rejected / PR rechazada",
+  "Not today / Hoy no",
+];
+
+const RANKS = {
+  legend: {
+    title: "🏆 Javier hunter / Cazador de Javieres",
+    text: "Production is safe. The team owes you a coffee. / Producción está a salvo. El equipo te debe un café.",
+  },
+  senior: { title: "🛡️ Senior reviewer", text: "Javier barely got through. / Javier casi no ha pasado." },
+  junior: {
+    title: "🐣 Junior reviewer",
+    text: "Some pushes got through. Check main. / Algunos push han pasado. Revisa main.",
+  },
+  intern: {
+    title: "☕ Intern / Becario",
+    text: "Javier deployed while you were getting coffee. / Javier desplegó mientras ibas a por café.",
+  },
+  down: {
+    title: "💀 PRODUCTION IS DOWN / PRODUCCIÓN CAÍDA",
+    text: "Javier won. 500 Internal Server Error. / Javier ha ganado.",
+  },
+};
+
+const ui = {
+  board: $("#board"),
+  score: $("#score"),
+  time: $("#time"),
+  damage: $("#damage"),
+  damageBar: $("#damage-bar"),
+  combo: $("#combo"),
+  record: $("#record"),
+  start: $("#start"),
+  overlay: $("#overlay"),
+  result: $("#result"),
+  feed: $("#feed"),
+  alert: $("#alert"),
+};
+
+const store = safeStorage(() => localStorage);
+const timers = createScheduler();
+const holes = [];
+let game = createGame();
+let record = parseRecord(store.get(RECORD_KEY));
+
+// ----- Board / Tablero -----
+
+function buildBoard() {
+  for (let i = 0; i < HOLES; i++) {
+    const name = `prod-0${i + 1}`;
+    const label = `Server ${name} / Servidor ${name}`;
+    const face = el("span", { class: "who", "aria-hidden": "true" });
+    const tag = el("span", { class: "tag", "aria-hidden": "true" });
+    const bubble = el("span", { class: "bubble", "aria-hidden": "true" });
+    const button = el(
+      "button",
+      { type: "button", class: "hole", "aria-label": label },
+      tag,
+      face,
+      bubble,
+      el("span", { class: "server", "aria-hidden": "true" }, name),
+    );
+    button.disabled = true;
+    button.addEventListener("click", () => hit(i));
+    ui.board.append(button);
+    holes.push({ button, face, tag, bubble, label, name, who: null, timer: null });
+  }
+}
+
+function hide(hole) {
+  clearTimeout(hole.timer);
+  hole.who = null;
+  hole.button.classList.remove("up", "javier", "teammate", "caught");
+  hole.button.setAttribute("aria-label", hole.label);
+}
+
+function popUp() {
+  const free = holes.filter((hole) => !hole.who);
+  if (!free.length || game.over) return;
+  const hole = pick(free);
+  const who = nextCharacter();
+  const character = CHARACTERS[who];
+
+  hole.who = who;
+  hole.face.textContent = character.face;
+  hole.tag.textContent = character.tag;
+  hole.bubble.textContent = pick(character.lines);
+  hole.button.classList.add("up", who);
+  hole.button.setAttribute("aria-label", `${hole.label} · ${character.label}`);
+  if (who === "javier") ui.alert.textContent = `Javier: ${hole.name}`;
+
+  hole.timer = setTimeout(() => {
+    if (hole.who === "javier") {
+      apply(javierEscaped(game));
+      say(`💥 Javier pushed to ${hole.name}! / ¡Javier ha hecho push!`);
+      flash();
+    }
+    hide(hole);
+  }, showTime(game.timeLeft));
+}
+
+function hit(index) {
+  const hole = holes[index];
+  if (game.over) return;
+
+  const result = hitResult(hole.who);
+  if (result === "catch") {
+    apply(catchJavier(game));
+    hole.who = "caught";
+    hole.bubble.textContent = pick(CAUGHT_LINES);
+    hole.button.classList.add("caught");
+    clearTimeout(hole.timer);
+    hole.timer = setTimeout(() => hide(hole), CAUGHT_VISIBLE_MS);
+  } else if (result === "penalty") {
+    apply(hitTeammate(game));
+    say("😬 That was a teammate! / ¡Era un compañero!");
+    flash();
+    hide(hole);
+  }
+}
+
+// ----- Screen / Pantalla -----
+
+function say(text) {
+  ui.feed.prepend(el("li", {}, text));
+  while (ui.feed.children.length > FEED_LINES) ui.feed.lastElementChild.remove();
+}
+
+function flash() {
+  ui.board.classList.remove("flash-bad");
+  void ui.board.offsetWidth; // restart the animation / reinicia la animación
+  ui.board.classList.add("flash-bad");
+}
+
+function render() {
+  ui.score.textContent = game.score;
+  ui.time.textContent = game.timeLeft;
+  ui.damage.textContent = `${game.damage}%`;
+  ui.damageBar.style.width = `${game.damage}%`;
+  ui.damageBar.classList.toggle("critical", game.damage >= 60);
+  ui.combo.textContent = game.combo > 1 ? `x${game.combo} combo` : "";
+  ui.record.textContent = record;
+}
+
+function apply(next) {
+  game = next;
+  render();
+  if (game.over) end();
+}
+
+// ----- Game loop / Bucle de juego -----
+
+function scheduleSpawn() {
+  // Faster as time runs out / Más rápido según pasa el tiempo
+  const delay = Math.max(320, 900 - (GAME_SECONDS - game.timeLeft) * 18);
+  timers.after(delay, () => {
+    popUp();
+    if (!game.over && Math.random() < 0.25) popUp();
+    if (!game.over) scheduleSpawn();
+  });
+}
+
+function start() {
+  timers.clear();
+  game = createGame();
+  document.body.classList.remove("down");
+  ui.feed.replaceChildren();
+  ui.overlay.hidden = true;
+  for (const hole of holes) {
+    hide(hole);
+    hole.button.disabled = false;
+  }
+  render();
+  say("🚨 Javier is online. Stop his pushes! / Javier está conectado. ¡Para sus push!");
+  holes[4].button.focus();
+  timers.every(1000, () => apply(tick(game)));
+  scheduleSpawn();
+}
+
+function end() {
+  timers.clear();
+  for (const hole of holes) {
+    hide(hole);
+    hole.button.disabled = true;
+  }
+
+  const isRecord = game.score > record;
+  if (isRecord) {
+    record = game.score;
+    store.set(RECORD_KEY, String(record));
+  }
+
+  const { title, text } = RANKS[rank(game)];
+  const stats = `${game.score} points / puntos · ${game.caught} caught / pillados · ${game.escaped} pushes · best combo / mejor combo x${game.bestCombo}`;
+  ui.result.replaceChildren(
+    el("h2", {}, title),
+    el("p", {}, text),
+    el("p", {}, stats),
+    isRecord && el("p", {}, "⭐ New record! / ¡Nuevo récord!"),
+  );
+  ui.start.textContent = "🔁 Play again / Jugar otra vez";
+  ui.overlay.hidden = false;
+  ui.start.focus();
+  document.body.classList.toggle("down", game.damage >= MAX_DAMAGE);
+  render();
+}
+
+ui.start.addEventListener("click", start);
+
+document.addEventListener("keydown", (event) => {
+  // Don't steal browser shortcuts (Ctrl+1 switches tab) or repeat on a held key.
+  // No robar atajos del navegador (Ctrl+1 cambia de pestaña) ni repetir con la tecla pulsada.
+  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || !ui.overlay.hidden) return;
+  const index = holeForKey(event.key);
+  if (index !== null) hit(index);
+});
+
+buildBoard();
+render();

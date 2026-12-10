@@ -69,6 +69,16 @@ main {
 
 /* ===== Control panel and warning: Javier can't touch them =====
    ===== Panel de control y aviso: Javier no puede tocarlos ===== */
+/* javier.css forces content-box everywhere; the protected UI keeps its real size.
+   javier.css fuerza content-box en todo; la interfaz protegida mantiene su tamaño real. */
+html body .javier-panel,
+html body .javier-panel *,
+html body .jv-phone,
+html body .jv-phone *,
+html body .jv-modal * {
+  box-sizing: border-box !important;
+}
+
 html body .javier-panel {
   position: fixed !important;
   top: 12px !important;
@@ -147,7 +157,7 @@ html body .javier-panel .revert {
   color: #5be37f !important;
 }
 html body .javier-panel .copy {
-  color: #777 !important;
+  color: #9a9a9a !important;
   font-size: 11px !important;
   border-top: 1px solid #2a2a2a;
   padding-top: 6px !important;
@@ -275,8 +285,8 @@ html body .jv-phone button {
   cursor: pointer !important;
 }
 html body .jv-phone button[aria-selected="true"] {
-  background: #1d9bf0 !important;
-  border-color: #1d9bf0 !important;
+  background: #0b5fa5 !important;
+  border-color: #0b5fa5 !important;
   color: #fff !important;
 }
 html body .jv-phone button:focus-visible {
@@ -309,7 +319,7 @@ html body .jv-card.new {
   border-color: #1d9bf0 !important;
 }
 html body .jv-who {
-  color: #71767b !important;
+  color: #9aa0a6 !important;
   font-size: 12px !important;
 }
 html body .jv-who b {
@@ -317,7 +327,7 @@ html body .jv-who b {
   font-weight: 700 !important;
 }
 html body .jv-meta {
-  color: #71767b !important;
+  color: #9aa0a6 !important;
   font-size: 12px !important;
   padding-top: 4px !important;
 }
@@ -329,7 +339,7 @@ html body .jv-score {
 }
 html body .jv-score .jv-live {
   display: block !important;
-  color: #ff6b60 !important;
+  color: #fff !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   text-align: center !important;
@@ -349,7 +359,7 @@ html body .jv-score .jv-teams {
 }
 html body .jv-muted {
   display: block !important;
-  color: #71767b !important;
+  color: #9aa0a6 !important;
   font-size: 12px !important;
   text-align: center !important;
 }
@@ -361,10 +371,46 @@ html body .jv-phone .jv-phone-close {
   border-radius: 999px !important;
 }
 
+/* ----- Small screens / Pantallas pequeñas -----
+   The panel becomes a compact bar at the bottom and the phone a sheet above it.
+   El panel pasa a ser una barra compacta abajo y el móvil una hoja encima. */
 @media (max-width: 640px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  main,
+  .site-footer {
+    margin-bottom: 0;
+  }
+  body {
+    padding-bottom: 46vh;
+  }
+  html body .javier-panel {
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: auto;
+    max-height: 44vh;
+    overflow-y: auto;
+    border-radius: 14px 14px 0 0;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+  }
+  html body .javier-panel > strong,
+  html body .javier-panel > .stat,
+  html body .javier-panel > .log,
+  html body .javier-panel > .now,
+  html body .javier-panel > .spy,
+  html body .javier-panel > .copy {
+    grid-column: 1 / -1;
+  }
   html body .jv-phone {
-    width: 230px;
-    height: 380px;
+    left: 8px !important;
+    right: 8px !important;
+    bottom: calc(44vh + 8px) !important;
+    width: auto;
+    height: min(380px, 50vh);
   }
 }
 
@@ -461,6 +507,7 @@ html body .jv-glitch {
   z-index: 2147483001;
   margin: 0 !important;
   pointer-events: none;
+  -webkit-backdrop-filter: invert(1) hue-rotate(120deg) saturate(4);
   backdrop-filter: invert(1) hue-rotate(120deg) saturate(4);
   translate: 0 0;
   transform: none !important;
@@ -575,11 +622,11 @@ html body .jv-jsod * {
   text-align: left !important;
 }
 html body .jv-sad {
-  font-size: 140px;
+  font-size: clamp(64px, 18vw, 140px);
   line-height: 1;
 }
 html body .jv-jsod-title {
-  font-size: 26px;
+  font-size: clamp(18px, 4.5vw, 26px);
   line-height: 1.35;
   max-width: 900px;
 }
@@ -668,6 +715,9 @@ html body .jv-jsod-small {
   html body .jv-jsod {
     animation: none !important;
   }
+  html body .jv-rain {
+    display: none !important;
+  }
 }
 
 html body .javier-panel .cert-link {
@@ -678,4 +728,21 @@ html body .javier-panel .cert-link {
   color: #ffd60a !important;
   text-decoration: none !important;
   animation: none !important;
+}
+
+/* After the blue screen rules, so it wins on small screens.
+   Después de las reglas de la pantalla azul, para que gane en pantallas pequeñas. */
+@media (max-width: 640px) {
+  html body .jv-jsod {
+    justify-content: flex-start;
+    padding: 32px 24px 46vh;
+    gap: 14px;
+  }
+}
+
+/* The chaos must never make the page wider than the screen (on mobile that zooms the page out).
+   El caos nunca debe hacer la página más ancha que la pantalla (en el móvil eso la aleja). */
+html.pushed,
+html.pushed body {
+  overflow-x: clip !important;
 }
