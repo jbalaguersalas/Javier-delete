@@ -196,6 +196,7 @@ Insignia para el README: `javier blame` la imprime con la nota real, o se crea e
 ## 7. Pendiente que solo puede hacer Shema
 - **Subir la imagen para compartir:** GitHub → Settings → General → Social preview → `assets/social-preview.png`. No se puede hacer por API.
 - Opcional: en la página de Ko-fi, añadir una línea sobre el proyecto con el enlace al repo.
+- **Cambio de ordenador:** se está trabajando en el portátil del bootcamp, que hay que devolver, y el Claude de pago caduca al acabar el bootcamp. La guía para migrar OpenCode y OmniRoute a su PC sin llevarse credenciales ni dejar rastro está en `~/.config/opencode/MIGRAR-A-MI-PC.md` (fuera del repo, a propósito). Sin Claude: `node ~/.config/opencode/modo-ia.mjs sin-claude`.
 
 ---
 
