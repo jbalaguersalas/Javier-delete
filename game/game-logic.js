@@ -1,0 +1,110 @@
+// Pure game rules: no DOM, no timers, so they can be tested with Node.
+// Reglas del juego puras: sin DOM ni temporizadores, así se pueden testear con Node.
+
+export const GAME_SECONDS = 30;
+export const MAX_DAMAGE = 100;
+export const HOLES = 9;
+
+// Keys laid out like a numeric keypad: 7 8 9 on top, 1 2 3 at the bottom.
+// Teclas como en un teclado numérico: 7 8 9 arriba, 1 2 3 abajo.
+const KEYPAD = { 7: 0, 8: 1, 9: 2, 4: 3, 5: 4, 6: 5, 1: 6, 2: 7, 3: 8 };
+
+/** Hole index for a key, or null. / Índice del hueco para una tecla, o null. */
+export const holeForKey = (key) => (Object.hasOwn(KEYPAD, key) ? KEYPAD[key] : null);
+
+const DAMAGE_PER_ESCAPE = 12;
+const POINTS_PER_CATCH = 10;
+const POINTS_PER_TEAMMATE = -15;
+const DAMAGE_PER_TEAMMATE = 8;
+const MIN_SHOW_MS = 650;
+const START_SHOW_MS = 1400;
+const TEAMMATE_CHANCE = 0.2;
+
+export function createGame() {
+  return { score: 0, damage: 0, combo: 0, bestCombo: 0, caught: 0, escaped: 0, timeLeft: GAME_SECONDS, over: false };
+}
+
+/** How long Javier stays visible: shorter as time runs out. / Cuánto se ve a Javier: menos según pasa el tiempo. */
+export function showTime(timeLeft) {
+  const progress = 1 - timeLeft / GAME_SECONDS;
+  return Math.round(START_SHOW_MS - (START_SHOW_MS - MIN_SHOW_MS) * progress);
+}
+
+/** Decides who pops up: Javier most of the time, sometimes a teammate. / Decide quién sale: casi siempre Javier. */
+export const nextCharacter = (random = Math.random()) => (random < TEAMMATE_CHANCE ? "teammate" : "javier");
+
+function finish(game) {
+  return { ...game, over: game.timeLeft <= 0 || game.damage >= MAX_DAMAGE };
+}
+
+/**
+ * What a hit does depending on who is in the hole. A Javier who was just caught, or an empty hole,
+ * does nothing (a double click must never count as hitting a teammate).
+ * Qué hace un golpe según quién esté en el hueco. Un Javier recién pillado, o un hueco vacío,
+ * no hace nada (un doble clic nunca debe contar como golpear a un compañero).
+ *
+ * @param {"javier" | "teammate" | "caught" | null} who
+ * @returns {"catch" | "penalty" | "ignore"}
+ */
+export function hitResult(who) {
+  if (who === "javier") return "catch";
+  if (who === "teammate") return "penalty";
+  return "ignore";
+}
+
+/** The player hit Javier in time. / El jugador ha pillado a Javier a tiempo. */
+export function catchJavier(game) {
+  if (game.over) return game;
+  const combo = game.combo + 1;
+  const bonus = Math.min(combo - 1, 5) * 2;
+  return finish({
+    ...game,
+    combo,
+    bestCombo: Math.max(game.bestCombo, combo),
+    caught: game.caught + 1,
+    score: game.score + POINTS_PER_CATCH + bonus,
+  });
+}
+
+/** Javier pushed before being caught. / Javier ha hecho push antes de que lo pillaran. */
+export function javierEscaped(game) {
+  if (game.over) return game;
+  return finish({
+    ...game,
+    combo: 0,
+    escaped: game.escaped + 1,
+    damage: Math.min(MAX_DAMAGE, game.damage + DAMAGE_PER_ESCAPE),
+  });
+}
+
+/** The player hit a teammate by mistake. / El jugador ha golpeado a un compañero por error. */
+export function hitTeammate(game) {
+  if (game.over) return game;
+  return finish({
+    ...game,
+    combo: 0,
+    score: Math.max(0, game.score + POINTS_PER_TEAMMATE),
+    damage: Math.min(MAX_DAMAGE, game.damage + DAMAGE_PER_TEAMMATE),
+  });
+}
+
+export function tick(game) {
+  if (game.over) return game;
+  return finish({ ...game, timeLeft: Math.max(0, game.timeLeft - 1) });
+}
+
+/** Final rank, from best to worst. / Rango final, de mejor a peor. */
+export function rank(game) {
+  if (game.damage >= MAX_DAMAGE) return "down";
+  if (game.score >= 250) return "legend";
+  if (game.score >= 150) return "senior";
+  if (game.score >= 60) return "junior";
+  return "intern";
+}
+
+/** Reads the saved record safely: anything strange counts as 0. / Lee el récord guardado de forma segura. */
+export function parseRecord(raw) {
+  if (!/^\d{1,6}$/.test(String(raw ?? ""))) return 0;
+  const value = Number(raw);
+  return value <= 100_000 ? value : 0;
+}
