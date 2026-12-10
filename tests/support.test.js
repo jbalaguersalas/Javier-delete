@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { TIERS, kofiUrl } from "../shared/support.js";
 
-test("no Ko-fi user yet means no link / sin usuario de Ko-fi no hay enlace", () => {
+test("the project Ko-fi user builds a real link / el usuario de Ko-fi del proyecto crea un enlace real", () => {
+  assert.equal(kofiUrl(), "https://ko-fi.com/Shema0");
+});
+
+test("no Ko-fi user means no link / sin usuario de Ko-fi no hay enlace", () => {
   assert.equal(kofiUrl(""), null);
   assert.equal(kofiUrl("   "), null);
 });
