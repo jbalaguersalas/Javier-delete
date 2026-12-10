@@ -83,6 +83,8 @@ javier push              # Simula un push de Javier
 javier css pagina.html   # Crea una copia "javierizada" de cualquier web
 javier excuse            # Excusa aleatoria
 javier resolution        # Propósitos de Año Nuevo de Javier
+javier bugs              # Bug aleatorio del catálogo oficial
+javier last-push         # Revive "El último push", minuto a minuto
 javier help              # Ayuda
 ```
 
@@ -226,11 +228,16 @@ Javier no crea bugs. Los **cría**. Este es el catálogo oficial de especies des
 
 ### Ciclo de vida de un bug (edición Javier)
 
-```text
-Bug reportado ──▶ "No lo puedo reproducir" ──▶ Bug reportado otra vez ──▶ "Es un problema de caché"
-      ▲                                                                           │
-      │                                                                           ▼
- 2 bugs nuevos ◀── git push --force ◀── "Arreglado" (comentado) ◀── try/catch {}
+```mermaid
+flowchart LR
+    A[🐛 Bug reportado] --> B["No lo puedo reproducir"]
+    B --> C[🐛 Bug reportado otra vez]
+    C --> D["Es un problema de caché"]
+    D --> E["try/catch {}"]
+    E --> F["'Arreglado' (comentado)"]
+    F --> G[git push --force]
+    G --> H[🐛🐛 2 bugs nuevos]
+    H --> A
 ```
 
 ### La caja de herramientas de depuración de Javier

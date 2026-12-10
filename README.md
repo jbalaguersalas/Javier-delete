@@ -83,6 +83,8 @@ javier push              # Simulate a Javier push
 javier css page.html     # Create a "javierized" copy of any web page
 javier excuse            # Get a random excuse
 javier resolution        # Javier's New Year's resolutions
+javier bugs              # Random bug from the official catalogue
+javier last-push         # Relive "The Last Push", minute by minute
 javier help              # Help
 ```
 
@@ -226,11 +228,16 @@ Javier doesn't create bugs. He **breeds** them. Here is the official catalogue o
 
 ### Bug lifecycle (Javier edition)
 
-```text
-Bug reported ──▶ "Can't reproduce" ──▶ Bug reported again ──▶ "It's a cache problem"
-      ▲                                                               │
-      │                                                               ▼
-  2 new bugs ◀── git push --force ◀── "Fixed" (commented out) ◀── try/catch {}
+```mermaid
+flowchart LR
+    A[🐛 Bug reported] --> B["Can't reproduce"]
+    B --> C[🐛 Bug reported again]
+    C --> D["It's a cache problem"]
+    D --> E["try/catch {}"]
+    E --> F["'Fixed' (commented out)"]
+    F --> G[git push --force]
+    G --> H[🐛🐛 2 new bugs]
+    H --> A
 ```
 
 ### Javier's debugging toolkit

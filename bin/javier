@@ -107,6 +107,43 @@ cmd_resolution() {
   echo " 6. Leave every function half done. / Dejar cada función a medias."
 }
 
+cmd_bugs() {
+  local bugs=(
+    "JAV-001 · The login accepts any password, as long as it's wrong / El login acepta cualquier contraseña, siempre que sea incorrecta|It's more inclusive. / Es más inclusivo."
+    "JAV-002 · The 'Save' button deletes the document / El botón 'Guardar' borra el documento|It saves space. / Así ahorra espacio."
+    "JAV-003 · The footer appears at the top of the page / El footer aparece arriba de la página|It's a design choice. / Es una decisión de diseño."
+    "JAV-004 · Dark mode only works during the day / El modo oscuro solo funciona de día|Night mode is premium. / El modo noche es premium."
+    "JAV-005 · Prices are shown in pesetas / Los precios se muestran en pesetas|Retro is trending. / Lo retro está de moda."
+    "JAV-006 · Every click opens 3 new tabs / Cada clic abre 3 pestañas nuevas|More engagement. / Más engagement."
+    "JAV-007 · The app only works on Javier's laptop / La app solo funciona en el portátil de Javier|It works on my machine. / En mi máquina funciona."
+    "JAV-008 · console.log(\"aaaaaa\") in production, 40,000 times per second / en producción, 40.000 veces por segundo|It's logging. / Es para el log."
+    "JAV-009 · The date shows the year 1970 / La fecha muestra el año 1970|Time is relative. / El tiempo es relativo."
+    "JAV-010 · Fixing a bug creates two new ones / Arreglar un bug crea dos nuevos|That's progress. / Eso es progreso."
+  )
+  local bug="${bugs[RANDOM % ${#bugs[@]}]}"
+  echo "${RED}🐛 ${bug%%|*}${RST}"
+  echo "   ${BLD}Javier:${RST} \"${bug#*|}\""
+}
+
+cmd_last_push() {
+  echo "${BLD}🪦 The Last Push / El último push · 31/12/2027${RST}"
+  echo
+  step "${YEL}17:58${RST}  Javier opens styles.css. \"Just one line.\" / \"Solo una línea.\""
+  step "${YEL}17:59${RST}  * { position: absolute !important; }"
+  step "${YEL}17:59${RST}  git commit -m \"small fix\""
+  step "${YEL}18:00${RST}  ${RED}git push --force origin main${RST}"
+  step "${YEL}18:00${RST}  CI fails. Javier disables CI. / La CI falla. Javier desactiva la CI."
+  step "${YEL}18:01${RST}  Everything is in the top-left corner. / Todo está en la esquina superior izquierda."
+  step "${YEL}18:03${RST}  The 'Buy' button is spinning. Sales: 0. / El botón 'Comprar' gira. Ventas: 0."
+  step "${YEL}18:10${RST}  \"It works on my machine.\" / \"En mi máquina funciona.\""
+  step "${YEL}18:15${RST}  ${RED}git reset --hard HEAD~47${RST}"
+  step "${YEL}18:16${RST}  47 commits from 6 developers disappear. / Desaparecen 47 commits de 6 desarrolladores."
+  step "${YEL}23:59${RST}  ${RED}500 Internal Server Error${RST}"
+  step "${YEL}00:00${RST}  Resolution: \"Push more often.\" / Propósito: \"Hacer más push.\""
+  echo
+  echo "🕯️  In memory of the 47 commits. / En memoria de los 47 commits."
+}
+
 cmd_help() {
   cat <<EOF
 ${BLD}javier${RST} v$VERSION — breaking projects since forever / rompiendo proyectos desde siempre
@@ -116,6 +153,8 @@ ${BLD}Usage / Uso:${RST}
   javier css <file.html>   Create a javierized copy    / Crea una copia javierizada
   javier excuse            Random excuse               / Excusa aleatoria
   javier resolution        New Year's resolutions 2027 / Propósitos de Año Nuevo 2027
+  javier bugs              Random bug from the catalogue / Bug aleatorio del catálogo
+  javier last-push         Relive The Last Push        / Revive El último push
   javier help              This help                   / Esta ayuda
 EOF
 }
@@ -125,6 +164,8 @@ case "${1:-help}" in
   css)        shift; cmd_css "${1:-}" ;;
   excuse)     cmd_excuse ;;
   resolution) cmd_resolution ;;
+  bugs)       cmd_bugs ;;
+  last-push)  cmd_last_push ;;
   -v|--version|version) echo "$VERSION" ;;
   *)          cmd_help ;;
 esac

@@ -1,0 +1,40 @@
+name: 🐛 Javier bug / Bug de Javier
+description: Report a new species for the catalogue / Reporta una especie nueva para el catálogo
+title: "JAV-XXX: "
+labels: ["javier-was-here"]
+body:
+  - type: textarea
+    id: bug
+    attributes:
+      label: What did Javier break? / ¿Qué ha roto Javier?
+      placeholder: The "Save" button deletes the document / El botón "Guardar" borra el documento
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity / Gravedad
+      options:
+        - 💀
+        - 💀💀
+        - 💀💀💀
+        - 💀💀💀💀
+        - 💀💀💀💀💀
+        - ♾️
+    validations:
+      required: true
+  - type: input
+    id: excuse
+    attributes:
+      label: Javier's excuse / La excusa de Javier
+      placeholder: It works on my machine. / En mi máquina funciona.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Pasos para reproducirlo
+      placeholder: |
+        1. Give Javier write access / Dar permisos de escritura a Javier
+        2. Wait until Friday 17:59 / Esperar al viernes a las 17:59
+        3. 💀
