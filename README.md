@@ -540,7 +540,7 @@ npm run format   # fix the format
 
 Rule: **never** push directly to `main`. We are not Javier.
 
-## ❤️ Support any Javier in the world
+## 💖 Support any Javier in the world
 
 Somewhere, right now, a Javier is pushing to `main` on a Friday. You can't stop him, but you can help. Every donation keeps this project alive and **free for everyone**: hosting, new jokes, new games.
 

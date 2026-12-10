@@ -540,7 +540,7 @@ npm run format   # arregla el formato
 
 Regla: **nunca** hagas push directo a `main`. No somos Javier.
 
-## ❤️ Apoya a cualquier Javier del mundo
+## 💖 Apoya a cualquier Javier del mundo
 
 En algún lugar, ahora mismo, un Javier está haciendo push a `main` un viernes. No puedes pararlo, pero puedes ayudar. Cada donación mantiene este proyecto vivo y **gratis para todos**: alojamiento, chistes nuevos y juegos nuevos.
 
