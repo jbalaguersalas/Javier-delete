@@ -169,9 +169,50 @@ main {
   transition: opacity 0.15s;
 }
 
+/* Second cue besides colour / Segunda pista además del color */
+.tag {
+  position: absolute;
+  top: 34px;
+  z-index: 1;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font:
+    800 10px/1.4 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  opacity: 0;
+}
+
+.hole.up .tag {
+  opacity: 1;
+}
+
+.hole.javier .tag {
+  background: #fff;
+  color: #a51d15;
+}
+
+.hole.teammate .tag {
+  background: #e9ffe9;
+  color: #155f2c;
+}
+
+.hole.caught .tag {
+  opacity: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .server {
   margin-top: 6px;
-  color: #5b627a;
+  color: #8f96b0;
   font:
     11px Consolas,
     monospace;
@@ -192,12 +233,13 @@ main {
 }
 
 .hole.javier .bubble {
-  background: #ff3b30;
+  background: #c8231a;
   color: #fff;
 }
 
 .hole.teammate {
   border-color: #34c759;
+  border-style: dashed;
 }
 
 .hole.teammate .bubble {
@@ -290,7 +332,7 @@ main {
 
 footer {
   margin-top: 18px;
-  color: #6b7085;
+  color: #959bb0;
   font-size: 13px;
 }
 
@@ -304,6 +346,15 @@ footer {
 @media (max-width: 560px) {
   .hud {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hole {
+    aspect-ratio: auto;
+    min-height: 116px;
+  }
+
+  .bubble {
+    font-size: 10px;
   }
 
   .damage {

@@ -5,6 +5,13 @@ export const GAME_SECONDS = 30;
 export const MAX_DAMAGE = 100;
 export const HOLES = 9;
 
+// Keys laid out like a numeric keypad: 7 8 9 on top, 1 2 3 at the bottom.
+// Teclas como en un teclado numérico: 7 8 9 arriba, 1 2 3 abajo.
+const KEYPAD = { 7: 0, 8: 1, 9: 2, 4: 3, 5: 4, 6: 5, 1: 6, 2: 7, 3: 8 };
+
+/** Hole index for a key, or null. / Índice del hueco para una tecla, o null. */
+export const holeForKey = (key) => (Object.hasOwn(KEYPAD, key) ? KEYPAD[key] : null);
+
 const DAMAGE_PER_ESCAPE = 12;
 const POINTS_PER_CATCH = 10;
 const POINTS_PER_TEAMMATE = -15;
@@ -28,6 +35,21 @@ export const nextCharacter = (random = Math.random()) => (random < TEAMMATE_CHAN
 
 function finish(game) {
   return { ...game, over: game.timeLeft <= 0 || game.damage >= MAX_DAMAGE };
+}
+
+/**
+ * What a hit does depending on who is in the hole. A Javier who was just caught, or an empty hole,
+ * does nothing (a double click must never count as hitting a teammate).
+ * Qué hace un golpe según quién esté en el hueco. Un Javier recién pillado, o un hueco vacío,
+ * no hace nada (un doble clic nunca debe contar como golpear a un compañero).
+ *
+ * @param {"javier" | "teammate" | "caught" | null} who
+ * @returns {"catch" | "penalty" | "ignore"}
+ */
+export function hitResult(who) {
+  if (who === "javier") return "catch";
+  if (who === "teammate") return "penalty";
+  return "ignore";
 }
 
 /** The player hit Javier in time. / El jugador ha pillado a Javier a tiempo. */

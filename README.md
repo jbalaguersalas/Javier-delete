@@ -92,7 +92,7 @@ javier css page.html     # Create a "javierized" copy of any web page
 javier excuse            # Get a random excuse
 javier resolution        # Javier's New Year's resolutions
 javier bugs              # Random bug from the official catalogue
-javier last-push         # Relive "The Last Push", ending in a colour meltdown
+javier last-push         # Relive "The Last Push", ending in a colour meltdown (--calm: without it)
 javier blame [author]    # Analyse YOUR real git history: what's your "Javier level"?
 javier help              # Help
 ```
@@ -205,13 +205,13 @@ Javier pops up on the production servers ready to push. **You have 30 seconds to
   <a href="https://jbalaguersalas.github.io/Javier-delete/game/"><b>👉 Play now 👈</b></a>
 </p>
 
-- 🧑‍💻 **Javier** (red): hit him before he pushes. Each push he gets through damages production.
-- 👩‍💻 **Teammate** (green): **don't hit them**. They are writing tests. You lose points.
+- 😈 **JAVIER** (red, solid border): hit him before he pushes. Each push he gets through damages production.
+- 🧪 **TEAM** (green, dashed border): **don't hit them**. They are writing tests. You lose points.
 - 🔥 **Combos:** catch several in a row for extra points.
 - ⏱️ It gets faster and faster. If production reaches **100% damage**, you lose: _500 Internal Server Error_.
 - 🏆 Your record is saved in your browser. Ranks: ☕ Intern · 🐣 Junior · 🛡️ Senior · 🏆 Javier hunter.
 
-Play with the mouse, by touch on mobile, or with the keys **1-9** (like a numeric keypad).
+Play with the mouse, by touch on mobile, or with the **numeric keypad** (7 8 9 = top row, 1 2 3 = bottom row).
 
 ## 🏅 Certificate: I survived Javier
 
@@ -406,7 +406,7 @@ Everyone has a Javier. Maybe you work with one. Maybe you **are** one. Share you
 
 1. Fork this repo (unlike Javier, don't push to `main`).
 2. Add a row to the **Wall of Javiers** table, in both `README.md` and `README.es.md` if you can.
-3. Open a pull request. Javier bot will review it in 0.3 seconds. A human will review it for real.
+3. Open a pull request. A human will review it (not Javier).
 
 You can also report what your Javier broke with the [**🐛 Javier bug** form](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose). Javier bot gives it a JAV-xxx number and answers with one of his excuses.
 
@@ -427,12 +427,13 @@ Rule: **never** push directly to `main`. We are not Javier.
 Plain HTML, CSS and JavaScript modules. No framework, no build step.
 
 ```text
-demo/          The demo: index.html + demo.css + js/ (main, meltdown, phone, content, utils)
+demo/          The demo: index.html + demo.css + js/ (main, meltdown, phone, content)
+shared/        Helpers used by every page (safe DOM, timers, safe storage)
 certificate/   The certificate: index.html + certificate.css + certificate.js + validation.js
 game/          The game: index.html + game.css + game.js (screen) + game-logic.js (rules, tested)
 bin/javier     The command (Bash)
 javier.css     The CSS that breaks any website
-tests/         Tests (node:test)
+tests/         Tests (node:test): game rules, validation, helpers and the bash CLI
 ```
 
 ```bash

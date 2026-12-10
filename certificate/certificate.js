@@ -1,7 +1,7 @@
 // "I survived Javier" certificate, drawn on a <canvas> and downloaded as PNG.
 // Certificado "Sobreviví a Javier", dibujado en un <canvas> y descargado como PNG.
 
-import { NAME_MAX, parseChoice, parseName, toSlug } from "./validation.js";
+import { NAME_MAX, certificateNumber, parseChoice, parseName, toSlug } from "./validation.js";
 
 const SHARE_URL = "https://jbalaguersalas.github.io/Javier-delete/certificate/";
 
@@ -166,13 +166,6 @@ function drawStamp(x, y, [big, small, year]) {
   ctx.restore();
 }
 
-// Same name -> same number / Mismo nombre -> mismo número
-function certificateNumber(name) {
-  let hash = 2847;
-  for (const ch of name) hash = (hash * 31 + ch.codePointAt(0)) >>> 0;
-  return `JAV-${String(hash % 100_000).padStart(5, "0")}`;
-}
-
 function drawCertificate({ name, feat, lang }) {
   const t = TEXT[lang];
   const holder = name || t.anon;
@@ -214,16 +207,14 @@ let current = { name: "", feat: 0, lang: "es" };
 
 function readForm() {
   const lang = parseChoice(form.lang.value, Object.keys(TEXT));
-  const feat = Number(
-    parseChoice(
-      form.feat.value,
-      TEXT[lang].feats.map((_, i) => String(i)),
-    ),
-  );
+  const featOptions = TEXT[lang].feats.map((_, i) => String(i));
+  const feat = Number(parseChoice(form.feat.value, featOptions));
   const name = parseName(form.name.value);
 
   form.name.setAttribute("aria-invalid", String(name === null));
   form.hint.textContent = name === null ? TEXT[lang].invalid : defaultHint;
+  form.hint.classList.toggle("error", name === null);
+  document.documentElement.lang = lang;
   if (name !== null) current = { name, feat, lang };
   else current = { ...current, feat, lang };
 }
@@ -231,6 +222,7 @@ function readForm() {
 function update() {
   readForm();
   drawCertificate(current);
+  preparePng();
 }
 
 function fileName() {
@@ -244,18 +236,33 @@ function download() {
   link.click();
 }
 
+// The PNG is prepared after every change, so Share can call navigator.share() right
+// after the click (Safari cancels the share if the click is followed by slow work).
+// El PNG se prepara tras cada cambio, así Compartir llama a navigator.share() justo
+// después del clic (Safari cancela si al clic le sigue trabajo lento).
+let pngFile = null;
+let prepareTimer = null;
+
+function preparePng() {
+  clearTimeout(prepareTimer);
+  prepareTimer = setTimeout(() => {
+    canvas.toBlob((blob) => {
+      pngFile = blob ? new File([blob], fileName(), { type: "image/png" }) : null;
+    }, "image/png");
+  }, 300);
+}
+
 async function share() {
-  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-  const file = new File([blob], fileName(), { type: "image/png" });
   try {
-    if (navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], title: TEXT[current.lang].title, text: SHARE_URL });
+    if (pngFile && navigator.canShare?.({ files: [pngFile] })) {
+      await navigator.share({ files: [pngFile], title: TEXT[current.lang].title, text: SHARE_URL });
       return;
     }
     await navigator.clipboard.writeText(SHARE_URL);
     form.hint.textContent = TEXT[current.lang].copied;
-  } catch {
-    form.hint.textContent = SHARE_URL;
+  } catch (error) {
+    // The user closed the share sheet: nothing went wrong. / El usuario cerró el menú: no es un error.
+    if (error?.name !== "AbortError") form.hint.textContent = SHARE_URL;
   }
 }
 

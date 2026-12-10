@@ -9,7 +9,7 @@ export default [
   // Bloquea innerHTML, outerHTML, insertAdjacentHTML y document.write con contenido dinámico.
   noUnsanitized.configs.recommended,
   {
-    files: ["demo/**/*.js", "certificate/**/*.js", "game/**/*.js"],
+    files: ["demo/**/*.js", "certificate/**/*.js", "game/**/*.js", "shared/**/*.js"],
     languageOptions: { globals: globals.browser },
   },
   {

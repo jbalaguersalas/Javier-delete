@@ -43,13 +43,21 @@
       <span class="copy">© 2026 Shema · <a href="../">Javier-delete</a></span>
     </aside>
 
-    <div class="jv-modal" id="jv-modal" role="dialog" aria-modal="true" aria-labelledby="jv-modal-title" hidden>
+    <div
+      class="jv-modal"
+      id="jv-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="jv-modal-title"
+      aria-describedby="jv-modal-en jv-modal-es"
+      hidden
+    >
       <div class="jv-modal-box">
         <strong id="jv-modal-title">⚠️ The Last Push</strong>
-        <span
+        <span id="jv-modal-en" lang="en"
           >Intense colours, constant colour changes and fast motion. If you are photosensitive, don't turn it on.</span
         >
-        <span
+        <span id="jv-modal-es"
           >Colores intensos, cambios de color constantes y movimiento rápido. Si eres fotosensible, no lo actives.</span
         >
         <div class="jv-modal-actions">
@@ -68,15 +76,47 @@
       hidden
     >
       <div class="jv-phone-top"><span id="jv-clock">17:58</span><span>📶 🔋 3%</span></div>
-      <div class="jv-phone-tabs" role="tablist">
-        <button type="button" role="tab" data-tab="x" aria-selected="true">𝕏</button>
-        <button type="button" role="tab" data-tab="football" aria-selected="false">⚽</button>
-        <button type="button" role="tab" data-tab="slack" aria-selected="false">
+      <div class="jv-phone-tabs" role="tablist" aria-label="Apps">
+        <button
+          type="button"
+          role="tab"
+          id="jv-tab-x"
+          data-tab="x"
+          aria-selected="true"
+          aria-controls="jv-screen"
+          aria-label="X (Twitter)"
+        >
+          𝕏
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="jv-tab-football"
+          data-tab="football"
+          aria-selected="false"
+          aria-controls="jv-screen"
+          aria-label="Football / Fútbol"
+          tabindex="-1"
+        >
+          ⚽
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="jv-tab-slack"
+          data-tab="slack"
+          aria-selected="false"
+          aria-controls="jv-screen"
+          aria-label="Slack"
+          tabindex="-1"
+        >
           💬 <span class="jv-badge" id="jv-unread">47</span>
         </button>
       </div>
-      <div class="jv-phone-screen" id="jv-screen" role="tabpanel"></div>
-      <button type="button" class="jv-phone-close" id="jv-phone-close">✕</button>
+      <div class="jv-phone-screen" id="jv-screen" role="tabpanel" aria-labelledby="jv-tab-x" tabindex="0"></div>
+      <button type="button" class="jv-phone-close" id="jv-phone-close" aria-label="Close phone / Cerrar móvil">
+        ✕
+      </button>
     </div>
 
     <header>

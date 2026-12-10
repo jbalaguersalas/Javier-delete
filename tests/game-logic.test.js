@@ -5,7 +5,9 @@ import {
   MAX_DAMAGE,
   catchJavier,
   createGame,
+  hitResult,
   hitTeammate,
+  holeForKey,
   javierEscaped,
   nextCharacter,
   parseRecord,
@@ -61,7 +63,55 @@ test("characters and ranks / personajes y rangos", () => {
   assert.equal(rank({ ...createGame(), score: 10 }), "intern");
 });
 
+test("a double click on a caught Javier does nothing / un doble clic sobre un Javier pillado no hace nada", () => {
+  assert.equal(hitResult("javier"), "catch");
+  assert.equal(hitResult("teammate"), "penalty");
+  assert.equal(hitResult("caught"), "ignore");
+  assert.equal(hitResult(null), "ignore");
+});
+
+test("keys follow the numeric keypad layout / las teclas siguen el teclado numérico", () => {
+  assert.equal(holeForKey("7"), 0);
+  assert.equal(holeForKey("5"), 4);
+  assert.equal(holeForKey("3"), 8);
+  for (const key of ["0", "a", "toString", "__proto__", ""]) assert.equal(holeForKey(key), null, key);
+});
+
+test("the combo bonus stops growing / el bonus del combo deja de crecer", () => {
+  const sixth = repeat(catchJavier, 6);
+  const seventh = catchJavier(sixth);
+  assert.equal(seventh.score - sixth.score, 20);
+  assert.equal(catchJavier(seventh).score - seventh.score, 20);
+});
+
+test("hitting teammates can bring production down / golpear compañeros puede tumbar producción", () => {
+  const game = repeat(hitTeammate, 13);
+  assert.equal(game.damage, MAX_DAMAGE);
+  assert.equal(game.over, true);
+  assert.equal(rank({ ...game, score: 999 }), "down", "down beats a high score / caída gana a una nota alta");
+});
+
+test("no moves after the game is over / sin jugadas tras el final", () => {
+  const over = repeat(tick, GAME_SECONDS);
+  for (const move of [catchJavier, hitTeammate, javierEscaped, tick]) assert.deepEqual(move(over), over);
+});
+
+test("rank boundaries / límites de los rangos", () => {
+  const withScore = (score) => rank({ ...createGame(), score });
+  assert.deepEqual([59, 60, 149, 150, 249, 250].map(withScore), [
+    "intern",
+    "junior",
+    "junior",
+    "senior",
+    "senior",
+    "legend",
+  ]);
+});
+
 test("the saved record is read safely / el récord guardado se lee de forma segura", () => {
+  assert.equal(parseRecord("100000"), 100_000);
+  assert.equal(parseRecord("100001"), 0);
+  assert.equal(parseRecord("012"), 12);
   assert.equal(parseRecord("120"), 120);
   for (const bad of [null, "", "abc", "-5", "1e99", "999999999", "<script>"]) assert.equal(parseRecord(bad), 0, bad);
 });

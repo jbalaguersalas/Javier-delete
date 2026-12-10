@@ -92,7 +92,7 @@ javier css pagina.html   # Crea una copia "javierizada" de cualquier web
 javier excuse            # Excusa aleatoria
 javier resolution        # Propósitos de Año Nuevo de Javier
 javier bugs              # Bug aleatorio del catálogo oficial
-javier last-push         # Revive "El último push", con derretimiento de colores al final
+javier last-push         # Revive "El último push", con derretimiento de colores al final (--calm: sin él)
 javier blame [autor]     # Analiza TU historial real de git: ¿cuál es tu "nivel Javier"?
 javier help              # Ayuda
 ```
@@ -205,13 +205,13 @@ Javier aparece en los servidores de producción listo para hacer push. **Tienes 
   <a href="https://jbalaguersalas.github.io/Javier-delete/game/"><b>👉 Jugar ahora 👈</b></a>
 </p>
 
-- 🧑‍💻 **Javier** (rojo): dale antes de que haga push. Cada push que se le escapa daña producción.
-- 👩‍💻 **Compañero** (verde): **no le des**. Está escribiendo tests. Pierdes puntos.
+- 😈 **JAVIER** (rojo, borde continuo): dale antes de que haga push. Cada push que se le escapa daña producción.
+- 🧪 **TEAM** (verde, borde discontinuo): **no le des**. Está escribiendo tests. Pierdes puntos.
 - 🔥 **Combos:** pilla a varios seguidos para ganar puntos extra.
 - ⏱️ Cada vez va más rápido. Si producción llega al **100 % de daño**, pierdes: _500 Internal Server Error_.
 - 🏆 Tu récord se guarda en tu navegador. Rangos: ☕ Becario · 🐣 Junior · 🛡️ Senior · 🏆 Cazador de Javieres.
 
-Se juega con el ratón, tocando en el móvil o con las teclas **1-9** (como un teclado numérico).
+Se juega con el ratón, tocando en el móvil o con el **teclado numérico** (7 8 9 = fila de arriba, 1 2 3 = fila de abajo).
 
 ## 🏅 Certificado: Sobreviví a Javier
 
@@ -406,7 +406,7 @@ Todo el mundo tiene un Javier. A lo mejor trabajas con uno. A lo mejor **eres** 
 
 1. Haz un fork de este repo (al contrario que Javier, no hagas push a `main`).
 2. Añade una fila a la tabla **Muro de los Javieres**, en `README.es.md` y, si puedes, también en `README.md`.
-3. Abre un pull request. Javier bot lo revisará en 0,3 segundos. Una persona lo revisará de verdad.
+3. Abre un pull request. Lo revisará una persona (no Javier).
 
 También puedes reportar lo que ha roto tu Javier con el [**formulario 🐛 Bug de Javier**](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose). Javier bot le pone un número JAV-xxx y responde con una de sus excusas.
 
@@ -427,12 +427,13 @@ Regla: **nunca** hagas push directo a `main`. No somos Javier.
 HTML, CSS y módulos de JavaScript sin más. Sin framework y sin paso de compilación.
 
 ```text
-demo/          La demo: index.html + demo.css + js/ (main, meltdown, phone, content, utils)
+demo/          La demo: index.html + demo.css + js/ (main, meltdown, phone, content)
+shared/        Utilidades para todas las páginas (DOM seguro, temporizadores, almacenamiento seguro)
 certificate/   El certificado: index.html + certificate.css + certificate.js + validation.js
 game/          El juego: index.html + game.css + game.js (pantalla) + game-logic.js (reglas, con tests)
 bin/javier     El comando (Bash)
 javier.css     El CSS que rompe cualquier web
-tests/         Tests (node:test)
+tests/         Tests (node:test): reglas del juego, validación, utilidades y el CLI de bash
 ```
 
 ```bash

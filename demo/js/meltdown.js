@@ -1,17 +1,19 @@
 // Level 3: The Last Push. Everything it adds is marked with .jv-fx so it can be removed.
 // Nivel 3: El último push. Todo lo que añade lleva .jv-fx para poder quitarlo.
 import { CONSOLE_LINES, GLITCH_CHARS, POPUP_COLORS, POPUPS, RAIN, STORY } from "./content.js";
-import { createScheduler, el, pick, rand } from "./utils.js";
+import { createScheduler, el, pick, rand } from "../../shared/utils.js";
 
 const root = document.documentElement;
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const timers = createScheduler();
+// Effects hidden by the blue screen: stopped when it appears. / Efectos que tapa la pantalla azul: se paran al salir.
+const hiddenByBlueScreen = createScheduler();
 const originalText = new Map();
 const originalTitle = document.title;
 
 const BLUE_SCREEN_AT = 7000;
 const MAX_POPUPS = 28;
 const MAX_CONSOLE_LINES = 12;
+const MAX_RAIN = 60;
 
 export const isMelting = () => root.classList.contains("meltdown");
 
@@ -81,6 +83,8 @@ function dropEmoji(container) {
   );
   drop.addEventListener("animationend", () => drop.remove());
   container.append(drop);
+  // Paused animations (background tab) never end: cap the drops. / En segundo plano las animaciones no acaban: límite.
+  keepLast(container, MAX_RAIN);
 }
 
 function moveGlitchBars(bars) {
@@ -126,6 +130,7 @@ function showBlueScreen() {
 /** @param {{ log: (text: string) => void, addBugs: (n: number) => void }} hooks */
 export function startMeltdown({ log, addBugs }) {
   if (isMelting()) return;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   root.classList.add("meltdown");
   log("☢️ git push --force origin main");
 
@@ -135,9 +140,9 @@ export function startMeltdown({ log, addBugs }) {
   const consoleBox = addLayer("jv-console");
   const textNodes = pageTextNodes();
 
-  timers.every(calm ? 900 : 280, () => spawnPopup(popups));
-  timers.every(160, () => writeConsole(consoleBox));
-  timers.every(calm ? 400 : 90, () => rotText(pick(textNodes)));
+  hiddenByBlueScreen.every(calm ? 900 : 280, () => spawnPopup(popups));
+  hiddenByBlueScreen.every(160, () => writeConsole(consoleBox));
+  hiddenByBlueScreen.every(calm ? 400 : 90, () => rotText(pick(textNodes)));
   timers.every(100, () => addBugs(rand(137, 2847 * 3)));
 
   let flip = false;
@@ -150,12 +155,14 @@ export function startMeltdown({ log, addBugs }) {
     const rain = addLayer("jv-rain");
     const bars = [addLayer("jv-glitch"), addLayer("jv-glitch"), addLayer("jv-glitch")];
     timers.every(120, () => dropEmoji(rain));
-    timers.every(320, () => moveGlitchBars(bars));
+    hiddenByBlueScreen.every(320, () => moveGlitchBars(bars));
   }
 
   for (const { at, text } of STORY) timers.after(at, () => log(text));
   timers.after(BLUE_SCREEN_AT, () => {
+    hiddenByBlueScreen.clear();
     popups.remove();
+    consoleBox.remove();
     showBlueScreen();
     log("500 Internal Server Error 💀");
   });
@@ -164,6 +171,7 @@ export function startMeltdown({ log, addBugs }) {
 export function stopMeltdown() {
   if (!isMelting()) return;
   timers.clear();
+  hiddenByBlueScreen.clear();
   document.querySelectorAll(".jv-fx").forEach((node) => node.remove());
   originalText.forEach((text, node) => (node.nodeValue = text));
   originalText.clear();
