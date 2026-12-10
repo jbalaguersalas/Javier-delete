@@ -355,7 +355,24 @@ cmd_blame() {
   echo "${BLD}Javier level / Nivel Javier: ${score}%${RST}  ${RED}${filled// /█}${RST}${empty// /░}"
   blame_verdict "$score"
   echo
+  echo "📛 Badge for your README / Insignia para tu README:"
+  echo "   $(blame_badge "$score")"
+  echo
   echo "🔒 Read-only: nothing was changed. / Solo lectura: no se ha cambiado nada."
+}
+
+# Markdown badge with the score, same colours as the Javierómetro (meter/rules.js).
+# Insignia en Markdown con la nota, mismos colores que el Javierómetro (meter/rules.js).
+blame_badge() {
+  local score=$1 colour
+  if (( score <= 0 )); then colour=22c55e
+  elif (( score <= 10 )); then colour=4ade80
+  elif (( score <= 25 )); then colour=facc15
+  elif (( score <= 45 )); then colour=fb923c
+  elif (( score <= 70 )); then colour=f87171
+  else colour=ef4444
+  fi
+  printf '[![javierized](https://img.shields.io/badge/javierized-%s%%25-%s)](https://jbalaguersalas.github.io/Javier-delete/meter/)\n' "$score" "$colour"
 }
 
 # ----- help -----

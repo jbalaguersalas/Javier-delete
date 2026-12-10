@@ -15,11 +15,12 @@
 
 **The real ones (Javier has no access):**
 [![CI](https://github.com/jbalaguersalas/Javier-delete/actions/workflows/ci.yml/badge.svg)](https://github.com/jbalaguersalas/Javier-delete/actions/workflows/ci.yml)
-![tests](https://img.shields.io/badge/tests-42%20passing-success)
+![tests](https://img.shields.io/badge/tests-58%20passing-success)
 ![dependencies](https://img.shields.io/badge/runtime%20dependencies-0-success)
 ![license](https://img.shields.io/badge/license-MIT-blue)
+[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/Javier-delete/meter/)
 
-**[🏠 Website](https://jbalaguersalas.github.io/Javier-delete/)** · **[▶️ Demo](https://jbalaguersalas.github.io/Javier-delete/demo/)** · **[🎮 Game](https://jbalaguersalas.github.io/Javier-delete/game/)** · **[🏅 Certificate](https://jbalaguersalas.github.io/Javier-delete/certificate/)** · **[🔥 The command](#-the-javier-command)** · **[🐛 Report a bug](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose)**
+**[🏠 Website](https://jbalaguersalas.github.io/Javier-delete/)** · **[▶️ Demo](https://jbalaguersalas.github.io/Javier-delete/demo/)** · **[🎮 Game](https://jbalaguersalas.github.io/Javier-delete/game/)** · **[🏅 Certificate](https://jbalaguersalas.github.io/Javier-delete/certificate/)** · **[📟 Javierómetro](https://jbalaguersalas.github.io/Javier-delete/meter/)** · **[🔥 The command](#-the-javier-command)** · **[🐛 Report a bug](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose)** · **[❤️ Support](#-support-any-javier-in-the-world)**
 
 </div>
 
@@ -38,6 +39,9 @@
 - [Demo: break a website](#-demo-break-a-website) · [The Last Push, live](#-the-last-push-live) · [Meanwhile, Javier...](#-meanwhile-javier)
 - [Game: Catch Javier](#-game-catch-javier) · [Certificate: I survived Javier](#-certificate-i-survived-javier)
 
+**For your website**
+- [Javierómetro: 0% javierized = perfect](#-javierómetro-0-javierized--perfect)
+
 **The command**
 - [The `javier` command](#-the-javier-command) · [`javier blame`: how Javier are you?](#-javier-blame-how-javier-are-you)
 
@@ -46,7 +50,7 @@
 - [The Last Push](#-the-last-push) · [Hall of Shame](#-hall-of-shame) · [Javier's Bugs](#-javiers-bugs) · [New Year's Resolutions 2027](#-new-years-resolutions-2027)
 
 **Community**
-- [How to survive Javier](#-how-to-survive-javier) · [Do you have a Javier too?](#-do-you-have-a-javier-too) · [Contributing](#-contributing)
+- [How to survive Javier](#-how-to-survive-javier) · [Do you have a Javier too?](#-do-you-have-a-javier-too) · [Contributing](#-contributing) · [❤️ Support any Javier in the world](#-support-any-javier-in-the-world)
 
 **Under the hood**
 - [How it's built](#-how-its-built) · [Accessibility](#-accessibility) · [Security](#-security) · [FAQ](#-faq) · [Roadmap](#-roadmap) · [Credits](#-credits) · [License](#-license)
@@ -179,6 +183,58 @@ Did you survive a Javier? Get your official certificate.
 It comes with a certificate number, the date, Javier's (very messy) signature, Shema's signature and an official **SURVIVOR** stamp. In English or Spanish.
 
 > 🔒 The certificate is created **in your browser**. Your name is never sent anywhere.
+
+---
+
+# 📟 For your website
+
+## 📟 Javierómetro: 0% javierized = perfect
+
+Like a code-quality report, but **upside down**: the lower, the better. **0% javierized means Javier never touched your website.** Put it on your portfolio and prove it.
+
+<p align="center">
+  <a href="https://jbalaguersalas.github.io/Javier-delete/meter/"><b>👉 Try the Javierómetro 👈</b></a>
+</p>
+
+**1. Widget for your website or portfolio.** Paste one line before `</body>`:
+
+```html
+<script type="module" src="https://jbalaguersalas.github.io/Javier-delete/meter/widget.js"></script>
+```
+
+A small badge appears in the corner: **💀 0% javierized**. Click it to see what Javier did, with his excuses. Options: `data-position="bottom-left"` and `data-lang="es"`.
+
+**2. Badge for your README.** Run `javier blame` in your repo and copy the line it prints at the end, or make one on the [Javierómetro page](https://jbalaguersalas.github.io/Javier-delete/meter/#badge-title):
+
+[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/Javier-delete/meter/)
+
+What it checks, and how Javier explains each one:
+
+| Check | Javier says |
+| --- | --- |
+| Images without `alt` | _"Blind users can imagine them."_ |
+| Buttons or links with no name | _"The icon is self-explanatory."_ |
+| Form fields without a label | _"The placeholder is enough."_ |
+| No `<h1>`, or several | _"Everything is important, so everything is h1."_ |
+| Headings that skip levels | _"h4 looked nicer."_ |
+| No `lang`, `<title>` or mobile viewport | _"The page speaks every language."_ |
+| `!important` in your CSS | _"It's punctuation."_ |
+| Inline styles | _"Closer to the element, faster."_ |
+| Comic Sans | _"It's the most readable font."_ |
+| `target="_blank"` without `noopener` | _"Security is for seniors."_ |
+| Insecure `http://` resources | _"The S in HTTPS is optional."_ |
+| Errors in the console | _"Red is a nice colour."_ |
+
+| Grade | Score | Verdict |
+| --- | --- | --- |
+| 🟢 **A+** | 0% | Javier never touched this. |
+| 🟢 **A** | 1-10% | Almost spotless. Keep Javier away. |
+| 🟡 **B** | 11-25% | Javier walked past. |
+| 🟠 **C** | 26-45% | Javier has commit rights. |
+| 🔴 **D** | 46-70% | Javier is the tech lead. |
+| 🔴 **F** | 71-100% | 100% Javier. Hide the production keys. |
+
+> 🔒 It only **reads** the page, in the visitor's browser: nothing is sent anywhere, no cookies, and it never changes your styles (it lives in its own Shadow DOM). It's a fun score, not an official audit. And yes, we eat our own dog food: every page of this project scores **0%**, except the demo, which is broken on purpose.
 
 ---
 
@@ -484,6 +540,22 @@ npm run format   # fix the format
 
 Rule: **never** push directly to `main`. We are not Javier.
 
+## 💖 Support any Javier in the world
+
+Somewhere, right now, a Javier is pushing to `main` on a Friday. You can't stop him, but you can help. Every donation keeps this project alive and **free for everyone**: hosting, new jokes, new games.
+
+| | Donation | What it pays for |
+| --- | --- | --- |
+| ☕ | **A coffee for a Javier** · 3 € | Fuel for the next Friday deploy. |
+| 🧪 | **Buy Javier a test** · 10 € | He won't write it, but it's the thought that counts. |
+| 🛡 | **Protect a main branch** · 25 € | Keeps the project alive: hosting, domain, new jokes. |
+
+<p align="center">
+  <b>☕ Donations on Ko-fi open soon.</b> Meanwhile, the best support is a ⭐ on this repo and sharing it with your own Javier.
+</p>
+
+> Donations are voluntary and don't unlock anything: everything here is and will stay free.
+
 ---
 
 # 🔧 Under the hood
@@ -513,13 +585,14 @@ index.html     Home page (home.css + home.js: the drag-and-drop bookmarklet)
 demo/          The demo: index.html + demo.css + js/ (main, meltdown, phone, content)
 game/          The game: game.js (screen) + game-logic.js (rules, tested)
 certificate/   The certificate: certificate.js + validation.js (tested)
-shared/        theme.css (shared look) + utils.js (safe DOM, timers, storage) + sound.js (synthesised sounds)
+shared/        theme.css (shared look) + utils.js (safe DOM, timers, storage) + sound.js (sounds) + support.js (donations)
 javier.css     The CSS that breaks any website
 bin/javier     The command (Bash)
-tests/         42 tests (node:test): game rules, challenges, validation, helpers, sounds and the bash CLI
+meter/         The Javierómetro: rules.js (score, tested) + scan.js (reads a page) + widget.js (the badge)
+tests/         58 tests (node:test): game, challenges, Javierómetro, validation, helpers, sounds, donations and the bash CLI
 ```
 
-**Quality checks** on every push and pull request (CI): ESLint (with a rule that blocks unsafe HTML), Prettier, the 42 tests, ShellCheck for the Bash script and `npm audit`. Dependabot keeps the tools updated.
+**Quality checks** on every push and pull request (CI): ESLint (with a rule that blocks unsafe HTML), Prettier, the 58 tests, ShellCheck for the Bash script and `npm audit`. Dependabot keeps the tools updated.
 
 **Sound** is synthesised live with the Web Audio API: no audio files are downloaded.
 
@@ -590,6 +663,7 @@ Any resemblance to real developers is purely coincidental. And entirely Javier's
 - [x] Demo with three levels of destruction and The Last Push
 - [x] Javier's phone, the game, the certificate and `javier blame`
 - [x] Optional sounds and game challenges
+- [x] Javierómetro for any website, README badge and the support section
 - [ ] Full bookmarklet that also brings The Last Push to any website
 - [ ] Versioned `javier.css` with integrity check (SRI) for people who link it
 - [ ] "Are you a Javier?" quiz

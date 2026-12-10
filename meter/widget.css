@@ -1,0 +1,138 @@
+:host {
+  all: initial;
+}
+* {
+  box-sizing: border-box;
+}
+.wrap {
+  position: fixed;
+  bottom: 16px;
+  z-index: 2147483000;
+  font:
+    14px/1.4 system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  color: #f2f3f7;
+}
+.bottom-right {
+  right: 16px;
+}
+.bottom-left {
+  left: 16px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 14px 6px 10px;
+  border: 1px solid #2a3047;
+  border-radius: 999px;
+  background: #0b0d14;
+  color: inherit;
+  font: 700 14px/1 inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.chip:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ffd60a;
+  outline-offset: 2px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.panel {
+  position: absolute;
+  bottom: 52px;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(70vh, 520px);
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid #2a3047;
+  border-radius: 14px;
+  background: #11141e;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+.bottom-right .panel {
+  right: 0;
+}
+.bottom-left .panel {
+  left: 0;
+}
+.panel[hidden] {
+  display: none;
+}
+h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+.score {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 6px 0 4px;
+}
+.score b {
+  font-size: 40px;
+  line-height: 1;
+}
+.grade {
+  padding: 2px 8px;
+  border-radius: 6px;
+  color: #111;
+  font-weight: 800;
+}
+.verdict {
+  margin: 0 0 12px;
+  color: #aeb4c6;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+li {
+  padding: 8px 10px;
+  border: 1px solid #2a3047;
+  border-radius: 10px;
+  background: #151925;
+}
+li b {
+  display: block;
+}
+li small {
+  color: #aeb4c6;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+button.act,
+a.act {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #2a3047;
+  border-radius: 8px;
+  background: #1c2132;
+  color: inherit;
+  font: 600 13px/1.2 inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chip {
+    transition: transform 0.12s;
+  }
+  .chip:hover {
+    transform: translateY(-1px);
+  }
+}

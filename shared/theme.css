@@ -59,9 +59,12 @@ a {
   padding: 0 20px 48px;
 }
 
-/* [hidden] must always win over display rules. / [hidden] siempre gana a las reglas de display. */
-[hidden] {
-  display: none !important;
+/* [hidden] must beat class rules like .overlay { display: flex }, without !important.
+   :is(#_) adds id-level specificity, so it wins over any class selector.
+   [hidden] debe ganar a reglas de clase como .overlay { display: flex }, sin !important.
+   :is(#_) añade especificidad de id, así gana a cualquier selector de clase. */
+[hidden]:not(:is(#_)) {
+  display: none;
 }
 
 .visually-hidden {

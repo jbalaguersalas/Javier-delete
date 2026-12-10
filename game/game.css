@@ -46,23 +46,42 @@ html.down body {
   color: #ff6b60;
 }
 
-.meter {
-  display: block;
-  height: 12px;
-  background: #0b0d14;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
+/* Native <meter>: accessible and no inline styles. / <meter> nativo: accesible y sin estilos en línea. */
 #damage-bar {
   display: block;
-  width: 0;
-  height: 100%;
-  background: linear-gradient(90deg, #ffd60a, #ff8800);
-  transition: width 0.25s;
+  width: 100%;
+  height: 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #0b0d14;
+  appearance: none;
 }
 
-#damage-bar.critical {
+#damage-bar::-webkit-meter-bar {
+  height: 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #0b0d14;
+}
+
+#damage-bar::-webkit-meter-optimum-value,
+#damage-bar::-webkit-meter-suboptimum-value {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd60a, #ff8800);
+  transition: inline-size 0.25s;
+}
+
+#damage-bar::-webkit-meter-even-less-good-value {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff8800, #ff3b30);
+}
+
+#damage-bar::-moz-meter-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd60a, #ff8800);
+}
+
+#damage-bar:-moz-meter-sub-sub-optimum::-moz-meter-bar {
   background: linear-gradient(90deg, #ff8800, #ff3b30);
 }
 
@@ -312,7 +331,8 @@ html.down body {
 @media (prefers-reduced-motion: reduce) {
   .who,
   .bubble,
-  #damage-bar {
+  #damage-bar::-webkit-meter-optimum-value,
+  #damage-bar::-webkit-meter-suboptimum-value {
     transition: none;
   }
 
