@@ -3,7 +3,7 @@
 
 import { NAME_MAX, certificateNumber, parseChoice, parseName, toSlug } from "./validation.js";
 
-const SHARE_URL = "https://jbalaguersalas.github.io/Javier-delete/certificate/";
+const SHARE_URL = "https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/";
 
 const TEXT = {
   es: {
@@ -24,7 +24,7 @@ const TEXT = {
     id: "Nº de certificado",
     signatures: [
       { name: "Javier", role: "Causante del incidente" },
-      { name: "Shema", role: "Fundador de Javier-delete" },
+      { name: "Shema", role: "Fundador de The-last-Push-ByJavier" },
     ],
     stamp: ["SUPERVIVIENTE", "VERIFICADO", "★ 2026 ★"],
     note: "Válido en todos los equipos que han trabajado con un Javier. No válido en producción.",
@@ -49,7 +49,7 @@ const TEXT = {
     id: "Certificate no.",
     signatures: [
       { name: "Javier", role: "Caused the incident" },
-      { name: "Shema", role: "Founder of Javier-delete" },
+      { name: "Shema", role: "Founder of The-last-Push-ByJavier" },
     ],
     stamp: ["SURVIVOR", "VERIFIED", "★ 2026 ★"],
     note: "Valid in every team that has worked with a Javier. Not valid in production.",
@@ -187,7 +187,7 @@ function drawCertificate({ name, feat, lang }) {
   drawStamp(W / 2, 868, t.stamp);
 
   text(t.note, H - 128, { size: 20, weight: "italic", color: COLORS.faint });
-  text("github.com/jbalaguersalas/Javier-delete · © 2026 Shema", H - 102, {
+  text("github.com/jbalaguersalas/The-last-Push-ByJavier · © 2026 Shema", H - 102, {
     size: 18,
     family: "Consolas, monospace",
     color: COLORS.faint,

@@ -37,7 +37,7 @@ for (const block of document.querySelectorAll("[data-support]")) {
     "a",
     {
       class: "btn secondary",
-      href: "https://github.com/jbalaguersalas/Javier-delete",
+      href: "https://github.com/jbalaguersalas/The-last-Push-ByJavier",
       target: "_blank",
       rel: "noopener noreferrer",
     },

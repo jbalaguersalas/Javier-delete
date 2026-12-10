@@ -4,7 +4,7 @@
 
 ## English
 
-Javier-delete is a static website (GitHub Pages) plus a Bash script. There is no server, no database, no login and no tracking. Nothing you type leaves your browser.
+The-last-Push-ByJavier is a static website (GitHub Pages) plus a Bash script. There is no server, no database, no login and no tracking. Nothing you type leaves your browser.
 
 ### How it is protected
 
@@ -19,11 +19,11 @@ Javier-delete is a static website (GitHub Pages) plus a Bash script. There is no
 
 ### Reporting a vulnerability
 
-Please **don't open a public issue**. Use [GitHub private vulnerability reporting](https://github.com/jbalaguersalas/Javier-delete/security/advisories/new). You will get an answer within 7 days.
+Please **don't open a public issue**. Use [GitHub private vulnerability reporting](https://github.com/jbalaguersalas/The-last-Push-ByJavier/security/advisories/new). You will get an answer within 7 days.
 
 ## Español
 
-Javier-delete es una web estática (GitHub Pages) y un script de Bash. No hay servidor, ni base de datos, ni inicio de sesión, ni rastreo. Nada de lo que escribes sale de tu navegador.
+The-last-Push-ByJavier es una web estática (GitHub Pages) y un script de Bash. No hay servidor, ni base de datos, ni inicio de sesión, ni rastreo. Nada de lo que escribes sale de tu navegador.
 
 ### Cómo está protegida
 
@@ -38,4 +38,4 @@ Javier-delete es una web estática (GitHub Pages) y un script de Bash. No hay se
 
 ### Reportar una vulnerabilidad
 
-Por favor, **no abras un issue público**. Usa el [reporte privado de vulnerabilidades de GitHub](https://github.com/jbalaguersalas/Javier-delete/security/advisories/new). Recibirás respuesta en 7 días.
+Por favor, **no abras un issue público**. Usa el [reporte privado de vulnerabilidades de GitHub](https://github.com/jbalaguersalas/The-last-Push-ByJavier/security/advisories/new). Recibirás respuesta en 7 días.

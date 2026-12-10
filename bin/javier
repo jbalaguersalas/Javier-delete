@@ -372,7 +372,7 @@ blame_badge() {
   elif (( score <= 70 )); then colour=f87171
   else colour=ef4444
   fi
-  printf '[![javierized](https://img.shields.io/badge/javierized-%s%%25-%s)](https://jbalaguersalas.github.io/Javier-delete/meter/)\n' "$score" "$colour"
+  printf '[![javierized](https://img.shields.io/badge/javierized-%s%%25-%s)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)\n' "$score" "$colour"
 }
 
 # ----- help -----
@@ -394,7 +394,7 @@ ${BLD}Usage / Uso:${RST}
 No colour meltdown / Sin derretimiento: javier last-push --calm  (or JAVIER_CALM=1)
 No colours at all / Sin colores:        NO_COLOR=1 javier ...
 
-© 2026 Shema · MIT License · https://github.com/jbalaguersalas/Javier-delete
+© 2026 Shema · MIT License · https://github.com/jbalaguersalas/The-last-Push-ByJavier
 EOF
 }
 

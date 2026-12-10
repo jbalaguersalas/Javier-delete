@@ -3,7 +3,7 @@
 // El marcador necesita una URL javascript:, que la CSP no permite escribir en el HTML.
 // Se pone aquí y nunca se ejecuta en esta página: al pulsarlo aquí solo sale un aviso.
 
-const CSS_URL = "https://cdn.jsdelivr.net/gh/jbalaguersalas/Javier-delete@main/javier.css";
+const CSS_URL = "https://cdn.jsdelivr.net/gh/jbalaguersalas/The-last-Push-ByJavier@main/javier.css";
 const BOOKMARK_SCHEME = ["java", "script:"].join(""); // a bookmarklet is only text here / aquí es solo texto
 const BOOKMARKLET = `${BOOKMARK_SCHEME}(()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='${CSS_URL}';document.head.appendChild(l)})()`;
 

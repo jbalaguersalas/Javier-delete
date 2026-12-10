@@ -1,7 +1,7 @@
 // Javierómetro widget. Paste this in any website:
 // Widget del Javierómetro. Pégalo en cualquier web:
 //
-//   <script type="module" src="https://jbalaguersalas.github.io/Javier-delete/meter/widget.js"></script>
+//   <script type="module" src="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/widget.js"></script>
 //
 // Options on the same <script> tag / Opciones en la misma etiqueta <script>:
 //   data-position="bottom-right" | "bottom-left"   (default: bottom-right)
@@ -15,7 +15,7 @@
 import { analyse } from "./rules.js";
 import { scanPage } from "./scan.js";
 
-const HOME = "https://jbalaguersalas.github.io/Javier-delete/meter/";
+const HOME = "https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/";
 const ROOT_TAG = "javier-meter";
 
 // Errors seen while the page is open (only counted, never sent). / Errores vistos (solo se cuentan, nunca se envían).
