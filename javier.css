@@ -1,0 +1,159 @@
+/*
+ * javier.css — The Javier Effect / El Efecto Javier
+ * ------------------------------------------------------------
+ * Add this file to ANY web page and it will look exactly like
+ * Javier just ran `git push` on it.
+ *
+ * Añade este archivo a CUALQUIER web y quedará exactamente como
+ * si Javier acabara de hacer `git push`.
+ *
+ * Undo / Deshacer: remove the <link>. That's it. Javier never could.
+ */
+
+/* 1. Typography: Comic Sans is a lifestyle / Tipografía: Comic Sans es un estilo de vida */
+*,
+*::before,
+*::after {
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive !important;
+  box-sizing: content-box !important;
+}
+
+/* 2. Layout? What layout? / ¿Maquetación? ¿Qué maquetación? */
+html {
+  overflow-x: auto !important;
+}
+
+body {
+  background: repeating-linear-gradient(
+    45deg,
+    #ffff00 0 24px,
+    #ff00ff 24px 48px,
+    #00ffff 48px 72px
+  ) !important;
+  color: #00ff00 !important;
+  transform: rotate(-1.5deg);
+  cursor: wait !important;
+}
+
+/* Flexbox and grid, reversed "for performance" / Flexbox y grid, invertidos "por rendimiento" */
+[style*="flex"],
+nav,
+header,
+footer,
+ul,
+ol {
+  display: flex !important;
+  flex-direction: column-reverse !important;
+}
+
+div:nth-child(3n) {
+  margin-left: 37px !important;
+}
+
+div:nth-child(5n) {
+  transform: rotate(3deg);
+}
+
+section,
+article,
+main {
+  border: 5px dashed red !important;
+  padding: 3px 41px 0 7px !important;
+}
+
+/* 3. Headings with energy / Títulos con energía */
+h1,
+h2,
+h3 {
+  display: inline-block;
+  text-transform: uppercase;
+  color: #ff0000 !important;
+  text-shadow: 3px 3px 0 #0000ff, -3px -3px 0 #00ff00 !important;
+  animation: javier-spin 4s linear infinite;
+}
+
+/* 4. Paragraphs, justified by nobody / Párrafos, justificados por nadie */
+p {
+  text-align: justify !important;
+  letter-spacing: 0.25em !important;
+  line-height: 0.9 !important;
+}
+
+p:nth-of-type(odd) {
+  transform: rotate(1deg) translateX(12px);
+}
+
+p:nth-of-type(even) {
+  direction: rtl;
+}
+
+/* 5. Images: the creative direction / Imágenes: la dirección creativa */
+img,
+video,
+svg {
+  filter: invert(1) hue-rotate(180deg) !important;
+  animation: javier-shake 0.25s infinite;
+}
+
+/* 6. Buttons and links that run away / Botones y enlaces que huyen */
+button,
+a,
+input[type="submit"] {
+  animation: javier-run 2s ease-in-out infinite alternate;
+  background: #ff00ff !important;
+  color: #ffff00 !important;
+  border-radius: 0 !important;
+}
+
+a:hover {
+  font-size: 2em !important;
+}
+
+/* 7. The signature / La firma */
+body::after {
+  content: "🔥 git push --force by Javier · it works on my machine 🔥";
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2147483647;
+  padding: 10px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  background: #000;
+  color: #ff0;
+  animation: javier-blink 1s steps(2) infinite;
+}
+
+/* Animations / Animaciones */
+@keyframes javier-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes javier-shake {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(3px, -2px); }
+  50%  { transform: translate(-3px, 2px); }
+  75%  { transform: translate(2px, 3px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes javier-run {
+  from { transform: translateX(0); }
+  to   { transform: translateX(60px) rotate(8deg); }
+}
+
+@keyframes javier-blink {
+  50% { opacity: 0.3; }
+}
+
+/* Even Javier respects reduced motion / Hasta Javier respeta el movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}

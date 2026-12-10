@@ -1,0 +1,130 @@
+#!/usr/bin/env bash
+# javier — the CLI nobody asked for / el CLI que nadie pidió
+#
+# Everything here is a simulation or works on a COPY of your files.
+# Todo aquí es una simulación o trabaja sobre una COPIA de tus archivos.
+
+set -u
+
+VERSION="0.0.1-broken"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CSS_FILE="$SCRIPT_DIR/../javier.css"
+
+RED=$'\033[31m'
+GRN=$'\033[32m'
+YEL=$'\033[33m'
+MAG=$'\033[35m'
+BLD=$'\033[1m'
+RST=$'\033[0m'
+
+step() {
+  printf '%s\n' "$1"
+  sleep 0.6
+}
+
+cmd_push() {
+  echo "${BLD}${MAG}🔥 Javier is pushing... / Javier está haciendo push...${RST}"
+  echo
+  step "Enumerating objects: 1, done."
+  step "Counting objects: 100% (1/∞), done."
+  step "${YEL}Skipping tests (they were optional anyway)...${RST}"
+  step "${YEL}Deleting every semicolon;;;;${RST}"
+  step "${YEL}Replacing flexbox with <table> for 'compatibility'...${RST}"
+  step "${YEL}Converting all fonts to Comic Sans...${RST}"
+  step "${YEL}Adding !important to 4,382 CSS rules...${RST}"
+  step "${YEL}Commenting out the code that 'didn't do anything'...${RST}"
+  step "${YEL}Committing node_modules (2.3 GB)...${RST}"
+  step "${RED}Force-pushing to main on a Friday at 17:59...${RST}"
+  step "To github.com:everyone/your-project.git"
+  step " + a1b2c3d...d3c2b1a main -> main ${RED}(forced update)${RST}"
+  echo
+  echo "${GRN}Everything up-to-date.${RST} ${BLD}(this is a lie / esto es mentira)${RST}"
+  echo
+  echo "💀 Simulation only. No repository was harmed. This time."
+  echo "💀 Solo es una simulación. Ningún repo ha sufrido daños. Esta vez."
+}
+
+cmd_css() {
+  local input="${1:-}"
+  if [[ -z "$input" ]]; then
+    echo "${RED}Usage / Uso:${RST} javier css <file.html>"
+    exit 1
+  fi
+  if [[ ! -f "$input" ]]; then
+    echo "${RED}File not found / Archivo no encontrado:${RST} $input"
+    exit 1
+  fi
+  if [[ ! -f "$CSS_FILE" ]]; then
+    echo "${RED}javier.css not found / no se encuentra javier.css:${RST} $CSS_FILE"
+    exit 1
+  fi
+
+  local output="${input%.*}.javier.html"
+
+  if grep -qi '</head>' "$input"; then
+    awk -v css="$CSS_FILE" '
+      BEGIN { IGNORECASE = 1 }
+      !done && tolower($0) ~ /<\/head>/ {
+        print "<style>/* javier was here */"
+        while ((getline line < css) > 0) print line
+        print "</style>"
+        done = 1
+      }
+      { print }
+    ' "$input" > "$output"
+  else
+    { echo "<style>/* javier was here */"; cat "$CSS_FILE"; echo "</style>"; cat "$input"; } > "$output"
+  fi
+
+  echo "${MAG}🔥 Javierized / Javierizado:${RST} $output"
+  echo "Your original file is untouched. / Tu archivo original está intacto."
+}
+
+cmd_excuse() {
+  local excuses=(
+    "It works on my machine. / En mi máquina funciona."
+    "That's not a bug, it's a feature. / No es un bug, es una feature."
+    "Someone must have changed my code. / Alguien me ha tocado el código."
+    "It was working yesterday. / Ayer funcionaba."
+    "It's a cache problem. / Es un problema de caché."
+    "I only changed one line. / Solo he cambiado una línea."
+    "The tests are wrong. / Los tests están mal."
+    "Production is just another test environment. / Producción es otro entorno de pruebas."
+    "CSS is not real programming anyway. / El CSS ni siquiera es programar."
+    "I'll fix it in the next commit. / Lo arreglo en el siguiente commit."
+  )
+  echo "🗣️  ${BLD}${excuses[RANDOM % ${#excuses[@]}]}${RST}"
+}
+
+cmd_resolution() {
+  echo "${BLD}🎆 Javier's New Year's Resolutions 2027 / Propósitos de Año Nuevo 2027${RST}"
+  echo
+  echo " 1. Push straight to main. Branches are for trees. / Push directo a main. Las ramas son para los árboles."
+  echo " 2. Never write a test. / No escribir ni un test."
+  echo " 3. Commit messages: 'fix', 'fix2', 'final', 'final_final'."
+  echo " 4. Use !important as punctuation. / Usar !important como signo de puntuación."
+  echo " 5. Deploy on Fridays. Only on Fridays. / Desplegar los viernes. Solo los viernes."
+  echo " 6. Leave every function half done. / Dejar cada función a medias."
+}
+
+cmd_help() {
+  cat <<EOF
+${BLD}javier${RST} v$VERSION — breaking projects since forever / rompiendo proyectos desde siempre
+
+${BLD}Usage / Uso:${RST}
+  javier push              Simulate a Javier push      / Simula un push de Javier
+  javier css <file.html>   Create a javierized copy    / Crea una copia javierizada
+  javier excuse            Random excuse               / Excusa aleatoria
+  javier resolution        New Year's resolutions 2027 / Propósitos de Año Nuevo 2027
+  javier help              This help                   / Esta ayuda
+EOF
+}
+
+case "${1:-help}" in
+  push)       cmd_push ;;
+  css)        shift; cmd_css "${1:-}" ;;
+  excuse)     cmd_excuse ;;
+  resolution) cmd_resolution ;;
+  -v|--version|version) echo "$VERSION" ;;
+  *)          cmd_help ;;
+esac
