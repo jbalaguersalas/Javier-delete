@@ -3,6 +3,8 @@
 #
 # Everything here is a simulation or works on a COPY of your files.
 # Todo aquí es una simulación o trabaja sobre una COPIA de tus archivos.
+#
+# © 2026 Shema · MIT License
 
 set -u
 
@@ -141,7 +143,47 @@ cmd_last_push() {
   step "${YEL}23:59${RST}  ${RED}500 Internal Server Error${RST}"
   step "${YEL}00:00${RST}  Resolution: \"Push more often.\" / Propósito: \"Hacer más push.\""
   echo
+  meltdown
+  echo
   echo "🕯️  In memory of the 47 commits. / En memoria de los 47 commits."
+}
+
+# Terminal colour meltdown. Skipped when the output is not a terminal or with --calm.
+# Derretimiento de colores en la terminal. Se salta si la salida no es una terminal o con --calm.
+meltdown() {
+  if [[ ! -t 1 || "${JAVIER_CALM:-0}" == 1 ]]; then
+    echo "${RED}💀 SYSTEM MELTDOWN / COLAPSO DEL SISTEMA 💀${RST}"
+    return
+  fi
+
+  local cols=$(( $(tput cols 2>/dev/null || echo 80) - 1 ))
+  local chars='█▓▒░#@$%&!?☠Ж∑¥'
+  local words=("JAVIER" "!important" "500" "git push --force" "💀" "HEAD~47" "NaN" "undefined")
+  local frame line i c
+
+  tput civis 2>/dev/null
+  trap 'tput cnorm 2>/dev/null; printf "%s\n" "$RST"; exit 130' INT
+
+  for frame in $(seq 1 36); do
+    line=""
+    for (( i = 0; i < cols; i++ )); do
+      if (( RANDOM % 14 == 0 )); then
+        c="${words[RANDOM % ${#words[@]}]}"
+        (( i += ${#c} - 1 ))
+      else
+        c="${chars:RANDOM % ${#chars}:1}"
+      fi
+      line+=$'\033'"[38;5;$((RANDOM % 216 + 16));48;5;$((RANDOM % 216 + 16))m${c}"
+    done
+    printf '%s%s\n' "$line" "$RST"
+    sleep 0.04
+  done
+
+  printf '\n%s' $'\033[1;5;97;41m'
+  printf '  💀 SYSTEM MELTDOWN / COLAPSO DEL SISTEMA 💀  '
+  printf '%s\n' "$RST"
+  tput cnorm 2>/dev/null
+  trap - INT
 }
 
 cmd_help() {
@@ -156,6 +198,11 @@ ${BLD}Usage / Uso:${RST}
   javier bugs              Random bug from the catalogue / Bug aleatorio del catálogo
   javier last-push         Relive The Last Push        / Revive El último push
   javier help              This help                   / Esta ayuda
+
+Calm mode (no colour meltdown) / Modo tranquilo (sin derretimiento):
+  JAVIER_CALM=1 javier last-push
+
+© 2026 Shema · MIT License · https://github.com/jbalaguersalas/Javier-delete
 EOF
 }
 

@@ -12,6 +12,9 @@
 ![css](https://img.shields.io/badge/CSS-!important-ff00ff)
 ![deploys](https://img.shields.io/badge/deploys-fridays%20only-yellow)
 ![works on](https://img.shields.io/badge/works%20on-my%20machine-brightgreen)
+![license](https://img.shields.io/badge/license-MIT-blue)
+
+**[▶️ Live demo](https://jbalaguersalas.github.io/Javier-delete/demo/)** · **[🔥 The command](#-the-javier-command)** · **[🪦 The Last Push](#-the-last-push)** · **[🐛 Report a bug](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose)**
 
 </div>
 
@@ -85,7 +88,7 @@ javier css page.html     # Create a "javierized" copy of any web page
 javier excuse            # Get a random excuse
 javier resolution        # Javier's New Year's resolutions
 javier bugs              # Random bug from the official catalogue
-javier last-push         # Relive "The Last Push", minute by minute
+javier last-push         # Relive "The Last Push", ending in a colour meltdown
 javier help              # Help
 ```
 
@@ -121,8 +124,28 @@ Open [the live demo](https://jbalaguersalas.github.io/Javier-delete/demo/) and c
 | --- | --- |
 | `git push` | The classic: Comic Sans, stripes, spinning headings. **37 bugs.** |
 | `git push --force` | Cards fly away, text blurs and the "Buy" button escapes. **412 bugs.** |
-| `☢️ The Last Push` | `* { position: absolute }`: the whole website piles up in one corner. **2,847 bugs. 500 error.** |
+| `☢️ The Last Push` | Total colour meltdown. **Bugs: ∞.** See below. |
 | `git revert` | Undoes everything... when it works. Sometimes it fails: _"Javier pushed on top"_. |
+
+### ☢️ The Last Push, live
+
+<p align="center">
+  <img src="assets/javier-meltdown.gif" alt="The Last Push: the website melts into colours, error popups and a blue screen" width="720">
+</p>
+
+What happens, in 7 seconds:
+
+- 🌈 **Colours go crazy:** the whole page spins through every hue, with a rainbow layer that inverts everything it touches.
+- 📺 **TV glitch:** scanlines and inverted bands jumping across the screen.
+- 🪟 **Error popups everywhere:** _"Segmentation fault"_, _"Merge conflict in: EVERYTHING"_, _"Are you sure you want to delete production? Javier: yes"_.
+- 🔤 **The text rots** letter by letter, and words turn into `JAVIER`.
+- 🖥️ **A console floods** with `FATAL git reset --hard HEAD~47`.
+- 💀 **Rain of skulls, bugs and fire.** The cursor becomes a 🐛.
+- 📉 **The bug counter** races to **∞** and the browser tab title flashes _"💀 JAVIER WAS HERE 💀"_.
+- 🟦 **The finale:** a blue screen of death. _"Your website ran into a problem caused by Javier"_, stuck at 47%.
+- ↩️ **`git revert`** brings everything back... **on the second try**. The first one always fails.
+
+> ⚠️ **Photosensitivity:** before starting, the demo shows a warning and asks for confirmation. If your system has "reduce motion" turned on, the effects are much calmer.
 
 **Bookmarklet:** create a bookmark with this URL and click it on any website:
 
@@ -319,7 +342,7 @@ Rule: **never** push directly to `main`. We are not Javier.
 
 ## 📄 License
 
-**WTFPL-ish**: do whatever you want, but if your project breaks, blame Javier.
+[MIT](LICENSE) © 2026 **Shema**. Do whatever you want, but if your project breaks, blame Javier.
 
 ---
 
@@ -327,6 +350,6 @@ Rule: **never** push directly to `main`. We are not Javier.
 
 _Made with 💀 and `!important` in honour of Javier._
 
-**[@jbalaguersalas](https://github.com/jbalaguersalas)**
+**© 2026 Shema** · [@jbalaguersalas](https://github.com/jbalaguersalas)
 
 </div>

@@ -12,6 +12,9 @@
 ![css](https://img.shields.io/badge/CSS-!important-ff00ff)
 ![deploys](https://img.shields.io/badge/despliegues-solo%20viernes-yellow)
 ![works on](https://img.shields.io/badge/funciona%20en-mi%20m%C3%A1quina-brightgreen)
+![license](https://img.shields.io/badge/licencia-MIT-blue)
+
+**[▶️ Demo online](https://jbalaguersalas.github.io/Javier-delete/demo/)** · **[🔥 El comando](#-el-comando-javier)** · **[🪦 El último push](#-el-último-push)** · **[🐛 Reportar un bug](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose)**
 
 </div>
 
@@ -85,7 +88,7 @@ javier css pagina.html   # Crea una copia "javierizada" de cualquier web
 javier excuse            # Excusa aleatoria
 javier resolution        # Propósitos de Año Nuevo de Javier
 javier bugs              # Bug aleatorio del catálogo oficial
-javier last-push         # Revive "El último push", minuto a minuto
+javier last-push         # Revive "El último push", con derretimiento de colores al final
 javier help              # Ayuda
 ```
 
@@ -121,8 +124,28 @@ Abre [la demo online](https://jbalaguersalas.github.io/Javier-delete/demo/) y el
 | --- | --- |
 | `git push` | El clásico: Comic Sans, rayas y títulos girando. **37 bugs.** |
 | `git push --force` | Las tarjetas salen volando, el texto se emborrona y el botón "Comprar" se escapa. **412 bugs.** |
-| `☢️ The Last Push` | `* { position: absolute }`: toda la web se amontona en una esquina. **2.847 bugs. Error 500.** |
+| `☢️ The Last Push` | Derretimiento total de colores. **Bugs: ∞.** Mira abajo. |
 | `git revert` | Lo deshace todo... cuando funciona. A veces falla: _"Javier ha hecho push encima"_. |
+
+### ☢️ El último push, en directo
+
+<p align="center">
+  <img src="assets/javier-meltdown.gif" alt="El último push: la web se derrite en colores, ventanas de error y una pantalla azul" width="720">
+</p>
+
+Qué pasa, en 7 segundos:
+
+- 🌈 **Los colores se vuelven locos:** toda la página recorre todos los tonos, con una capa arcoíris que invierte todo lo que toca.
+- 📺 **Glitch de televisión:** líneas de barrido y franjas invertidas que saltan por la pantalla.
+- 🪟 **Ventanas de error por todas partes:** _"Segmentation fault"_, _"Merge conflict in: EVERYTHING"_, _"¿Seguro que quieres borrar producción? Javier: yes"_.
+- 🔤 **El texto se pudre** letra a letra, y las palabras se convierten en `JAVIER`.
+- 🖥️ **Una consola se desborda** con `FATAL git reset --hard HEAD~47`.
+- 💀 **Lluvia de calaveras, bichos y fuego.** El cursor se convierte en un 🐛.
+- 📉 **El contador de bugs** sube hasta **∞** y el título de la pestaña parpadea _"💀 JAVIER WAS HERE 💀"_.
+- 🟦 **El final:** una pantalla azul de la muerte. _"Tu web ha tenido un problema por culpa de Javier"_, atascada en el 47 %.
+- ↩️ **`git revert`** lo devuelve todo a la normalidad... **al segundo intento**. El primero siempre falla.
+
+> ⚠️ **Fotosensibilidad:** antes de empezar, la demo muestra un aviso y pide confirmación. Si tu sistema tiene activado "reducir movimiento", los efectos son mucho más suaves.
 
 **Bookmarklet:** crea un marcador con esta URL y haz clic en él en cualquier web:
 
@@ -319,7 +342,7 @@ Regla: **nunca** hagas push directo a `main`. No somos Javier.
 
 ## 📄 Licencia
 
-**Tipo WTFPL**: haz lo que quieras, pero si tu proyecto se rompe, la culpa es de Javier.
+[MIT](LICENSE) © 2026 **Shema**. Haz lo que quieras, pero si tu proyecto se rompe, la culpa es de Javier.
 
 ---
 
@@ -327,6 +350,6 @@ Regla: **nunca** hagas push directo a `main`. No somos Javier.
 
 _Hecho con 💀 y `!important` en honor a Javier._
 
-**[@jbalaguersalas](https://github.com/jbalaguersalas)**
+**© 2026 Shema** · [@jbalaguersalas](https://github.com/jbalaguersalas)
 
 </div>
