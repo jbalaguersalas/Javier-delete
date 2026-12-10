@@ -15,6 +15,14 @@
 
 </div>
 
+<p align="center">
+  <img src="assets/javier-push.gif" alt="Una web limpia antes y después de un push de Javier" width="720">
+</p>
+
+<p align="center">
+  <a href="https://jbalaguersalas.github.io/Javier-delete/demo/"><b>👉 Pruébalo tú mismo: sé Javier durante un clic 👈</b></a>
+</p>
+
 ---
 
 > **⚠️ AVISO:** Si tienes un amigo como Javier, cambia tus contraseñas, protege tu rama `main` y nunca, jamás, le des permisos de escritura.
@@ -111,7 +119,7 @@ Qué hace:
 - 🖼️ Imágenes invertidas y temblando
 - 📢 Un banner fijo: _"git push --force by Javier · it works on my machine"_
 
-Abre [`demo/index.html`](demo/index.html) en el navegador y pulsa el botón **`git push --javier`**. Púlsalo otra vez para revertir. (En la vida real no se puede.)
+Abre [la demo online](https://jbalaguersalas.github.io/Javier-delete/demo/) y pulsa el botón **`git push --javier`**. Púlsalo otra vez para revertir. (En la vida real no se puede.)
 
 **Bookmarklet:** crea un marcador con esta URL y haz clic en él en cualquier web:
 
@@ -141,14 +149,14 @@ a1b2c3d  fix
 b2c3d4e  fix otra vez
 c3d4e5f  ahora sí funciona (no funciona)
 d4e5f6a  quitados los tests porque fallaban
-e5f6a7b  pequeño cambio de css       (2.847 archivos modificados)
+e5f6a7b  small fix                (el de "El último push")
 f6a7b8c  revert revert revert
 0a1b2c3  final_final_v2_ok_ESTE_SI
 ```
 
 ## 🪦 El último push
 
-> _"Es solo un pequeño cambio de CSS."_ — Javier, 17:58, viernes 31 de diciembre
+> _"Es solo un pequeño cambio de CSS."_ — Javier, 17:58, viernes 31 de diciembre de 2027
 
 **Informe oficial de incidencia · Gravedad: 💀💀💀💀💀**
 
