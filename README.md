@@ -30,23 +30,35 @@
 
 > **⚠️ WARNING:** If you have a friend like Javier, change your passwords, protect your `main` branch and never, ever, give him write access.
 
+## 💡 What is this?
+
+**Javier** is a developer whose `git push` breaks any project. He isn't one specific person: every team has a Javier. The one who pushes to `main` on a Friday at 17:59, puts `!important` everywhere, says _"it works on my machine"_ and leaves the tests _"for later"_.
+
+He doesn't write code. He writes **incidents**. This repository is a tribute to incomplete, incorrect code that can break any project, and a tool to make sure yours isn't one of them.
+
+The project has two halves:
+
+| | What | For whom |
+| --- | --- | --- |
+| 🛠 **The useful part** | The **[📟 Javierómetro](#-javierómetro-0-javierized--perfect)**: a free quality checker for any website, in one line. Like SonarQube, but simple: it tells you what is wrong (accessibility, CSS, security, basics) and how much. **0% = perfect.** Plus [`javier blame`](#-javier-blame-how-javier-are-you), which grades your git history. | Anyone with a website, a portfolio or a repo. |
+| 😂 **The fun part** | A demo that breaks websites, a game, a certificate and the legend of Javier. | Anyone who has survived a Javier. |
+
+**Why?** Every bug in this repo is something a real developer has done. Laughing at Javier is the easiest way to remember not to be him, and the Javierómetro turns that joke into a checklist you can actually use.
+
 ## 📑 Table of Contents
 
 **Start here**
-- [Try it in 30 seconds](#-try-it-in-30-seconds)
+- [What is this?](#-what-is-this) · [Javierómetro: 0% javierized = perfect](#-javierómetro-0-javierized--perfect) · [Try it in 30 seconds](#-try-it-in-30-seconds)
 
 **Play**
 - [Demo: break a website](#-demo-break-a-website) · [The Last Push, live](#-the-last-push-live) · [Meanwhile, Javier...](#-meanwhile-javier)
 - [Game: Catch Javier](#-game-catch-javier) · [Certificate: I survived Javier](#-certificate-i-survived-javier)
 
-**For your website**
-- [Javierómetro: 0% javierized = perfect](#-javierómetro-0-javierized--perfect)
-
 **The command**
 - [The `javier` command](#-the-javier-command) · [`javier blame`: how Javier are you?](#-javier-blame-how-javier-are-you)
 
 **The legend**
-- [Who is Javier?](#-who-is-javier) · [The Javier Effect](#-the-javier-effect) · [The Javier dictionary](#-the-javier-dictionary)
+- [The Javier Effect](#-the-javier-effect) · [The Javier dictionary](#-the-javier-dictionary)
 - [The Last Push](#-the-last-push) · [Hall of Shame](#-hall-of-shame) · [Javier's Bugs](#-javiers-bugs) · [New Year's Resolutions 2027](#-new-years-resolutions-2027)
 
 **Community**
@@ -54,6 +66,57 @@
 
 **Under the hood**
 - [How it's built](#-how-its-built) · [Accessibility](#-accessibility) · [Security](#-security) · [FAQ](#-faq) · [Roadmap](#-roadmap) · [Credits](#-credits) · [License](#-license)
+
+---
+
+## 📟 Javierómetro: 0% javierized = perfect
+
+Like SonarQube, but simple and **upside down**: paste one line, and it lists what is wrong with your page and how bad it is. The lower, the better. **0% javierized means Javier never touched your website.** Put it on your portfolio and prove it.
+
+<p align="center">
+  <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/"><b>👉 Try the Javierómetro 👈</b></a>
+</p>
+
+**1. Widget for your website or portfolio.** Paste one line before `</body>`:
+
+```html
+<script type="module" src="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/widget.js"></script>
+```
+
+A small badge appears in the corner: **💀 0% javierized**. Click it to see what Javier did, with his excuses. Options: `data-position="bottom-left"` and `data-lang="es"`.
+
+**2. Badge for your README.** Run `javier blame` in your repo and copy the line it prints at the end, or make one on the [Javierómetro page](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/#badge-title):
+
+[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)
+
+What it checks, and how Javier explains each one:
+
+| Check | Javier says |
+| --- | --- |
+| Images without `alt` | _"Blind users can imagine them."_ |
+| Buttons or links with no name | _"The icon is self-explanatory."_ |
+| Form fields without a label | _"The placeholder is enough."_ |
+| No `<h1>`, or several | _"Everything is important, so everything is h1."_ |
+| Headings that skip levels | _"h4 looked nicer."_ |
+| No `lang`, `<title>` or mobile viewport | _"The page speaks every language."_ |
+| `!important` in your CSS | _"It's punctuation."_ |
+| Inline styles | _"Closer to the element, faster."_ |
+| Comic Sans | _"It's the most readable font."_ |
+| `target="_blank"` without `noopener` | _"Security is for seniors."_ |
+| Insecure `http://` resources | _"The S in HTTPS is optional."_ |
+| Errors in the console | _"Red is a nice colour."_ |
+
+| Grade | Score | Verdict |
+| --- | --- | --- |
+| 🟢 **A+** | 0% | Javier never touched this. |
+| 🟢 **A** | 1-10% | Almost spotless. Keep Javier away. |
+| 🟡 **B** | 11-25% | Javier walked past. |
+| 🟠 **C** | 26-45% | Javier has commit rights. |
+| 🔴 **D** | 46-70% | Javier is the tech lead. |
+| 🔴 **F** | 71-100% | 100% Javier. Hide the production keys. |
+
+> 🔒 It only **reads** the page, in the visitor's browser: nothing is sent anywhere, no cookies, and it never changes your styles (it lives in its own Shadow DOM). It's a fun score, not an official audit. And yes, we eat our own dog food: every page of this project scores **0%**, except the demo, which is broken on purpose.
+
 
 ---
 
@@ -186,58 +249,6 @@ It comes with a certificate number, the date, Javier's (very messy) signature, S
 
 ---
 
-# 📟 For your website
-
-## 📟 Javierómetro: 0% javierized = perfect
-
-Like a code-quality report, but **upside down**: the lower, the better. **0% javierized means Javier never touched your website.** Put it on your portfolio and prove it.
-
-<p align="center">
-  <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/"><b>👉 Try the Javierómetro 👈</b></a>
-</p>
-
-**1. Widget for your website or portfolio.** Paste one line before `</body>`:
-
-```html
-<script type="module" src="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/widget.js"></script>
-```
-
-A small badge appears in the corner: **💀 0% javierized**. Click it to see what Javier did, with his excuses. Options: `data-position="bottom-left"` and `data-lang="es"`.
-
-**2. Badge for your README.** Run `javier blame` in your repo and copy the line it prints at the end, or make one on the [Javierómetro page](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/#badge-title):
-
-[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)
-
-What it checks, and how Javier explains each one:
-
-| Check | Javier says |
-| --- | --- |
-| Images without `alt` | _"Blind users can imagine them."_ |
-| Buttons or links with no name | _"The icon is self-explanatory."_ |
-| Form fields without a label | _"The placeholder is enough."_ |
-| No `<h1>`, or several | _"Everything is important, so everything is h1."_ |
-| Headings that skip levels | _"h4 looked nicer."_ |
-| No `lang`, `<title>` or mobile viewport | _"The page speaks every language."_ |
-| `!important` in your CSS | _"It's punctuation."_ |
-| Inline styles | _"Closer to the element, faster."_ |
-| Comic Sans | _"It's the most readable font."_ |
-| `target="_blank"` without `noopener` | _"Security is for seniors."_ |
-| Insecure `http://` resources | _"The S in HTTPS is optional."_ |
-| Errors in the console | _"Red is a nice colour."_ |
-
-| Grade | Score | Verdict |
-| --- | --- | --- |
-| 🟢 **A+** | 0% | Javier never touched this. |
-| 🟢 **A** | 1-10% | Almost spotless. Keep Javier away. |
-| 🟡 **B** | 11-25% | Javier walked past. |
-| 🟠 **C** | 26-45% | Javier has commit rights. |
-| 🔴 **D** | 46-70% | Javier is the tech lead. |
-| 🔴 **F** | 71-100% | 100% Javier. Hide the production keys. |
-
-> 🔒 It only **reads** the page, in the visitor's browser: nothing is sent anywhere, no cookies, and it never changes your styles (it lives in its own Shadow DOM). It's a fun score, not an official audit. And yes, we eat our own dog food: every page of this project scores **0%**, except the demo, which is broken on purpose.
-
----
-
 # 💻 The command
 
 ## 🔥 The `javier` command
@@ -305,14 +316,6 @@ Only one person? `javier blame "Javier"` filters by author. Share your score in 
 ---
 
 # 📜 The legend
-
-## 👤 Who is Javier?
-
-Javier is a developer. Allegedly.
-
-He doesn't write code. He writes **incidents**. Every `git push` he makes is a historic event: the CSS changes, the layout collapses, the tests stop existing and production becomes a "learning experience".
-
-This repository is a **tribute to incomplete, incorrect code that can break any project**. A monument. A warning. A commemoration.
 
 ## 🌀 The Javier Effect
 
