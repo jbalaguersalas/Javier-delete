@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💀 Javier-delete
+# 💀 The-last-Push-ByJavier
 
 ### _Un `git push`. Cero supervivientes._
 
@@ -14,13 +14,13 @@
 ![works on](https://img.shields.io/badge/funciona%20en-mi%20m%C3%A1quina-brightgreen)
 
 **Las de verdad (Javier no tiene acceso):**
-[![CI](https://github.com/jbalaguersalas/Javier-delete/actions/workflows/ci.yml/badge.svg)](https://github.com/jbalaguersalas/Javier-delete/actions/workflows/ci.yml)
+[![CI](https://github.com/jbalaguersalas/The-last-Push-ByJavier/actions/workflows/ci.yml/badge.svg)](https://github.com/jbalaguersalas/The-last-Push-ByJavier/actions/workflows/ci.yml)
 ![tests](https://img.shields.io/badge/tests-58%20pasan-success)
 ![dependencias](https://img.shields.io/badge/dependencias%20en%20la%20web-0-success)
 ![licencia](https://img.shields.io/badge/licencia-MIT-blue)
-[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/Javier-delete/meter/)
+[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)
 
-**[🏠 Web](https://jbalaguersalas.github.io/Javier-delete/)** · **[▶️ Demo](https://jbalaguersalas.github.io/Javier-delete/demo/)** · **[🎮 Juego](https://jbalaguersalas.github.io/Javier-delete/game/)** · **[🏅 Certificado](https://jbalaguersalas.github.io/Javier-delete/certificate/)** · **[📟 Javierómetro](https://jbalaguersalas.github.io/Javier-delete/meter/)** · **[🔥 El comando](#-el-comando-javier)** · **[🐛 Reportar un bug](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose)** · **[❤️ Apoyar](#-apoya-a-cualquier-javier-del-mundo)**
+**[🏠 Web](https://jbalaguersalas.github.io/The-last-Push-ByJavier/)** · **[▶️ Demo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/)** · **[🎮 Juego](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/)** · **[🏅 Certificado](https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/)** · **[📟 Javierómetro](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)** · **[🔥 El comando](#-el-comando-javier)** · **[🐛 Reportar un bug](https://github.com/jbalaguersalas/The-last-Push-ByJavier/issues/new/choose)** · **[❤️ Apoyar](#-apoya-a-cualquier-javier-del-mundo)**
 
 </div>
 
@@ -63,7 +63,7 @@ Tres formas de convertirte en Javier, de la más fácil a la más peligrosa:
 
 | | Cómo | Tiempo |
 | --- | --- | --- |
-| 🌐 | Abre la **[web](https://jbalaguersalas.github.io/Javier-delete/)** y pulsa **Rompe una web**. | 5 s |
+| 🌐 | Abre la **[web](https://jbalaguersalas.github.io/The-last-Push-ByJavier/)** y pulsa **Rompe una web**. | 5 s |
 | 🔖 | En la web, arrastra el botón **🔥 Javierize** a tu barra de marcadores. Abre cualquier página y púlsalo. | 15 s |
 | 💻 | Clona el repo y ejecuta `bin/javier push`, o `bin/javier blame` dentro de uno de tus proyectos. | 30 s |
 
@@ -84,7 +84,7 @@ Toda la magia está en [`javier.css`](javier.css). Añádelo a **cualquier** web
 - 🖼 Imágenes invertidas y temblando
 - 📢 Un banner fijo: _"git push --force by Javier · it works on my machine"_
 
-En la **[demo online](https://jbalaguersalas.github.io/Javier-delete/demo/)**, elige tu nivel de destrucción:
+En la **[demo online](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/)**, elige tu nivel de destrucción:
 
 | Botón | Qué pasa |
 | --- | --- |
@@ -96,16 +96,16 @@ En la **[demo online](https://jbalaguersalas.github.io/Javier-delete/demo/)**, e
 
 **Úsalo en cualquier web** (solo cambia tu pantalla, recarga para arreglarlo):
 
-- **Marcador:** arrastra el botón 🔥 **Javierize** de la [web](https://jbalaguersalas.github.io/Javier-delete/#bookmarklet-title) a tu barra de marcadores. O crea un marcador con esta URL:
+- **Marcador:** arrastra el botón 🔥 **Javierize** de la [web](https://jbalaguersalas.github.io/The-last-Push-ByJavier/#bookmarklet-title) a tu barra de marcadores. O crea un marcador con esta URL:
 
   ```js
-  javascript:(()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/gh/jbalaguersalas/Javier-delete@main/javier.css';document.head.appendChild(l)})()
+  javascript:(()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/gh/jbalaguersalas/The-last-Push-ByJavier@main/javier.css';document.head.appendChild(l)})()
   ```
 
 - **En tu propia página:**
 
   ```html
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jbalaguersalas/Javier-delete@main/javier.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jbalaguersalas/The-last-Push-ByJavier@main/javier.css">
   ```
 
 > Algunas webs (GitHub, Google, bancos) bloquean el CSS externo con su propia política de seguridad, así que ahí no pasa nada.
@@ -149,7 +149,7 @@ Mientras la web arde, **¿dónde está Javier?** La demo te lo dice en directo, 
 Javier aparece en los servidores de producción listo para hacer push. **Tienes 30 segundos para pararlo.**
 
 <p align="center">
-  <a href="https://jbalaguersalas.github.io/Javier-delete/game/"><b>👉 Jugar ahora 👈</b></a>
+  <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/"><b>👉 Jugar ahora 👈</b></a>
 </p>
 
 - 😈 **JAVIER** (rojo, borde continuo): dale antes de que haga push. Cada push que se le escapa daña producción.
@@ -164,7 +164,7 @@ Se juega con el ratón, tocando en el móvil o con el **teclado numérico** (7 8
 
 Al acabar la partida, pulsa **Reta a un amigo**. Comparte (o copia) un mensaje con tu puntuación y un enlace de reto:
 
-> 🎮 He parado 46 push de Javier y he hecho 890 puntos. ¿Me superas? https://jbalaguersalas.github.io/Javier-delete/game/?beat=890
+> 🎮 He parado 46 push de Javier y he hecho 890 puntos. ¿Me superas? https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/?beat=890
 
 Quien lo abre ve _"🎯 Un amigo hizo 890 puntos. ¡Supéralo!"_, y al final: **reto superado**, **empate** o **esta vez no**.
 
@@ -173,7 +173,7 @@ Quien lo abre ve _"🎯 Un amigo hizo 890 puntos. ¡Supéralo!"_, y al final: **
 ¿Has sobrevivido a un Javier? Consigue tu certificado oficial.
 
 <p align="center">
-  <a href="https://jbalaguersalas.github.io/Javier-delete/certificate/"><b>👉 Consigue tu certificado 👈</b></a>
+  <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/"><b>👉 Consigue tu certificado 👈</b></a>
 </p>
 
 1. Escribe tu nombre.
@@ -193,20 +193,20 @@ Lleva número de certificado, fecha, la firma (muy desordenada) de Javier, la fi
 Como un informe de calidad de código, pero **al revés**: cuanto más bajo, mejor. **0 % javierizado significa que Javier nunca tocó tu web.** Ponlo en tu portfolio y demuéstralo.
 
 <p align="center">
-  <a href="https://jbalaguersalas.github.io/Javier-delete/meter/"><b>👉 Prueba el Javierómetro 👈</b></a>
+  <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/"><b>👉 Prueba el Javierómetro 👈</b></a>
 </p>
 
 **1. Widget para tu web o portfolio.** Pega una línea antes de `</body>`:
 
 ```html
-<script type="module" src="https://jbalaguersalas.github.io/Javier-delete/meter/widget.js"></script>
+<script type="module" src="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/widget.js"></script>
 ```
 
 Aparece una insignia en la esquina: **💀 0 % javierizado**. Púlsala para ver qué hizo Javier, con sus excusas. Opciones: `data-position="bottom-left"` y `data-lang="es"`.
 
-**2. Insignia para tu README.** Ejecuta `javier blame` en tu repo y copia la línea que imprime al final, o créala en la [página del Javierómetro](https://jbalaguersalas.github.io/Javier-delete/meter/#badge-title):
+**2. Insignia para tu README.** Ejecuta `javier blame` en tu repo y copia la línea que imprime al final, o créala en la [página del Javierómetro](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/#badge-title):
 
-[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/Javier-delete/meter/)
+[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)
 
 Qué revisa, y cómo lo explica Javier:
 
@@ -243,8 +243,8 @@ Qué revisa, y cómo lo explica Javier:
 ## 🔥 El comando `javier`
 
 ```bash
-git clone https://github.com/jbalaguersalas/Javier-delete.git
-cd Javier-delete
+git clone https://github.com/jbalaguersalas/The-last-Push-ByJavier.git
+cd The-last-Push-ByJavier
 chmod +x bin/javier
 export PATH="$PATH:$(pwd)/bin"   # opcional: invoca a Javier desde cualquier sitio
 ```
@@ -520,7 +520,7 @@ Todo el mundo tiene un Javier. A lo mejor trabajas con uno. A lo mejor **eres** 
 2. Añade una fila a la tabla **Muro de los Javieres**, en `README.es.md` y, si puedes, también en `README.md`.
 3. Abre un pull request. Lo revisará una persona (no Javier).
 
-También puedes reportar lo que ha roto tu Javier con el [**formulario 🐛 Bug de Javier**](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose). Javier bot le pone un número JAV-xxx y responde con una de sus excusas.
+También puedes reportar lo que ha roto tu Javier con el [**formulario 🐛 Bug de Javier**](https://github.com/jbalaguersalas/The-last-Push-ByJavier/issues/new/choose). Javier bot le pone un número JAV-xxx y responde con una de sus excusas.
 
 > 🙏 Cambia los nombres. La idea es reírse, no señalar a nadie. Menos a Javier.
 
@@ -671,7 +671,7 @@ Cualquier parecido con desarrolladores reales es pura coincidencia. Y culpa de J
 - [ ] Marcador completo que también lleve El último push a cualquier web
 - [ ] `javier.css` con versión fija y comprobación de integridad (SRI) para quien lo enlace
 - [ ] Test "¿Eres un Javier?"
-- [ ] `npx javier-delete`, para usar el comando sin clonar
+- [ ] `npx the-last-push-byjavier`, para usar el comando sin clonar
 - [ ] Extensión de Chrome y un tema de VS Code ("Javier Dark")
 
 ¿Quieres alguna? Abre un issue o, mejor aún, un pull request.

@@ -1,4 +1,4 @@
-# 💀 Javier-delete · Contexto para retomar el proyecto
+# 💀 The-last-Push-ByJavier · Contexto para retomar el proyecto
 
 > **Para qué sirve este documento:** pégalo (o di "lee `docs/CONTEXTO.md`") al empezar una sesión nueva con la IA. Tiene todo lo hecho, cómo está montado, las reglas que hay que respetar y lo que queda pendiente, sobre todo para **mejorar el Javierómetro**.
 >
@@ -10,14 +10,14 @@
 
 | Qué | Dónde |
 | --- | --- |
-| Repositorio | https://github.com/jbalaguersalas/Javier-delete |
-| Web (portada) | https://jbalaguersalas.github.io/Javier-delete/ |
-| Demo | https://jbalaguersalas.github.io/Javier-delete/demo/ |
-| Juego | https://jbalaguersalas.github.io/Javier-delete/game/ |
-| Certificado | https://jbalaguersalas.github.io/Javier-delete/certificate/ |
-| **Javierómetro** | https://jbalaguersalas.github.io/Javier-delete/meter/ |
+| Repositorio | https://github.com/jbalaguersalas/The-last-Push-ByJavier |
+| Web (portada) | https://jbalaguersalas.github.io/The-last-Push-ByJavier/ |
+| Demo | https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/ |
+| Juego | https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/ |
+| Certificado | https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/ |
+| **Javierómetro** | https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/ |
 | Donaciones | https://ko-fi.com/Shema0 |
-| Carpeta local | `C:\Users\TB Val 07.DESKTOP-G93BCBN\Javier-delete` |
+| Carpeta local | `C:\Users\TB Val 07.DESKTOP-G93BCBN\Javier-delete` (pendiente de renombrar) |
 
 ---
 
@@ -102,12 +102,12 @@ npm run format   # arregla el formato
 ### Cómo se usa
 ```html
 <!-- Antes de </body>. Opciones: data-position="bottom-left", data-lang="es" -->
-<script type="module" src="https://jbalaguersalas.github.io/Javier-delete/meter/widget.js"></script>
+<script type="module" src="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/widget.js"></script>
 ```
 Sale una insignia en la esquina (**💀 0% javierized**). Al pulsarla se abre un panel con la nota (A+ a F) y cada fallo con la excusa de Javier. Tiene un botón **Volver a analizar**.
 
 Insignia para el README: `javier blame` la imprime con la nota real, o se crea en la página del Javierómetro:
-`[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/Javier-delete/meter/)`
+`[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)`
 
 ### Cómo funciona
 - **`scan.js`** lee la página **solo en el navegador** (`scanPage(document, { ignore, consoleErrors })`) y devuelve una lista de números (`PageFacts`).

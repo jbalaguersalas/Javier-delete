@@ -112,7 +112,7 @@ test("blame badge uses the Javierómetro colours / la insignia usa los colores d
     const out = bash(`blame_badge ${grade.max}`).out.trim();
     assert.equal(
       out,
-      `[![javierized](https://img.shields.io/badge/javierized-${grade.max}%25-${grade.colour.slice(1)})](https://jbalaguersalas.github.io/Javier-delete/meter/)`,
+      `[![javierized](https://img.shields.io/badge/javierized-${grade.max}%25-${grade.colour.slice(1)})](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)`,
     );
   }
 });
