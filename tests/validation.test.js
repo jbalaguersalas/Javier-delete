@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { NAME_MAX, parseChoice, parseName, toSlug } from "../certificate/validation.js";
+import { NAME_MAX, certificateNumber, parseChoice, parseName, toSlug } from "../certificate/validation.js";
+
+test("certificate numbers are stable and always 5 digits / los números son estables y siempre de 5 cifras", () => {
+  assert.equal(certificateNumber("Marco de Miguel"), certificateNumber("Marco de Miguel"));
+  assert.notEqual(certificateNumber("Marco de Miguel"), certificateNumber("Marco de Migue"));
+  for (const name of ["", "a", "José Núñez", "x".repeat(40)]) assert.match(certificateNumber(name), /^JAV-\d{5}$/);
+});
 
 test("accepts normal names, with accents / acepta nombres normales, con tildes", () => {
   assert.equal(parseName("Ada Lovelace"), "Ada Lovelace");

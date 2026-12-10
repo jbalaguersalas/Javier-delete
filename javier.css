@@ -118,7 +118,7 @@ body::after {
   bottom: 0;
   left: 0;
   right: 0;
-  z-index: 2147483647;
+  z-index: 2147483600;
   padding: 10px;
   text-align: center;
   font-size: 18px;

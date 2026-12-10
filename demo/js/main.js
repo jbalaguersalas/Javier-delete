@@ -1,19 +1,29 @@
 import { isMelting, startMeltdown, stopMeltdown } from "./meltdown.js";
 import { initPhone } from "./phone.js";
-import { $, formatNumber } from "./utils.js";
+import { $, formatNumber, safeStorage, trapFocus } from "../../shared/utils.js";
 
 const root = document.documentElement;
+const session = safeStorage(() => sessionStorage);
+
 const MAX_BUGS = 999_999;
 const BUGS_BY_LEVEL = { 1: 37, 2: 412 };
 const REVERT_FAIL_RATE = 0.3;
 const WARNED_KEY = "jv-warned";
 
-const ui = { bugs: $("#bugs"), log: $("#log"), modal: $("#jv-modal") };
+const ui = {
+  bugs: $("#bugs"),
+  log: $("#log"),
+  modal: $("#jv-modal"),
+  modalBox: $("#jv-modal .jv-modal-box"),
+  lastPushButton: $('[data-level="3"]'),
+};
 
 let bugs = 0;
 let countTimer = null;
 let javierCss = null;
-let failNextRevert = false;
+// After The Last Push: the 1st revert always fails and the 2nd always works (as the README says).
+// Tras El último push: el 1.er revert siempre falla y el 2.º siempre funciona (como dice el README).
+let lastPushReverts = null;
 
 // ----- Panel output / Salida del panel -----
 
@@ -52,6 +62,7 @@ function loadJavierCss() {
 
 function push(level) {
   stopMeltdown();
+  lastPushReverts = null;
   loadJavierCss();
   root.classList.add("pushed");
   root.classList.toggle("force", level >= 2);
@@ -63,20 +74,25 @@ function lastPush() {
   if (isMelting()) return;
   loadJavierCss();
   root.classList.add("pushed", "force");
-  failNextRevert = true; // The first revert always fails / El primer revert siempre falla
+  lastPushReverts = 0;
   startMeltdown({ log, addBugs });
+}
+
+function revertFails() {
+  if (lastPushReverts !== null) return lastPushReverts++ === 0;
+  return Math.random() < REVERT_FAIL_RATE;
 }
 
 function revert() {
   if (!javierCss) return log("Nothing to revert. Yet. / Nada que revertir. Aún.", true);
 
-  if (failNextRevert || Math.random() < REVERT_FAIL_RATE) {
-    failNextRevert = false;
+  if (revertFails()) {
     if (!isMelting()) countBugsTo(bugs + 3);
     return log("error: Javier pushed on top. Try again. / Javier ha hecho push encima.");
   }
 
   stopMeltdown();
+  lastPushReverts = null;
   javierCss.remove();
   javierCss = null;
   root.classList.remove("pushed", "force");
@@ -87,13 +103,14 @@ function revert() {
 // ----- Photosensitivity warning / Aviso de fotosensibilidad -----
 
 function askLastPush() {
-  if (sessionStorage.getItem(WARNED_KEY)) return lastPush();
+  if (session.get(WARNED_KEY)) return lastPush();
   ui.modal.hidden = false;
   $("#jv-no").focus();
 }
 
 function closeModal() {
   ui.modal.hidden = true;
+  ui.lastPushButton.focus();
 }
 
 // ----- Wiring / Conexión de eventos -----
@@ -105,17 +122,20 @@ document.querySelectorAll("[data-level]").forEach((button) =>
     const level = Number(button.dataset.level);
     if (level === 3) askLastPush();
     else push(level);
-    setTimeout(phone.refresh, 300);
+    phone.refresh();
   }),
 );
 
-$("#revert").addEventListener("click", revert);
+$("#revert").addEventListener("click", () => {
+  revert();
+  phone.refresh();
+});
 
 $("#jv-go").addEventListener("click", () => {
-  sessionStorage.setItem(WARNED_KEY, "1");
+  session.set(WARNED_KEY, "1");
   closeModal();
   lastPush();
-  setTimeout(phone.refresh, 300);
+  phone.refresh();
 });
 
 $("#jv-no").addEventListener("click", () => {
@@ -124,5 +144,7 @@ $("#jv-no").addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !ui.modal.hidden) closeModal();
+  if (ui.modal.hidden) return;
+  if (event.key === "Escape") closeModal();
+  else trapFocus(ui.modalBox, event);
 });

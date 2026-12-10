@@ -1,7 +1,7 @@
 // "Meanwhile, Javier...": status line + his phone (𝕏, football, Slack).
 // "Mientras tanto, Javier...": línea de estado + su móvil (𝕏, fútbol, Slack).
 import { MATCH_EVENTS, SLACK, STATUS, TWEETS } from "./content.js";
-import { $, el, formatNumber, pick, rand } from "./utils.js";
+import { $, el, formatNumber, pick, rand } from "../../shared/utils.js";
 
 const TICK_MS = 3000;
 
@@ -10,15 +10,18 @@ const ui = {
   phone: $("#jv-phone"),
   screen: $("#jv-screen"),
   spy: $("#jv-spy"),
+  close: $("#jv-phone-close"),
   unread: $("#jv-unread"),
   clock: $("#jv-clock"),
-  tabs: document.querySelectorAll("#jv-phone [role=tab]"),
+  tabs: [...document.querySelectorAll("#jv-phone [role=tab]")],
 };
 
 const state = { tab: "x", minute: 0, events: [], unread: 47, feedOffset: 0 };
 
 const card = (className, ...children) => el("div", { class: className }, ...children);
 const muted = (text) => el("span", { class: "jv-muted" }, text);
+
+// ----- Views / Vistas -----
 
 function tweetCard(tweet, isNew) {
   return card(
@@ -49,7 +52,7 @@ function footballView() {
     el("span", { class: "jv-goals" }, `${goals} - 0`),
     el("span", { class: "jv-teams" }, el("span", {}, "Javier FC"), el("span", {}, "Deadline United")),
   );
-  const events = state.events.toReversed().map((event) => card("jv-card", event.text));
+  const events = [...state.events].reverse().map((event) => card("jv-card", event.text));
   return [
     scoreboard,
     ...(events.length
@@ -67,13 +70,31 @@ function slackView() {
 }
 
 const VIEWS = { x: feedView, football: footballView, slack: slackView };
+// Slack never changes: redrawing it would only reset the scroll. / Slack no cambia: redibujarlo solo reinicia el scroll.
+const LIVE_TABS = new Set(["x", "football"]);
 
-function render(disaster) {
+// ----- Rendering / Dibujo -----
+
+function renderTabs() {
   ui.phone.dataset.tab = state.tab;
-  ui.tabs.forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.tab === state.tab)));
-  ui.unread.textContent = state.unread > 999 ? "999+" : String(state.unread);
+  for (const tab of ui.tabs) {
+    const selected = tab.dataset.tab === state.tab;
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    if (selected) ui.screen.setAttribute("aria-labelledby", tab.id);
+  }
+}
+
+function renderScreen(disaster) {
   ui.screen.replaceChildren(...VIEWS[state.tab](disaster));
 }
+
+function renderUnread() {
+  const text = state.unread > 999 ? "999+" : String(state.unread);
+  ui.unread.textContent = text;
+}
+
+// ----- State / Estado -----
 
 function advanceMatch() {
   state.minute = Math.min(90, state.minute + rand(2, 6));
@@ -84,6 +105,8 @@ function advanceMatch() {
 
 /** @param {() => boolean} isDisaster */
 export function initPhone(isDisaster) {
+  const isOpen = () => !ui.phone.hidden;
+
   function tick() {
     const disaster = isDisaster();
     ui.status.textContent = `👀 Javier now / ahora: ${pick(disaster ? STATUS.disaster : STATUS.calm)}`;
@@ -91,25 +114,58 @@ export function initPhone(isDisaster) {
     state.unread += disaster ? rand(5, 40) : rand(0, 2);
     state.feedOffset += 1;
     ui.clock.textContent = new Date().toTimeString().slice(0, 5);
-    if (!ui.phone.hidden) render(disaster);
+    renderUnread();
+    if (isOpen() && LIVE_TABS.has(state.tab)) renderScreen(disaster);
   }
 
-  function toggle(open = ui.phone.hidden) {
+  function selectTab(name, { focus = false } = {}) {
+    state.tab = name;
+    renderTabs();
+    renderScreen(isDisaster());
+    if (focus) ui.tabs.find((tab) => tab.dataset.tab === name).focus();
+  }
+
+  function toggle(open = !isOpen()) {
     ui.phone.hidden = !open;
     ui.spy.setAttribute("aria-expanded", String(open));
-    if (open) render(isDisaster());
+    if (open) {
+      renderTabs();
+      renderScreen(isDisaster());
+      ui.tabs.find((tab) => tab.dataset.tab === state.tab).focus();
+    } else {
+      ui.spy.focus();
+    }
+  }
+
+  // Tabs keyboard pattern: arrows move, Home/End jump. / Patrón de pestañas: flechas mueven, Inicio/Fin saltan.
+  function onTabKey(event) {
+    const index = ui.tabs.findIndex((tab) => tab.dataset.tab === state.tab);
+    const moves = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: ui.tabs.length - 1 };
+    if (!(event.key in moves)) return;
+    event.preventDefault();
+    const next = (moves[event.key] + ui.tabs.length) % ui.tabs.length;
+    selectTab(ui.tabs[next].dataset.tab, { focus: true });
   }
 
   ui.spy.addEventListener("click", () => toggle());
-  $("#jv-phone-close").addEventListener("click", () => toggle(false));
-  ui.tabs.forEach((tab) =>
-    tab.addEventListener("click", () => {
-      state.tab = tab.dataset.tab;
-      render(isDisaster());
-    }),
-  );
+  ui.close.addEventListener("click", () => toggle(false));
+  ui.phone.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") toggle(false);
+  });
+  for (const tab of ui.tabs) {
+    tab.addEventListener("click", () => selectTab(tab.dataset.tab));
+    tab.addEventListener("keydown", onTabKey);
+  }
 
+  renderTabs();
   tick();
   setInterval(tick, TICK_MS);
-  return { refresh: tick };
+
+  // Redraw only, without advancing the match. / Solo redibuja, sin adelantar el partido.
+  return {
+    refresh() {
+      ui.status.textContent = `👀 Javier now / ahora: ${pick(isDisaster() ? STATUS.disaster : STATUS.calm)}`;
+      if (isOpen()) renderScreen(isDisaster());
+    },
+  };
 }

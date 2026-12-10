@@ -19,6 +19,13 @@ export function parseName(raw) {
 /** Only accepts known values; anything else falls back to the first one. / Solo acepta valores conocidos. */
 export const parseChoice = (value, options) => (options.includes(value) ? value : options[0]);
 
+/** Same name -> same number, always "JAV-" + 5 digits. / Mismo nombre -> mismo número, siempre "JAV-" + 5 cifras. */
+export function certificateNumber(name) {
+  let hash = 2847;
+  for (const ch of String(name)) hash = (hash * 31 + ch.codePointAt(0)) >>> 0;
+  return `JAV-${String(hash % 100_000).padStart(5, "0")}`;
+}
+
 /** Safe file name: only a-z, 0-9 and dashes. / Nombre de archivo seguro: solo a-z, 0-9 y guiones. */
 export function toSlug(name) {
   return String(name)
