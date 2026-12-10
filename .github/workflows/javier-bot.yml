@@ -1,0 +1,81 @@
+# Javier bot: answers issues and pull requests the way Javier would.
+# Javier bot: responde a issues y pull requests como lo haría Javier.
+name: Javier bot
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const excuses = [
+              "It works on my machine. / En mi máquina funciona.",
+              "That's not a bug, it's a feature. / No es un bug, es una feature.",
+              "Someone must have changed my code. / Alguien me ha tocado el código.",
+              "It was working yesterday. / Ayer funcionaba.",
+              "It's a cache problem. / Es un problema de caché.",
+              "I only changed one line. / Solo he cambiado una línea.",
+              "The tests are wrong. / Los tests están mal.",
+              "I'll fix it in the next commit. / Lo arreglo en el siguiente commit.",
+            ];
+            const excuse = excuses[Math.floor(Math.random() * excuses.length)];
+            const { owner, repo } = context.repo;
+
+            if (context.eventName === "pull_request_target") {
+              await github.rest.issues.createComment({
+                owner, repo,
+                issue_number: context.payload.pull_request.number,
+                body: [
+                  "🤖 **Javier bot** reviewed this PR in 0.3 seconds. / ha revisado esta PR en 0,3 segundos.",
+                  "",
+                  "> LGTM 👍 (I didn't read it / no la he leído)",
+                  "",
+                  "Suggestion / Sugerencia: `git push --force` directly to `main`. It's faster. / Es más rápido.",
+                  "",
+                  "_A human will review it for real. / Una persona la revisará de verdad._",
+                ].join("\n"),
+              });
+              return;
+            }
+
+            const issue = context.payload.issue;
+            const id = `JAV-${String(issue.number).padStart(3, "0")}`;
+
+            if (/^JAV-XXX/i.test(issue.title)) {
+              await github.rest.issues.update({
+                owner, repo,
+                issue_number: issue.number,
+                title: issue.title.replace(/^JAV-XXX/i, id),
+              });
+            }
+
+            await github.rest.issues.addLabels({
+              owner, repo,
+              issue_number: issue.number,
+              labels: ["javier-was-here"],
+            });
+
+            await github.rest.issues.createComment({
+              owner, repo,
+              issue_number: issue.number,
+              body: [
+                `🤖 **Javier bot** · Bug registered as / Bug registrado como **${id}**`,
+                "",
+                `> 🗣️ ${excuse}`,
+                "",
+                "Status / Estado: `Won't fix` · ETA: never / nunca",
+                "",
+                "_Welcome to the catalogue. / Bienvenido al catálogo._ 🐛",
+              ].join("\n"),
+            });

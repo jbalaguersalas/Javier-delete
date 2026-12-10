@@ -39,10 +39,11 @@
 - [El último push](#-el-último-push)
 - [Los bugs de Javier](#-los-bugs-de-javier)
 - [Cómo sobrevivir a Javier](#-cómo-sobrevivir-a-javier)
+- [¿Tú también tienes un Javier?](#-tú-también-tienes-un-javier)
 - [Contribuir](#-contribuir)
 - [Licencia](#-licencia)
 
-## 🧑‍💻 ¿Quién es Javier?
+## 👤 ¿Quién es Javier?
 
 Javier es desarrollador. Presuntamente.
 
@@ -50,7 +51,7 @@ No escribe código. Escribe **incidencias**. Cada `git push` que hace es un acon
 
 Este repositorio es un **homenaje al código incompleto, incorrecto y capaz de romper cualquier proyecto**. Un monumento. Una advertencia. Una conmemoración.
 
-## 🌪️ El Efecto Javier
+## 🌀 El Efecto Javier
 
 | Antes de Javier | Después de Javier |
 | --- | --- |
@@ -88,18 +89,11 @@ javier last-push         # Revive "El último push", minuto a minuto
 javier help              # Ayuda
 ```
 
-Ejemplo:
+En acción (`javier push` y `javier last-push`):
 
-```text
-$ javier push
-🔥 Javier está haciendo push...
-Skipping tests (they were optional anyway)...
-Replacing flexbox with <table> for 'compatibility'...
-Adding !important to 4,382 CSS rules...
-Force-pushing to main on a Friday at 17:59...
- + a1b2c3d...d3c2b1a main -> main (forced update)
-Everything up-to-date. (esto es mentira)
-```
+<p align="center">
+  <img src="assets/javier-terminal.gif" alt="Terminal ejecutando javier push y javier last-push" width="720">
+</p>
 
 > 🛡️ `javier` es **inofensivo**: `push` es solo una simulación y `css` siempre trabaja sobre una **copia** (`pagina.javier.html`). Tus archivos originales nunca se tocan. Javier nunca sería tan cuidadoso.
 
@@ -121,7 +115,14 @@ Qué hace:
 - 🖼️ Imágenes invertidas y temblando
 - 📢 Un banner fijo: _"git push --force by Javier · it works on my machine"_
 
-Abre [la demo online](https://jbalaguersalas.github.io/Javier-delete/demo/) y pulsa el botón **`git push --javier`**. Púlsalo otra vez para revertir. (En la vida real no se puede.)
+Abre [la demo online](https://jbalaguersalas.github.io/Javier-delete/demo/) y elige tu nivel de destrucción:
+
+| Botón | Qué pasa |
+| --- | --- |
+| `git push` | El clásico: Comic Sans, rayas y títulos girando. **37 bugs.** |
+| `git push --force` | Las tarjetas salen volando, el texto se emborrona y el botón "Comprar" se escapa. **412 bugs.** |
+| `☢️ The Last Push` | `* { position: absolute }`: toda la web se amontona en una esquina. **2.847 bugs. Error 500.** |
+| `git revert` | Lo deshace todo... cuando funciona. A veces falla: _"Javier ha hecho push encima"_. |
 
 **Bookmarklet:** crea un marcador con esta URL y haz clic en él en cualquier web:
 
@@ -275,7 +276,7 @@ if (bug) {
 
 > 🐞 _Dato curioso: varios entomólogos han pedido estudiar los repositorios de Javier. Han descubierto 14 especies nuevas._
 
-## 🛡️ Cómo sobrevivir a Javier
+## 🧯 Cómo sobrevivir a Javier
 
 - ✅ Activa la **protección de rama** en `main`.
 - ✅ Exige **revisión de pull requests** (de alguien que no sea Javier).
@@ -284,9 +285,31 @@ if (bug) {
 - ✅ Haz copias de seguridad. Muchas copias.
 - ✅ Esconde las claves de producción. Sobre todo, de Javier.
 
+## 🫵 ¿Tú también tienes un Javier?
+
+Todo el mundo tiene un Javier. A lo mejor trabajas con uno. A lo mejor **eres** uno. Comparte tu historia aquí.
+
+### Muro de los Javieres
+
+| Historia | Tamaño de la empresa | Daños | Enviada por |
+| --- | --- | --- | --- |
+| _"Corrigió una errata del README y desapareció la base de datos de producción."_ | 12 personas | 💀💀💀💀 | Anónimo |
+| _"Me dijo 'confía en mí, soy senior'. Llevaba 3 semanas programando."_ | 40 personas | 💀💀💀 | Anónimo |
+| _Tu historia aquí_ | | | [Añade la tuya ↓](#cómo-añadir-tu-historia) |
+
+### Cómo añadir tu historia
+
+1. Haz un fork de este repo (al contrario que Javier, no hagas push a `main`).
+2. Añade una fila a la tabla **Muro de los Javieres**, en `README.es.md` y, si puedes, también en `README.md`.
+3. Abre un pull request. Javier bot lo revisará en 0,3 segundos. Una persona lo revisará de verdad.
+
+También puedes reportar lo que ha roto tu Javier con el [**formulario 🐛 Bug de Javier**](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose). Javier bot le pone un número JAV-xxx y responde con una de sus excusas.
+
+> 🙏 Cambia los nombres. La idea es reírse, no señalar a nadie. Menos a Javier.
+
 ## 🤝 Contribuir
 
-¿Tienes una historia de Javier? Abre un issue o un pull request con:
+Otras formas de ayudar:
 
 - Nuevas excusas para `javier excuse`
 - Nuevas formas de romper el CSS en `javier.css`

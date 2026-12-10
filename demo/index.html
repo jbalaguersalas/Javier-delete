@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Javier-delete · Demo</title>
+  <meta name="description" content="Be Javier for one click: break a perfectly normal website with a single git push. / Sé Javier durante un clic." />
+  <meta property="og:title" content="Javier-delete · One git push. Zero survivors." />
+  <meta property="og:description" content="Be Javier for one click: break a perfectly normal website. / Sé Javier durante un clic." />
+  <meta property="og:image" content="https://jbalaguersalas.github.io/Javier-delete/assets/social-preview.png" />
+  <meta property="og:url" content="https://jbalaguersalas.github.io/Javier-delete/demo/" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
     body {
       margin: 0;
@@ -21,21 +27,112 @@
     }
     nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
     nav a { color: #1d1f23; text-decoration: none; }
-    main { max-width: 860px; margin: 48px auto; padding: 0 24px; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+    main { max-width: 860px; margin: 32px auto 120px; padding: 0 24px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
     .card { background: #fff; border: 1px solid #e3e5e8; border-radius: 12px; padding: 20px; }
-    .push {
+    .buy {
       font-size: 16px;
       padding: 12px 20px;
       border: 0;
       border-radius: 8px;
-      background: #1d1f23;
+      background: #2f6fed;
       color: #fff;
       cursor: pointer;
+    }
+
+    /* Control panel: Javier can't touch it / Panel de control: Javier no puede tocarlo */
+    html body .javier-panel {
+      position: fixed !important;
+      top: 12px !important;
+      right: 12px !important;
+      left: auto !important;
+      z-index: 2147483646;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px;
+      width: 230px;
+      padding: 12px;
+      background: #111 !important;
+      color: #fff !important;
+      border-radius: 10px;
+      font: 13px/1.4 Consolas, "Courier New", monospace !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      transform: none !important;
+      animation: none !important;
+    }
+    html body .javier-panel * {
+      position: static !important;
+      transform: none !important;
+      animation: none !important;
+      font: inherit !important;
+      margin: 0 !important;
+      letter-spacing: normal !important;
+      text-shadow: none !important;
+      direction: ltr !important;
+      text-align: left !important;
+    }
+    .javier-panel button {
+      padding: 7px 10px;
+      border: 1px solid #444 !important;
+      border-radius: 6px !important;
+      background: #222 !important;
+      color: #fff !important;
+      text-align: left;
+      cursor: pointer !important;
+    }
+    .javier-panel button:hover { background: #333 !important; }
+    .javier-panel .nuclear { border-color: #ff3b30 !important; color: #ff6b60 !important; }
+    .javier-panel .revert { border-color: #34c759 !important; color: #5be37f !important; }
+    .javier-panel .stat { color: #aaa !important; padding-top: 4px !important; }
+    .javier-panel .stat b { color: #ffd60a !important; }
+    .javier-panel .log { min-height: 18px; color: #ff6b60 !important; }
+    .javier-panel .log.ok { color: #5be37f !important; }
+
+    /* Keep the panel fixed: tilt the page content instead of <body>
+       Mantener el panel fijo: se inclina el contenido en vez de <body> */
+    html body { transform: none !important; }
+    html.pushed header,
+    html.pushed main { transform: rotate(-1.5deg); }
+
+    /* Level 2: --force */
+    html.force .card:nth-child(1) { transform: translate(-40px, 30px) rotate(-8deg) !important; }
+    html.force .card:nth-child(2) { transform: translateY(90px) rotate(12deg) !important; }
+    html.force .card:nth-child(3) { transform: scale(1.4) rotate(-4deg) !important; }
+    html.force main p { filter: blur(1.5px); }
+    html.force .buy { animation: javier-escape 0.6s ease-in-out infinite alternate !important; }
+    html.force header strong::after { content: " (v2_final_FINAL)"; }
+
+    @keyframes javier-escape {
+      from { transform: translate(0, 0); }
+      to   { transform: translate(260px, -40px) rotate(20deg); }
+    }
+
+    /* Level 3: The Last Push / El último push */
+    html.nuclear * { position: absolute !important; }
+    html.nuclear .buy { animation: javier-buy-spin 0.1s linear infinite !important; }
+    html.nuclear header strong { transform: rotate(180deg) !important; font-size: 64px !important; }
+
+    @keyframes javier-buy-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.force .buy,
+      html.nuclear .buy { animation: none !important; }
     }
   </style>
 </head>
 <body>
+  <aside class="javier-panel" aria-label="Javier control panel">
+    <strong>🔥 javier@prod:~$</strong>
+    <button type="button" data-level="1">git push</button>
+    <button type="button" data-level="2">git push --force</button>
+    <button type="button" data-level="3" class="nuclear">☢️ The Last Push</button>
+    <button type="button" class="revert" id="revert">git revert</button>
+    <p class="stat">Bugs introduced / introducidos: <b id="bugs">0</b></p>
+    <p class="log" id="log" role="status"></p>
+  </aside>
+
   <header>
     <strong>Clean Project™</strong>
     <nav>
@@ -52,7 +149,7 @@
     <p>Clean layout, consistent spacing, readable typography. Everything is fine.</p>
     <p>Una web perfectamente normal. Maquetación limpia. Todo está bien. Por ahora.</p>
 
-    <button class="push" id="push">git push --javier</button>
+    <button class="buy" type="button">Buy now / Comprar</button>
 
     <section class="cards">
       <div class="card"><h3>Fast</h3><p>Loads in 0.3s.</p></div>
@@ -62,22 +159,64 @@
   </main>
 
   <script>
-    const button = document.getElementById("push");
-    let link = null;
+    const root = document.documentElement;
+    const bugsEl = document.getElementById("bugs");
+    const logEl = document.getElementById("log");
+    const BUGS_PER_LEVEL = { 1: 37, 2: 412, 3: 2847 };
+    let css = null;
+    let bugs = 0;
 
-    button.addEventListener("click", () => {
-      if (link) {
-        link.remove();
-        link = null;
-        button.textContent = "git push --javier";
+    function addBugs(target) {
+      const start = bugs;
+      const steps = 20;
+      let i = 0;
+      const timer = setInterval(() => {
+        i++;
+        bugsEl.textContent = Math.round(start + ((target - start) * i) / steps).toLocaleString("es-ES");
+        if (i === steps) clearInterval(timer);
+      }, 30);
+      bugs = target;
+    }
+
+    function push(level) {
+      if (!css) {
+        css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = "../javier.css";
+        document.head.appendChild(css);
+      }
+      root.classList.add("pushed");
+      logEl.classList.remove("ok");
+      root.classList.toggle("force", level >= 2);
+      root.classList.toggle("nuclear", level >= 3);
+      addBugs(Math.max(bugs, BUGS_PER_LEVEL[level]));
+      logEl.textContent = level === 3
+        ? "500 Internal Server Error 💀"
+        : "Everything up-to-date. (lie / mentira)";
+    }
+
+    function revert() {
+      if (!css) {
+        logEl.textContent = "Nothing to revert. Yet. / Nada que revertir. Aún.";
         return;
       }
-      link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = "../javier.css";
-      document.head.appendChild(link);
-      button.textContent = "git revert (please / por favor)";
+      if (Math.random() < 0.35) {
+        logEl.textContent = "error: Javier pushed on top. Try again. / Javier ha hecho push encima.";
+        addBugs(bugs + 3);
+        return;
+      }
+      css.remove();
+      css = null;
+      root.classList.remove("pushed", "force", "nuclear");
+      addBugs(0);
+      logEl.textContent = "Reverted. For now. / Revertido. Por ahora.";
+      logEl.classList.add("ok");
+    }
+
+    document.querySelectorAll("[data-level]").forEach((button) => {
+      button.addEventListener("click", () => push(Number(button.dataset.level)));
     });
+    document.getElementById("revert").addEventListener("click", revert);
   </script>
 </body>
 </html>

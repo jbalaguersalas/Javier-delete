@@ -39,10 +39,11 @@
 - [The Last Push](#-the-last-push)
 - [Javier's Bugs](#-javiers-bugs)
 - [How to survive Javier](#-how-to-survive-javier)
+- [Do you have a Javier too?](#-do-you-have-a-javier-too)
 - [Contributing](#-contributing)
 - [License](#-license)
 
-## 🧑‍💻 Who is Javier?
+## 👤 Who is Javier?
 
 Javier is a developer. Allegedly.
 
@@ -50,7 +51,7 @@ He doesn't write code. He writes **incidents**. Every `git push` he makes is a h
 
 This repository is a **tribute to incomplete, incorrect code that can break any project**. A monument. A warning. A commemoration.
 
-## 🌪️ The Javier Effect
+## 🌀 The Javier Effect
 
 | Before Javier | After Javier |
 | --- | --- |
@@ -88,18 +89,11 @@ javier last-push         # Relive "The Last Push", minute by minute
 javier help              # Help
 ```
 
-Example:
+In action (`javier push` and `javier last-push`):
 
-```text
-$ javier push
-🔥 Javier is pushing...
-Skipping tests (they were optional anyway)...
-Replacing flexbox with <table> for 'compatibility'...
-Adding !important to 4,382 CSS rules...
-Force-pushing to main on a Friday at 17:59...
- + a1b2c3d...d3c2b1a main -> main (forced update)
-Everything up-to-date. (this is a lie)
-```
+<p align="center">
+  <img src="assets/javier-terminal.gif" alt="Terminal running javier push and javier last-push" width="720">
+</p>
 
 > 🛡️ `javier` is **harmless**: `push` is only a simulation and `css` always works on a **copy** (`page.javier.html`). Your original files are never touched. Javier would never be this careful.
 
@@ -121,7 +115,14 @@ What it does:
 - 🖼️ Images inverted and shaking
 - 📢 A permanent banner: _"git push --force by Javier · it works on my machine"_
 
-Open [the live demo](https://jbalaguersalas.github.io/Javier-delete/demo/) in your browser and press the **`git push --javier`** button. Press it again to revert. (In real life you can't.)
+Open [the live demo](https://jbalaguersalas.github.io/Javier-delete/demo/) and choose your level of destruction:
+
+| Button | What happens |
+| --- | --- |
+| `git push` | The classic: Comic Sans, stripes, spinning headings. **37 bugs.** |
+| `git push --force` | Cards fly away, text blurs and the "Buy" button escapes. **412 bugs.** |
+| `☢️ The Last Push` | `* { position: absolute }`: the whole website piles up in one corner. **2,847 bugs. 500 error.** |
+| `git revert` | Undoes everything... when it works. Sometimes it fails: _"Javier pushed on top"_. |
 
 **Bookmarklet:** create a bookmark with this URL and click it on any website:
 
@@ -275,7 +276,7 @@ if (bug) {
 
 > 🐞 _Fun fact: entomologists have asked to study Javier's repositories. They have discovered 14 new species._
 
-## 🛡️ How to survive Javier
+## 🧯 How to survive Javier
 
 - ✅ Turn on **branch protection** for `main`.
 - ✅ Require **pull request reviews** (from someone who isn't Javier).
@@ -284,9 +285,31 @@ if (bug) {
 - ✅ Keep backups. Many backups.
 - ✅ Hide the production keys. From Javier especially.
 
+## 🫵 Do you have a Javier too?
+
+Everyone has a Javier. Maybe you work with one. Maybe you **are** one. Share your story here.
+
+### Wall of Javiers
+
+| Story | Company size | Damage | Sent by |
+| --- | --- | --- | --- |
+| _"He fixed a typo in the README and the production database disappeared."_ | 12 people | 💀💀💀💀 | Anonymous |
+| _"He told me 'trust me, I'm a senior'. He had been programming for 3 weeks."_ | 40 people | 💀💀💀 | Anonymous |
+| _Your story here_ | | | [Add yours ↓](#how-to-add-your-story) |
+
+### How to add your story
+
+1. Fork this repo (unlike Javier, don't push to `main`).
+2. Add a row to the **Wall of Javiers** table, in both `README.md` and `README.es.md` if you can.
+3. Open a pull request. Javier bot will review it in 0.3 seconds. A human will review it for real.
+
+You can also report what your Javier broke with the [**🐛 Javier bug** form](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose). Javier bot gives it a JAV-xxx number and answers with one of his excuses.
+
+> 🙏 Change the names. The goal is to laugh, not to point at anyone. Except Javier.
+
 ## 🤝 Contributing
 
-Got a Javier story? Open an issue or a pull request with:
+Other ways to help:
 
 - New excuses for `javier excuse`
 - New ways to break CSS in `javier.css`
