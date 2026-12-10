@@ -140,6 +140,7 @@ function drawSignature(x, y, { name, role }, messy) {
 function drawStamp(x, y, [big, small, year]) {
   ctx.save();
   ctx.translate(x, y);
+  ctx.scale(0.9, 0.9);
   ctx.rotate(-0.22);
   ctx.globalAlpha = 0.85;
   ctx.strokeStyle = COLORS.red;
@@ -190,7 +191,7 @@ function drawCertificate({ name, feat, lang }) {
 
   drawSignature(380, 900, t.signatures[0], true);
   drawSignature(W - 380, 900, t.signatures[1], false);
-  drawStamp(W / 2, 880, t.stamp);
+  drawStamp(W / 2, 868, t.stamp);
 
   text(t.note, H - 128, { size: 20, weight: "italic", color: COLORS.faint });
   text("github.com/jbalaguersalas/Javier-delete · © 2026 Shema", H - 102, {

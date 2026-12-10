@@ -1,17 +1,13 @@
-# Javier bot: answers issues and pull requests the way Javier would.
-# Javier bot: responde a issues y pull requests como lo haría Javier.
+# Javier bot: answers new issues the way Javier would.
+# Javier bot: responde a los issues nuevos como lo haría Javier.
 name: Javier bot
 
 on:
   issues:
     types: [opened]
-  pull_request_target:
-    types: [opened]
 
-# Safe with pull_request_target: it never checks out or runs code from the PR,
-# and user text (titles, bodies) is only passed as data, never put inside the script.
-# Seguro con pull_request_target: nunca descarga ni ejecuta código de la PR,
-# y el texto de los usuarios solo se pasa como dato, nunca dentro del script.
+# User text (titles, bodies) is only passed as data, never put inside the script.
+# El texto de los usuarios solo se pasa como dato, nunca dentro del script.
 permissions: {}
 
 jobs:
@@ -20,7 +16,6 @@ jobs:
     timeout-minutes: 2
     permissions:
       issues: write
-      pull-requests: write
     steps:
       - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
         with:
@@ -37,23 +32,6 @@ jobs:
             ];
             const excuse = excuses[Math.floor(Math.random() * excuses.length)];
             const { owner, repo } = context.repo;
-
-            if (context.eventName === "pull_request_target") {
-              await github.rest.issues.createComment({
-                owner, repo,
-                issue_number: context.payload.pull_request.number,
-                body: [
-                  "🤖 **Javier bot** reviewed this PR in 0.3 seconds. / ha revisado esta PR en 0,3 segundos.",
-                  "",
-                  "> LGTM 👍 (I didn't read it / no la he leído)",
-                  "",
-                  "Suggestion / Sugerencia: `git push --force` directly to `main`. It's faster. / Es más rápido.",
-                  "",
-                  "_A human will review it for real. / Una persona la revisará de verdad._",
-                ].join("\n"),
-              });
-              return;
-            }
 
             const issue = context.payload.issue;
             const id = `JAV-${String(issue.number).padStart(3, "0")}`;

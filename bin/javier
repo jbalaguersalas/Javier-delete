@@ -159,12 +159,12 @@ meltdown() {
   local cols=$(( $(tput cols 2>/dev/null || echo 80) - 1 ))
   local chars='█▓▒░#@$%&!?☠Ж∑¥'
   local words=("JAVIER" "!important" "500" "git push --force" "💀" "HEAD~47" "NaN" "undefined")
-  local frame line i c
+  local line i c
 
   tput civis 2>/dev/null
   trap 'tput cnorm 2>/dev/null; printf "%s\n" "$RST"; exit 130' INT
 
-  for frame in $(seq 1 36); do
+  for _ in $(seq 1 36); do
     line=""
     for (( i = 0; i < cols; i++ )); do
       if (( RANDOM % 14 == 0 )); then
