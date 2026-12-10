@@ -21,13 +21,24 @@
     />
     <meta property="og:image" content="https://jbalaguersalas.github.io/Javier-delete/assets/social-preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../shared/theme.css" />
     <link rel="stylesheet" href="certificate.css" />
     <script type="module" src="certificate.js"></script>
   </head>
   <body>
-    <main>
-      <h1>🏅 I survived Javier · Sobreviví a Javier</h1>
-      <p class="lead">
+    <nav class="site-nav" aria-label="Main / Principal">
+      <a class="brand" href="../">💀 Javier-delete</a>
+      <ul>
+        <li><a href="../demo/">Demo</a></li>
+        <li><a href="../game/">Game / Juego</a></li>
+        <li><a href="../certificate/" aria-current="page">Certificate / Certificado</a></li>
+        <li><a href="https://github.com/jbalaguersalas/Javier-delete">GitHub</a></li>
+      </ul>
+    </nav>
+    <main class="page">
+      <h1 class="page-title">🏅 I survived Javier <span class="en-es">Sobreviví a Javier</span></h1>
+      <p class="page-lead">
         Type your name and download your official certificate. / Escribe tu nombre y descarga tu certificado oficial.
       </p>
 
@@ -71,15 +82,16 @@
       ></canvas>
 
       <div class="actions">
-        <button type="button" id="download">⬇️ Download PNG / Descargar PNG</button>
-        <button type="button" class="secondary" id="share">🔗 Share / Compartir</button>
-        <a class="link secondary" href="../demo/">💀 Back to the demo / Volver a la demo</a>
+        <button type="button" class="btn" id="download">⬇️ Download PNG / Descargar PNG</button>
+        <button type="button" class="btn secondary" id="share">🔗 Share / Compartir</button>
       </div>
       <p class="hint" id="hint" aria-live="polite">
         Perfect for LinkedIn. Javier will not be tagged. / Perfecto para LinkedIn. Javier no saldrá etiquetado.
       </p>
-
-      <footer>© 2026 Shema · <a href="https://github.com/jbalaguersalas/Javier-delete">Javier-delete</a> · MIT</footer>
     </main>
+    <footer class="site-footer">
+      © 2026 Shema · <a href="https://github.com/jbalaguersalas/Javier-delete">GitHub</a> ·
+      <a href="https://github.com/jbalaguersalas/Javier-delete/blob/main/LICENSE">MIT</a>
+    </footer>
   </body>
 </html>

@@ -14,7 +14,7 @@
 ![works on](https://img.shields.io/badge/funciona%20en-mi%20m%C3%A1quina-brightgreen)
 ![license](https://img.shields.io/badge/licencia-MIT-blue)
 
-**[▶️ Demo online](https://jbalaguersalas.github.io/Javier-delete/demo/)** · **[🔥 El comando](#-el-comando-javier)** · **[🪦 El último push](#-el-último-push)** · **[🎮 Juego](https://jbalaguersalas.github.io/Javier-delete/game/)** · **[🏅 Certificado](https://jbalaguersalas.github.io/Javier-delete/certificate/)** · **[🐛 Reportar un bug](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose)**
+**[🏠 Web](https://jbalaguersalas.github.io/Javier-delete/)** · **[▶️ Demo online](https://jbalaguersalas.github.io/Javier-delete/demo/)** · **[🔥 El comando](#-el-comando-javier)** · **[🪦 El último push](#-el-último-push)** · **[🎮 Juego](https://jbalaguersalas.github.io/Javier-delete/game/)** · **[🏅 Certificado](https://jbalaguersalas.github.io/Javier-delete/certificate/)** · **[🐛 Reportar un bug](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose)**
 
 </div>
 
@@ -428,7 +428,8 @@ HTML, CSS y módulos de JavaScript sin más. Sin framework y sin paso de compila
 
 ```text
 demo/          La demo: index.html + demo.css + js/ (main, meltdown, phone, content)
-shared/        Utilidades para todas las páginas (DOM seguro, temporizadores, almacenamiento seguro)
+index.html     Portada (home.css + home.js: el marcador para arrastrar)
+shared/        theme.css (estilo común) + utils.js (DOM seguro, temporizadores, almacenamiento seguro)
 certificate/   El certificado: index.html + certificate.css + certificate.js + validation.js
 game/          El juego: index.html + game.css + game.js (pantalla) + game-logic.js (reglas, con tests)
 bin/javier     El comando (Bash)

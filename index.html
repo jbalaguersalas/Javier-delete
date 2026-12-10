@@ -2,21 +2,142 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
     <meta name="referrer" content="no-referrer" />
-    <title>Javier-delete</title>
-    <meta name="description" content="One git push. Zero survivors. / Un git push. Cero supervivientes." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Javier-delete · One git push. Zero survivors.</title>
+    <meta
+      name="description"
+      content="A tribute to Javier: break any website with one CSS file, play Catch Javier and get your certificate. / Un homenaje a Javier."
+    />
+    <meta name="author" content="Shema" />
     <meta property="og:title" content="Javier-delete · One git push. Zero survivors." />
     <meta
       property="og:description"
       content="Be Javier for one click: break a perfectly normal website. / Sé Javier durante un clic."
     />
     <meta property="og:image" content="https://jbalaguersalas.github.io/Javier-delete/assets/social-preview.png" />
+    <meta property="og:url" content="https://jbalaguersalas.github.io/Javier-delete/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta http-equiv="refresh" content="0; url=demo/" />
-    <link rel="canonical" href="demo/" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="shared/theme.css" />
+    <link rel="stylesheet" href="home.css" />
+    <script type="module" src="home.js"></script>
   </head>
   <body>
-    <p><a href="demo/">Javier-delete demo →</a></p>
+    <nav class="site-nav" aria-label="Main / Principal">
+      <a class="brand" href="./" aria-current="page">💀 Javier-delete</a>
+      <ul>
+        <li><a href="demo/">Demo</a></li>
+        <li><a href="game/">Game / Juego</a></li>
+        <li><a href="certificate/">Certificate / Certificado</a></li>
+        <li><a href="https://github.com/jbalaguersalas/Javier-delete">GitHub</a></li>
+      </ul>
+    </nav>
+
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">Friday · 17:59 · <span class="blink">git push --force</span></p>
+        <h1 class="hero-title">
+          One <code>git push</code>.<br />
+          Zero survivors.
+          <span class="en-es">Un git push. Cero supervivientes.</span>
+        </h1>
+        <p class="page-lead">
+          A tribute to Javier: the developer whose every push rewrites the CSS, breaks the layout and turns production
+          into a "learning experience".
+          <br />
+          <span lang="es"
+            >Un homenaje a Javier, el desarrollador cuyos push reescriben el CSS y rompen la maquetación.</span
+          >
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="demo/">💀 Break a website / Rompe una web</a>
+          <a class="btn secondary" href="game/">🎮 Catch Javier / Atrapa a Javier</a>
+        </div>
+        <figure class="hero-figure">
+          <img
+            class="hero-gif"
+            src="assets/javier-push.gif"
+            width="900"
+            height="520"
+            alt="A clean website before and after Javier's push / Una web limpia antes y después del push de Javier"
+          />
+          <figcaption>
+            git push → git push --force → ☢️ The Last Push.
+            <span lang="es">Tres niveles de destrucción, en vivo en la demo.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="try-title">
+        <h2 class="section-title" id="try-title">Choose your disaster <span class="en-es">Elige tu desastre</span></h2>
+        <ul class="cards">
+          <li>
+            <a class="card" href="demo/">
+              <span class="card-icon" aria-hidden="true">💀</span>
+              <strong>Demo</strong>
+              <span>Three levels of destruction, The Last Push and Javier's phone.</span>
+              <span lang="es">Tres niveles de destrucción, El último push y el móvil de Javier.</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="game/">
+              <span class="card-icon" aria-hidden="true">🎮</span>
+              <strong>Catch Javier / Atrapa a Javier</strong>
+              <span>30 seconds to stop his pushes before production goes down.</span>
+              <span lang="es">30 segundos para parar sus push antes de que caiga producción.</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="certificate/">
+              <span class="card-icon" aria-hidden="true">🏅</span>
+              <strong>Certificate / Certificado</strong>
+              <span>"I survived Javier", with your name. Ready for LinkedIn.</span>
+              <span lang="es">"Sobreviví a Javier", con tu nombre. Listo para LinkedIn.</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="https://github.com/jbalaguersalas/Javier-delete#-the-javier-command">
+              <span class="card-icon" aria-hidden="true">🕵️</span>
+              <strong>javier blame</strong>
+              <span>Analyse your real git history. What's your Javier level?</span>
+              <span lang="es">Analiza tu historial real de git. ¿Cuál es tu nivel Javier?</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="bookmarklet" aria-labelledby="bookmarklet-title">
+        <div>
+          <h2 class="section-title" id="bookmarklet-title">
+            Javierize any website <span class="en-es">Javieriza cualquier web</span>
+          </h2>
+          <p>
+            Drag this button to your bookmarks bar. Then open any website and click it. Only your screen changes; reload
+            to fix it.
+            <br />
+            <span lang="es"
+              >Arrastra este botón a tu barra de marcadores. Luego abre cualquier web y púlsalo. Solo cambia tu
+              pantalla; recarga para arreglarlo.</span
+            >
+          </p>
+          <p class="note">
+            Some sites (GitHub, Google, banks) block outside CSS, so nothing happens there.
+            <span lang="es">Algunas webs bloquean el CSS externo y ahí no pasa nada.</span>
+          </p>
+        </div>
+        <a class="btn bookmark" id="bookmarklet" href="#bookmarklet-title" draggable="true">🔥 Javierize</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      © 2026 Shema · <a href="https://github.com/jbalaguersalas/Javier-delete">GitHub</a> ·
+      <a href="https://github.com/jbalaguersalas/Javier-delete/blob/main/LICENSE">MIT</a> · Made with 💀 and
+      <code>!important</code>
+    </footer>
   </body>
 </html>

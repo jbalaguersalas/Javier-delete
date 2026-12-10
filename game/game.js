@@ -213,7 +213,7 @@ function scheduleSpawn() {
 function start() {
   timers.clear();
   game = createGame();
-  document.body.classList.remove("down");
+  document.documentElement.classList.remove("down");
   ui.feed.replaceChildren();
   ui.overlay.hidden = true;
   for (const hole of holes) {
@@ -251,7 +251,7 @@ function end() {
   ui.start.textContent = "🔁 Play again / Jugar otra vez";
   ui.overlay.hidden = false;
   ui.start.focus();
-  document.body.classList.toggle("down", game.damage >= MAX_DAMAGE);
+  document.documentElement.classList.toggle("down", game.damage >= MAX_DAMAGE);
   render();
 }
 

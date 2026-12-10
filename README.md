@@ -14,7 +14,7 @@
 ![works on](https://img.shields.io/badge/works%20on-my%20machine-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
-**[▶️ Live demo](https://jbalaguersalas.github.io/Javier-delete/demo/)** · **[🔥 The command](#-the-javier-command)** · **[🪦 The Last Push](#-the-last-push)** · **[🎮 Game](https://jbalaguersalas.github.io/Javier-delete/game/)** · **[🏅 Certificate](https://jbalaguersalas.github.io/Javier-delete/certificate/)** · **[🐛 Report a bug](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose)**
+**[🏠 Website](https://jbalaguersalas.github.io/Javier-delete/)** · **[▶️ Live demo](https://jbalaguersalas.github.io/Javier-delete/demo/)** · **[🔥 The command](#-the-javier-command)** · **[🪦 The Last Push](#-the-last-push)** · **[🎮 Game](https://jbalaguersalas.github.io/Javier-delete/game/)** · **[🏅 Certificate](https://jbalaguersalas.github.io/Javier-delete/certificate/)** · **[🐛 Report a bug](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose)**
 
 </div>
 
@@ -428,7 +428,8 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step.
 
 ```text
 demo/          The demo: index.html + demo.css + js/ (main, meltdown, phone, content)
-shared/        Helpers used by every page (safe DOM, timers, safe storage)
+index.html     Home page (home.css + home.js: the drag-and-drop bookmarklet)
+shared/        theme.css (shared look) + utils.js (safe DOM, timers, safe storage)
 certificate/   The certificate: index.html + certificate.css + certificate.js + validation.js
 game/          The game: index.html + game.css + game.js (screen) + game-logic.js (rules, tested)
 bin/javier     The command (Bash)
