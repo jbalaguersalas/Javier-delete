@@ -30,23 +30,35 @@
 
 > **⚠️ AVISO:** Si tienes un amigo como Javier, cambia tus contraseñas, protege tu rama `main` y nunca, jamás, le des permisos de escritura.
 
+## 💡 ¿Qué es esto?
+
+**Javier** es un desarrollador cuyo `git push` rompe cualquier proyecto. No es una persona concreta: todos los equipos tienen un Javier. El que sube a `main` un viernes a las 17:59, pone `!important` por todas partes, dice _"en mi máquina funciona"_ y deja los tests _"para luego"_.
+
+No escribe código. Escribe **incidencias**. Este repositorio es un homenaje al código incompleto, incorrecto y capaz de romper cualquier proyecto, y una herramienta para que el tuyo no sea uno de ellos.
+
+El proyecto tiene dos mitades:
+
+| | Qué | Para quién |
+| --- | --- | --- |
+| 🛠 **La parte útil** | El **[📟 Javierómetro](#-javierómetro-0--javierizado--perfecto)**: un revisor de calidad gratis para cualquier web, en una línea. Como SonarQube, pero sencillo: te dice qué está mal (accesibilidad, CSS, seguridad, lo básico) y cuánto. **0 % = perfecto.** Y [`javier blame`](#-javier-blame-cuánto-javier-eres), que pone nota a tu historial de git. | Cualquiera con una web, un portfolio o un repo. |
+| 😂 **La parte de humor** | Una demo que rompe webs, un juego, un certificado y la leyenda de Javier. | Cualquiera que haya sobrevivido a un Javier. |
+
+**¿Por qué?** Cada bug de este repo es algo que un desarrollador real ha hecho. Reírse de Javier es la forma más fácil de acordarse de no ser él, y el Javierómetro convierte esa broma en una lista de revisión que de verdad puedes usar.
+
 ## 📑 Índice
 
 **Empieza aquí**
-- [Pruébalo en 30 segundos](#-pruébalo-en-30-segundos)
+- [¿Qué es esto?](#-qué-es-esto) · [Javierómetro: 0 % javierizado = perfecto](#-javierómetro-0--javierizado--perfecto) · [Pruébalo en 30 segundos](#-pruébalo-en-30-segundos)
 
 **Juega**
 - [Demo: rompe una web](#-demo-rompe-una-web) · [El último push, en directo](#-el-último-push-en-directo) · [Mientras tanto, Javier...](#-mientras-tanto-javier)
 - [Juego: Atrapa a Javier](#-juego-atrapa-a-javier) · [Certificado: Sobreviví a Javier](#-certificado-sobreviví-a-javier)
 
-**Para tu web**
-- [Javierómetro: 0 % javierizado = perfecto](#-javierómetro-0--javierizado--perfecto)
-
 **El comando**
 - [El comando `javier`](#-el-comando-javier) · [`javier blame`: ¿cuánto Javier eres?](#-javier-blame-cuánto-javier-eres)
 
 **La leyenda**
-- [¿Quién es Javier?](#-quién-es-javier) · [El Efecto Javier](#-el-efecto-javier) · [El diccionario de Javier](#-el-diccionario-de-javier)
+- [El Efecto Javier](#-el-efecto-javier) · [El diccionario de Javier](#-el-diccionario-de-javier)
 - [El último push](#-el-último-push) · [Muro de la Vergüenza](#-muro-de-la-vergüenza) · [Los bugs de Javier](#-los-bugs-de-javier) · [Propósitos de Año Nuevo 2027](#-propósitos-de-año-nuevo-2027)
 
 **Comunidad**
@@ -54,6 +66,57 @@
 
 **Por dentro**
 - [Cómo está hecho](#-cómo-está-hecho) · [Accesibilidad](#-accesibilidad) · [Seguridad](#-seguridad) · [Preguntas frecuentes](#-preguntas-frecuentes) · [Hoja de ruta](#-hoja-de-ruta) · [Créditos](#-créditos) · [Licencia](#-licencia)
+
+---
+
+## 📟 Javierómetro: 0 % javierizado = perfecto
+
+Como SonarQube, pero sencillo y **al revés**: pegas una línea y te dice qué falla en tu página y cuánto. Cuanto más bajo, mejor. **0 % javierizado significa que Javier nunca tocó tu web.** Ponlo en tu portfolio y demuéstralo.
+
+<p align="center">
+  <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/"><b>👉 Prueba el Javierómetro 👈</b></a>
+</p>
+
+**1. Widget para tu web o portfolio.** Pega una línea antes de `</body>`:
+
+```html
+<script type="module" src="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/widget.js"></script>
+```
+
+Aparece una insignia en la esquina: **💀 0 % javierizado**. Púlsala para ver qué hizo Javier, con sus excusas. Opciones: `data-position="bottom-left"` y `data-lang="es"`.
+
+**2. Insignia para tu README.** Ejecuta `javier blame` en tu repo y copia la línea que imprime al final, o créala en la [página del Javierómetro](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/#badge-title):
+
+[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)
+
+Qué revisa, y cómo lo explica Javier:
+
+| Revisión | Javier dice |
+| --- | --- |
+| Imágenes sin `alt` | _"Que se las imaginen."_ |
+| Botones o enlaces sin nombre | _"El icono se explica solo."_ |
+| Campos de formulario sin etiqueta | _"Con el placeholder sobra."_ |
+| Sin `<h1>`, o varios | _"Todo es importante, todo es h1."_ |
+| Títulos que se saltan niveles | _"El h4 quedaba más bonito."_ |
+| Sin `lang`, `<title>` ni viewport para móvil | _"La página habla todos los idiomas."_ |
+| `!important` en tu CSS | _"Es un signo de puntuación."_ |
+| Estilos en línea | _"Más cerca del elemento, más rápido."_ |
+| Comic Sans | _"Es la fuente más legible."_ |
+| `target="_blank"` sin `noopener` | _"La seguridad es para seniors."_ |
+| Recursos inseguros por `http://` | _"La S de HTTPS es opcional."_ |
+| Errores en la consola | _"El rojo es un color bonito."_ |
+
+| Nota | Puntuación | Veredicto |
+| --- | --- | --- |
+| 🟢 **A+** | 0 % | Javier nunca tocó esto. |
+| 🟢 **A** | 1-10 % | Casi impecable. Mantén a Javier lejos. |
+| 🟡 **B** | 11-25 % | Javier pasó por aquí. |
+| 🟠 **C** | 26-45 % | Javier tiene permisos de commit. |
+| 🔴 **D** | 46-70 % | Javier es el tech lead. |
+| 🔴 **F** | 71-100 % | 100 % Javier. Escondan las claves de producción. |
+
+> 🔒 Solo **lee** la página, en el navegador del visitante: no envía nada, no usa cookies y nunca cambia tus estilos (vive en su propio Shadow DOM). Es una nota de broma, no una auditoría oficial. Y sí, nos aplicamos el cuento: todas las páginas de este proyecto sacan un **0 %**, menos la demo, que está rota a propósito.
+
 
 ---
 
@@ -186,58 +249,6 @@ Lleva número de certificado, fecha, la firma (muy desordenada) de Javier, la fi
 
 ---
 
-# 📟 Para tu web
-
-## 📟 Javierómetro: 0 % javierizado = perfecto
-
-Como un informe de calidad de código, pero **al revés**: cuanto más bajo, mejor. **0 % javierizado significa que Javier nunca tocó tu web.** Ponlo en tu portfolio y demuéstralo.
-
-<p align="center">
-  <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/"><b>👉 Prueba el Javierómetro 👈</b></a>
-</p>
-
-**1. Widget para tu web o portfolio.** Pega una línea antes de `</body>`:
-
-```html
-<script type="module" src="https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/widget.js"></script>
-```
-
-Aparece una insignia en la esquina: **💀 0 % javierizado**. Púlsala para ver qué hizo Javier, con sus excusas. Opciones: `data-position="bottom-left"` y `data-lang="es"`.
-
-**2. Insignia para tu README.** Ejecuta `javier blame` en tu repo y copia la línea que imprime al final, o créala en la [página del Javierómetro](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/#badge-title):
-
-[![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)
-
-Qué revisa, y cómo lo explica Javier:
-
-| Revisión | Javier dice |
-| --- | --- |
-| Imágenes sin `alt` | _"Que se las imaginen."_ |
-| Botones o enlaces sin nombre | _"El icono se explica solo."_ |
-| Campos de formulario sin etiqueta | _"Con el placeholder sobra."_ |
-| Sin `<h1>`, o varios | _"Todo es importante, todo es h1."_ |
-| Títulos que se saltan niveles | _"El h4 quedaba más bonito."_ |
-| Sin `lang`, `<title>` ni viewport para móvil | _"La página habla todos los idiomas."_ |
-| `!important` en tu CSS | _"Es un signo de puntuación."_ |
-| Estilos en línea | _"Más cerca del elemento, más rápido."_ |
-| Comic Sans | _"Es la fuente más legible."_ |
-| `target="_blank"` sin `noopener` | _"La seguridad es para seniors."_ |
-| Recursos inseguros por `http://` | _"La S de HTTPS es opcional."_ |
-| Errores en la consola | _"El rojo es un color bonito."_ |
-
-| Nota | Puntuación | Veredicto |
-| --- | --- | --- |
-| 🟢 **A+** | 0 % | Javier nunca tocó esto. |
-| 🟢 **A** | 1-10 % | Casi impecable. Mantén a Javier lejos. |
-| 🟡 **B** | 11-25 % | Javier pasó por aquí. |
-| 🟠 **C** | 26-45 % | Javier tiene permisos de commit. |
-| 🔴 **D** | 46-70 % | Javier es el tech lead. |
-| 🔴 **F** | 71-100 % | 100 % Javier. Escondan las claves de producción. |
-
-> 🔒 Solo **lee** la página, en el navegador del visitante: no envía nada, no usa cookies y nunca cambia tus estilos (vive en su propio Shadow DOM). Es una nota de broma, no una auditoría oficial. Y sí, nos aplicamos el cuento: todas las páginas de este proyecto sacan un **0 %**, menos la demo, que está rota a propósito.
-
----
-
 # 💻 El comando
 
 ## 🔥 El comando `javier`
@@ -305,14 +316,6 @@ Nivel Javier: 100%  ████████████████████
 ---
 
 # 📜 La leyenda
-
-## 👤 ¿Quién es Javier?
-
-Javier es desarrollador. Presuntamente.
-
-No escribe código. Escribe **incidencias**. Cada `git push` que hace es un acontecimiento histórico: el CSS cambia, la maquetación se derrumba, los tests dejan de existir y producción se convierte en una "experiencia de aprendizaje".
-
-Este repositorio es un **homenaje al código incompleto, incorrecto y capaz de romper cualquier proyecto**. Un monumento. Una advertencia. Una conmemoración.
 
 ## 🌀 El Efecto Javier
 
