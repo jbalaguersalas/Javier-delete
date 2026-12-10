@@ -14,7 +14,7 @@
 ![works on](https://img.shields.io/badge/funciona%20en-mi%20m%C3%A1quina-brightgreen)
 ![license](https://img.shields.io/badge/licencia-MIT-blue)
 
-**[▶️ Demo online](https://jbalaguersalas.github.io/Javier-delete/demo/)** · **[🔥 El comando](#-el-comando-javier)** · **[🪦 El último push](#-el-último-push)** · **[🏅 Certificado](https://jbalaguersalas.github.io/Javier-delete/certificate/)** · **[🐛 Reportar un bug](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose)**
+**[▶️ Demo online](https://jbalaguersalas.github.io/Javier-delete/demo/)** · **[🔥 El comando](#-el-comando-javier)** · **[🪦 El último push](#-el-último-push)** · **[🎮 Juego](https://jbalaguersalas.github.io/Javier-delete/game/)** · **[🏅 Certificado](https://jbalaguersalas.github.io/Javier-delete/certificate/)** · **[🐛 Reportar un bug](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose)**
 
 </div>
 
@@ -38,6 +38,7 @@
 - [El comando `javier`](#-el-comando-javier)
 - [Demo: rompe una web con CSS](#-demo-rompe-una-web-con-css)
 - [Mientras tanto, Javier...](#-mientras-tanto-javier)
+- [Juego: Atrapa a Javier](#-juego-atrapa-a-javier)
 - [Certificado: Sobreviví a Javier](#-certificado-sobreviví-a-javier)
 - [Propósitos de Año Nuevo 2027](#-propósitos-de-año-nuevo-2027)
 - [Muro de la Vergüenza](#-muro-de-la-vergüenza)
@@ -92,6 +93,7 @@ javier excuse            # Excusa aleatoria
 javier resolution        # Propósitos de Año Nuevo de Javier
 javier bugs              # Bug aleatorio del catálogo oficial
 javier last-push         # Revive "El último push", con derretimiento de colores al final
+javier blame [autor]     # Analiza TU historial real de git: ¿cuál es tu "nivel Javier"?
 javier help              # Ayuda
 ```
 
@@ -102,6 +104,38 @@ En acción (`javier push` y `javier last-push`):
 </p>
 
 > 🛡️ `javier` es **inofensivo**: `push` es solo una simulación y `css` siempre trabaja sobre una **copia** (`pagina.javier.html`). Tus archivos originales nunca se tocan. Javier nunca sería tan cuidadoso.
+
+### 🕵️ `javier blame`: ¿cuánto Javier eres?
+
+Ejecútalo dentro de **cualquier** proyecto con git. Lee el historial real (solo lectura, no cambia nada) y calcula tu **nivel Javier**:
+
+```text
+$ javier blame
+🕵️  javier blame · tu-proyecto
+
+Analizando 8 commits...
+
+   62%  ████████████░░░░░░░░  😴 Mensajes vagos ("fix", "final"...) (5)
+   25%  █████░░░░░░░░░░░░░░░  🍻 Viernes desde las 17:00 (2)
+   25%  █████░░░░░░░░░░░░░░░  🌙 De 00:00 a 05:00 (2)
+   37%  ███████░░░░░░░░░░░░░  🏖️  Fines de semana (3)
+   12%  ██░░░░░░░░░░░░░░░░░░  ↩️  Reverts (1)
+
+🏆 Mensaje más repetido: "fix" ×3
+📦 Commit más grande: 8bda7b8 "fix" (31 archivos)
+
+Nivel Javier: 100%  ████████████████████
+💀 EL Javier. Escondan las claves de producción.
+```
+
+| Nivel | Veredicto |
+| --- | --- |
+| 0-14 % | 🧘 No eres un Javier. Tu equipo tiene suerte. |
+| 15-34 % | 🐣 Javier junior. Todo empieza con un "fix". |
+| 35-59 % | 🔥 Javier senior. Tu tech lead se sabe tu nombre. |
+| 60-100 % | 💀 EL Javier. Escondan las claves de producción. |
+
+¿Solo una persona? `javier blame "Javier"` filtra por autor. Comparte tu nota en el [Muro de los Javieres](#-tú-también-tienes-un-javier).
 
 ## 🎨 Demo: rompe una web con CSS
 
@@ -162,6 +196,22 @@ Mientras la web arde, **¿dónde está Javier?** La demo te lo dice en directo, 
 | 𝕏 | Javier tuiteando _"Recién subido un pequeño fix de CSS 😎"_ mientras todo internet pregunta _"¿Quién ha hecho push a main un viernes?"_ |
 | ⚽ | Un partido en directo: **Javier FC contra Deadline United**. Goles, tarjetas y una roja para el servidor de producción. |
 | 💬 | Slack, **silenciado hasta el lunes**. Mensajes de la tech lead, de QA y del CEO (_"¿Quién es Javier?"_). Visto: nunca. El contador de mensajes sin leer se dispara cuando rompes la web. |
+
+## 🎮 Juego: Atrapa a Javier
+
+Javier aparece en los servidores de producción listo para hacer push. **Tienes 30 segundos para pararlo.**
+
+<p align="center">
+  <a href="https://jbalaguersalas.github.io/Javier-delete/game/"><b>👉 Jugar ahora 👈</b></a>
+</p>
+
+- 🧑‍💻 **Javier** (rojo): dale antes de que haga push. Cada push que se le escapa daña producción.
+- 👩‍💻 **Compañero** (verde): **no le des**. Está escribiendo tests. Pierdes puntos.
+- 🔥 **Combos:** pilla a varios seguidos para ganar puntos extra.
+- ⏱️ Cada vez va más rápido. Si producción llega al **100 % de daño**, pierdes: _500 Internal Server Error_.
+- 🏆 Tu récord se guarda en tu navegador. Rangos: ☕ Becario · 🐣 Junior · 🛡️ Senior · 🏆 Cazador de Javieres.
+
+Se juega con el ratón, tocando en el móvil o con las teclas **1-9** (como un teclado numérico).
 
 ## 🏅 Certificado: Sobreviví a Javier
 
@@ -379,6 +429,7 @@ HTML, CSS y módulos de JavaScript sin más. Sin framework y sin paso de compila
 ```text
 demo/          La demo: index.html + demo.css + js/ (main, meltdown, phone, content, utils)
 certificate/   El certificado: index.html + certificate.css + certificate.js + validation.js
+game/          El juego: index.html + game.css + game.js (pantalla) + game-logic.js (reglas, con tests)
 bin/javier     El comando (Bash)
 javier.css     El CSS que rompe cualquier web
 tests/         Tests (node:test)

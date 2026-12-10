@@ -186,6 +186,127 @@ meltdown() {
   trap - INT
 }
 
+# ----- javier blame: read-only analysis of the real git history -----
+# ----- javier blame: análisis de solo lectura del historial real de git -----
+
+# Prints "  35%  ███████░░░░░░░░░░░░░  label"
+bar_line() {
+  local count=$1 total=$2 label=$3 pct filled empty
+  pct=$(( count * 100 / total ))
+  filled=$(( pct / 5 ))
+  empty=$(( 20 - filled ))
+  printf -v filled '%*s' "$filled" ''
+  printf -v empty '%*s' "$empty" ''
+  printf '  %3d%%  %s%s%s  %s (%d)\n' "$pct" "$YEL" "${filled// /█}${empty// /░}" "$RST" "$label" "$count"
+}
+
+# Output: "total lazy friday night weekend reverts score top_count" and then the top message on its own line.
+# Salida: "total vagos viernes noche finde reverts nota repeticiones" y en otra línea el mensaje más repetido.
+blame_stats() {
+  awk '
+    {
+      day = $1; hour = $2 + 0
+      msg = $0; sub(/^[^ ]+ [^ ]+ /, "", msg)
+      low = tolower(msg)
+      total++
+      seen[low]++
+      if (low ~ /^(fix|fixes|fixed|fix[ _-]?[0-9]+|final|wip|test|tests|update|updates|change|changes|cambio|cambios|arreglo|arreglos|prueba|asdf|ok|ya|\.+)$/ || low ~ /final[ _-]*final/ || length(low) < 4) lazy++
+      if (day == 5 && hour >= 17) friday++
+      if (hour < 5) night++
+      if (day >= 6) weekend++
+      if (low ~ /^revert/) reverts++
+    }
+    END {
+      if (total == 0) { print "0 0 0 0 0 0 0 0"; print ""; exit }
+      for (m in seen) if (seen[m] > top) { top = seen[m]; topMsg = m }
+      score = int((lazy * 40 + friday * 150 + night * 80 + weekend * 30 + reverts * 60) / total + 0.5)
+      if (score > 100) score = 100
+      printf "%d %d %d %d %d %d %d %d\n", total, lazy, friday, night, weekend, reverts, score, top
+      print topMsg
+    }'
+}
+
+# Output: "hash|files|subject" of the commit that changed the most files.
+# Salida: "hash|archivos|asunto" del commit que más archivos cambió.
+biggest_commit() {
+  awk '
+    / files? changed/ { if ($1 + 0 > max) { max = $1 + 0; best = last } next }
+    NF { last = $0 }
+    END {
+      if (max == 0) exit
+      hash = best; sub(/ .*/, "", hash)
+      subject = best; sub(/^[^ ]+ /, "", subject)
+      printf "%s|%d|%s\n", hash, max, subject
+    }'
+}
+
+blame_verdict() {
+  local score=$1
+  if (( score < 15 )); then
+    echo "🧘 ${GRN}Not a Javier. Your team is lucky. / No eres un Javier. Tu equipo tiene suerte.${RST}"
+  elif (( score < 35 )); then
+    echo "🐣 ${YEL}Javier junior. It starts with one 'fix'. / Javier junior. Todo empieza con un 'fix'.${RST}"
+  elif (( score < 60 )); then
+    echo "🔥 ${MAG}Javier senior. Your tech lead knows your name. / Javier senior. Tu tech lead se sabe tu nombre.${RST}"
+  else
+    echo "💀 ${RED}${BLD}THE Javier. Hide the production keys. / EL Javier. Escondan las claves de producción.${RST}"
+  fi
+}
+
+cmd_blame() {
+  local author="${1:-}" filter=()
+  [[ -n "$author" ]] && filter=("--author=$author")
+
+  if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    echo "${RED}Not a git repository. / Esto no es un repositorio git.${RST}"
+    echo "Run it inside a project. / Ejecútalo dentro de un proyecto."
+    exit 1
+  fi
+
+  local stats total lazy friday night weekend reverts score top top_msg
+  stats="$(git log ${filter[@]+"${filter[@]}"} --no-merges --date=format:'%u %H' --format='%ad %s' 2>/dev/null | blame_stats)"
+  { read -r total lazy friday night weekend reverts score top; read -r top_msg; } <<< "$stats"
+
+  local repo_name
+  repo_name="$(basename "$(git rev-parse --show-toplevel)")"
+  echo "${BLD}🕵️  javier blame · ${repo_name}${author:+ · $author}${RST}"
+  echo
+
+  if (( total == 0 )); then
+    echo "No commits found. Suspiciously clean. / No hay commits. Sospechosamente limpio."
+    return
+  fi
+
+  echo "Analysing ${total} commits... / Analizando ${total} commits..."
+  echo
+  bar_line "$lazy" "$total" "😴 Lazy messages / Mensajes vagos (\"fix\", \"final\"...)"
+  bar_line "$friday" "$total" "🍻 Friday from 17:00 / Viernes desde las 17:00"
+  bar_line "$night" "$total" "🌙 From 00:00 to 05:00 / De 00:00 a 05:00"
+  bar_line "$weekend" "$total" "🏖️  Weekends / Fines de semana"
+  bar_line "$reverts" "$total" "↩️  Reverts"
+  echo
+
+  if (( top > 1 )); then
+    echo "🏆 Most repeated message / Mensaje más repetido: \"${top_msg}\" ×${top}"
+  fi
+
+  local biggest
+  biggest="$(git log ${filter[@]+"${filter[@]}"} --no-merges --shortstat --format='%h %s' 2>/dev/null | biggest_commit)"
+  if [[ -n "$biggest" ]]; then
+    IFS='|' read -r b_hash b_files b_subject <<< "$biggest"
+    echo "📦 Biggest commit / Commit más grande: ${b_hash} \"${b_subject}\" (${b_files} files / archivos)"
+  fi
+
+  local filled empty
+  printf -v filled '%*s' "$(( score / 5 ))" ''
+  printf -v empty '%*s' "$(( 20 - score / 5 ))" ''
+  echo
+  echo "${BLD}Javier level / Nivel Javier: ${score}%${RST}  ${RED}${filled// /█}${RST}${empty// /░}"
+  blame_verdict "$score"
+  echo
+  echo "🔒 Read-only: nothing was changed. / Solo lectura: no se ha cambiado nada."
+}
+
 cmd_help() {
   cat <<EOF
 ${BLD}javier${RST} v$VERSION — breaking projects since forever / rompiendo proyectos desde siempre
@@ -197,6 +318,7 @@ ${BLD}Usage / Uso:${RST}
   javier resolution        New Year's resolutions 2027 / Propósitos de Año Nuevo 2027
   javier bugs              Random bug from the catalogue / Bug aleatorio del catálogo
   javier last-push         Relive The Last Push        / Revive El último push
+  javier blame [author]    Your real "Javier level"    / Tu "nivel Javier" real
   javier help              This help                   / Esta ayuda
 
 Calm mode (no colour meltdown) / Modo tranquilo (sin derretimiento):
@@ -213,6 +335,7 @@ case "${1:-help}" in
   resolution) cmd_resolution ;;
   bugs)       cmd_bugs ;;
   last-push)  cmd_last_push ;;
+  blame)      shift; cmd_blame "${1:-}" ;;
   -v|--version|version) echo "$VERSION" ;;
   *)          cmd_help ;;
 esac
