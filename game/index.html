@@ -35,11 +35,17 @@
     </nav>
     <main class="page">
       <header class="top">
-        <h1 class="page-title">🎮 Catch Javier <span class="en-es">Atrapa a Javier</span></h1>
+        <div class="title-row">
+          <h1 class="page-title">🎮 Catch Javier <span class="en-es">Atrapa a Javier</span></h1>
+          <button type="button" class="btn secondary sound-toggle" id="sound" aria-pressed="false">
+            <span class="sound-icon" aria-hidden="true">🔇</span> Sound / Sonido
+          </button>
+        </div>
         <p class="page-lead">
           Javier pops up on the production servers. Hit him before he pushes. Don't hit your teammates!<br />
           Javier aparece en los servidores de producción. Dale antes de que haga push. ¡No le des a tus compañeros!
         </p>
+        <p class="challenge" id="challenge" hidden></p>
       </header>
 
       <section class="hud" aria-label="Score / Marcador">
@@ -63,7 +69,13 @@
             <p>😈 <b>JAVIER</b> = hit him / dale · 🧪 <b>TEAM</b> = don't / no</p>
             <p>Mouse, touch or the numeric keypad 1-9. / Ratón, toque o el teclado numérico 1-9.</p>
           </div>
-          <button type="button" class="btn" id="start">▶️ Start / Empezar</button>
+          <div class="overlay-actions">
+            <button type="button" class="btn" id="start">▶️ Start / Empezar</button>
+            <button type="button" class="btn secondary" id="share" hidden>
+              📣 Challenge a friend / Reta a un amigo
+            </button>
+          </div>
+          <p class="share-hint" id="share-hint" aria-live="polite"></p>
         </div>
       </div>
 

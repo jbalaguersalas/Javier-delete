@@ -402,6 +402,7 @@ html body .jv-phone .jv-phone-close {
   html body .javier-panel > .log,
   html body .javier-panel > .now,
   html body .javier-panel > .spy,
+  html body .javier-panel > .sound,
   html body .javier-panel > .copy {
     grid-column: 1 / -1;
   }
@@ -745,4 +746,9 @@ html body .javier-panel .cert-link {
 html.pushed,
 html.pushed body {
   overflow-x: clip !important;
+}
+
+html body .javier-panel .sound[aria-pressed="true"] {
+  border-color: #ffd60a !important;
+  color: #ffd60a !important;
 }

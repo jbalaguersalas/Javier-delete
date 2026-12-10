@@ -59,6 +59,11 @@ a {
   padding: 0 20px 48px;
 }
 
+/* [hidden] must always win over display rules. / [hidden] siempre gana a las reglas de display. */
+[hidden] {
+  display: none !important;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

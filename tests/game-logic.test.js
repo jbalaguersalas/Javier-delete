@@ -4,14 +4,17 @@ import {
   GAME_SECONDS,
   MAX_DAMAGE,
   catchJavier,
+  challengeResult,
   createGame,
   hitResult,
   hitTeammate,
   holeForKey,
   javierEscaped,
   nextCharacter,
+  parseChallenge,
   parseRecord,
   rank,
+  shareText,
   showTime,
   tick,
 } from "../game/game-logic.js";
@@ -106,6 +109,38 @@ test("rank boundaries / límites de los rangos", () => {
     "senior",
     "legend",
   ]);
+});
+
+test("share text includes the score and a challenge link / el texto incluye la nota y un enlace de reto", () => {
+  const game = { ...repeat(catchJavier, 4), timeLeft: 0, over: true };
+  const text = shareText(game);
+  assert.match(text, /4 of Javier's pushes/);
+  assert.match(text, new RegExp(`\\?beat=${game.score}$`));
+  assert.match(shareText(repeat(javierEscaped, 9)), /brought production down/);
+});
+
+test("challenges are read safely from the URL / los retos se leen de la URL de forma segura", () => {
+  assert.equal(parseChallenge("?beat=120"), 120);
+  for (const bad of [
+    "",
+    "?beat=",
+    "?beat=0",
+    "?beat=-5",
+    "?beat=abc",
+    "?beat=<script>",
+    "?beat=999999999",
+    "?other=1",
+  ]) {
+    assert.equal(parseChallenge(bad), null, bad);
+  }
+});
+
+test("challenge results / resultados del reto", () => {
+  const withScore = (score) => ({ ...createGame(), score });
+  assert.equal(challengeResult(withScore(100), null), null);
+  assert.equal(challengeResult(withScore(101), 100), "beaten");
+  assert.equal(challengeResult(withScore(100), 100), "tie");
+  assert.equal(challengeResult(withScore(99), 100), "lost");
 });
 
 test("the saved record is read safely / el récord guardado se lee de forma segura", () => {

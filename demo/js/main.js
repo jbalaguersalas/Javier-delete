@@ -1,9 +1,11 @@
 import { isMelting, startMeltdown, stopMeltdown } from "./meltdown.js";
 import { initPhone } from "./phone.js";
+import { bindSoundToggle, createSound } from "../../shared/sound.js";
 import { $, formatNumber, safeStorage, trapFocus } from "../../shared/utils.js";
 
 const root = document.documentElement;
 const session = safeStorage(() => sessionStorage);
+const sound = createSound();
 
 const MAX_BUGS = 999_999;
 const BUGS_BY_LEVEL = { 1: 37, 2: 412 };
@@ -67,6 +69,7 @@ function push(level) {
   root.classList.add("pushed");
   root.classList.toggle("force", level >= 2);
   countBugsTo(Math.max(bugs, BUGS_BY_LEVEL[level]));
+  sound.play(level >= 2 ? "force" : "push");
   log("Everything up-to-date. (lie / mentira)");
 }
 
@@ -75,7 +78,7 @@ function lastPush() {
   loadJavierCss();
   root.classList.add("pushed", "force");
   lastPushReverts = 0;
-  startMeltdown({ log, addBugs });
+  startMeltdown({ log, addBugs, play: (name) => sound.play(name) });
 }
 
 function revertFails() {
@@ -87,6 +90,7 @@ function revert() {
   if (!javierCss) return log("Nothing to revert. Yet. / Nada que revertir. Aún.", true);
 
   if (revertFails()) {
+    sound.play("wrong");
     if (!isMelting()) countBugsTo(bugs + 3);
     return log("error: Javier pushed on top. Try again. / Javier ha hecho push encima.");
   }
@@ -97,6 +101,7 @@ function revert() {
   javierCss = null;
   root.classList.remove("pushed", "force");
   countBugsTo(0);
+  sound.play("ok");
   log("Reverted. For now. / Revertido. Por ahora.", true);
 }
 
@@ -142,6 +147,8 @@ $("#jv-no").addEventListener("click", () => {
   closeModal();
   log("Wise choice. Javier disagrees. / Sabia decisión. Javier no opina igual.", true);
 });
+
+bindSoundToggle($("#jv-sound"), sound);
 
 document.addEventListener("keydown", (event) => {
   if (ui.modal.hidden) return;

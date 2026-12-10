@@ -5,17 +5,21 @@ import {
   HOLES,
   MAX_DAMAGE,
   catchJavier,
+  challengeResult,
   createGame,
   hitResult,
   hitTeammate,
   holeForKey,
   javierEscaped,
   nextCharacter,
+  parseChallenge,
   parseRecord,
   rank,
+  shareText,
   showTime,
   tick,
 } from "./game-logic.js";
+import { bindSoundToggle, createSound } from "../shared/sound.js";
 import { $, createScheduler, el, pick, safeStorage } from "../shared/utils.js";
 
 const RECORD_KEY = "jv-catch-record";
@@ -85,6 +89,15 @@ const ui = {
   result: $("#result"),
   feed: $("#feed"),
   alert: $("#alert"),
+  share: $("#share"),
+  shareHint: $("#share-hint"),
+  challenge: $("#challenge"),
+};
+
+const CHALLENGE_VERDICTS = {
+  beaten: "🏆 Challenge beaten! / ¡Reto superado!",
+  tie: "🤝 Exact tie. Rematch? / Empate exacto. ¿Revancha?",
+  lost: "😤 Not this time. Try again? / Esta vez no. ¿Otra?",
 };
 
 const store = safeStorage(() => localStorage);
@@ -92,6 +105,8 @@ const timers = createScheduler();
 const holes = [];
 let game = createGame();
 let record = parseRecord(store.get(RECORD_KEY));
+const challenge = parseChallenge(location.search);
+const sound = createSound();
 
 // ----- Board / Tablero -----
 
@@ -141,6 +156,7 @@ function popUp() {
 
   hole.timer = setTimeout(() => {
     if (hole.who === "javier") {
+      sound.play("push");
       apply(javierEscaped(game));
       say(`💥 Javier pushed to ${hole.name}! / ¡Javier ha hecho push!`);
       flash();
@@ -156,12 +172,15 @@ function hit(index) {
   const result = hitResult(hole.who);
   if (result === "catch") {
     apply(catchJavier(game));
+    // Each combo step sounds a little higher. / Cada paso del combo suena un poco más agudo.
+    sound.play("catch", { pitch: 1 + Math.min(game.combo - 1, 8) * 0.06 });
     hole.who = "caught";
     hole.bubble.textContent = pick(CAUGHT_LINES);
     hole.button.classList.add("caught");
     clearTimeout(hole.timer);
     hole.timer = setTimeout(() => hide(hole), CAUGHT_VISIBLE_MS);
   } else if (result === "penalty") {
+    sound.play("wrong");
     apply(hitTeammate(game));
     say("😬 That was a teammate! / ¡Era un compañero!");
     flash();
@@ -212,6 +231,8 @@ function scheduleSpawn() {
 
 function start() {
   timers.clear();
+  ui.share.hidden = true;
+  ui.shareHint.textContent = "";
   game = createGame();
   document.documentElement.classList.remove("down");
   ui.feed.replaceChildren();
@@ -223,7 +244,11 @@ function start() {
   render();
   say("🚨 Javier is online. Stop his pushes! / Javier está conectado. ¡Para sus push!");
   holes[4].button.focus();
-  timers.every(1000, () => apply(tick(game)));
+  sound.play("start");
+  timers.every(1000, () => {
+    apply(tick(game));
+    if (!game.over && game.timeLeft <= 5) sound.play("tick");
+  });
   scheduleSpawn();
 }
 
@@ -240,14 +265,21 @@ function end() {
     store.set(RECORD_KEY, String(record));
   }
 
-  const { title, text } = RANKS[rank(game)];
+  const finalRank = rank(game);
+  sound.play(finalRank === "down" ? "down" : finalRank === "legend" || isRecord ? "win" : "end");
+
+  const { title, text } = RANKS[finalRank];
+  const verdict = CHALLENGE_VERDICTS[challengeResult(game, challenge)];
   const stats = `${game.score} points / puntos · ${game.caught} caught / pillados · ${game.escaped} pushes · best combo / mejor combo x${game.bestCombo}`;
   ui.result.replaceChildren(
     el("h2", {}, title),
     el("p", {}, text),
     el("p", {}, stats),
     isRecord && el("p", {}, "⭐ New record! / ¡Nuevo récord!"),
+    verdict && el("p", { class: "verdict" }, verdict),
   );
+  ui.share.hidden = false;
+  ui.shareHint.textContent = "";
   ui.start.textContent = "🔁 Play again / Jugar otra vez";
   ui.overlay.hidden = false;
   ui.start.focus();
@@ -256,6 +288,31 @@ function end() {
 }
 
 ui.start.addEventListener("click", start);
+
+// ----- Share and challenge / Compartir y reto -----
+
+async function share() {
+  const text = shareText(game);
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: "Catch Javier / Atrapa a Javier", text });
+      return;
+    }
+    await navigator.clipboard.writeText(text);
+    ui.shareHint.textContent = "📋 Copied! Paste it to a friend. / ¡Copiado! Pégaselo a un amigo.";
+  } catch (error) {
+    if (error?.name !== "AbortError") ui.shareHint.textContent = text;
+  }
+}
+
+ui.share.addEventListener("click", share);
+
+if (challenge !== null) {
+  ui.challenge.textContent = `🎯 A friend scored ${challenge} points. Beat them! / Un amigo hizo ${challenge} puntos. ¡Supéralo!`;
+  ui.challenge.hidden = false;
+}
+
+bindSoundToggle($("#sound"), sound);
 
 document.addEventListener("keydown", (event) => {
   // Don't steal browser shortcuts (Ctrl+1 switches tab) or repeat on a held key.

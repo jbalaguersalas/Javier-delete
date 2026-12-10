@@ -320,3 +320,52 @@ html.down body {
     animation: none;
   }
 }
+
+/* ----- Sound and challenges / Sonido y retos ----- */
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sound-toggle {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.sound-toggle[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.challenge {
+  display: inline-block;
+  margin: -8px 0 18px;
+  padding: 8px 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: rgba(255, 214, 10, 0.08);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.share-hint {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.result .verdict {
+  color: var(--accent);
+  font-weight: 700;
+}

@@ -102,6 +102,38 @@ export function rank(game) {
   return "intern";
 }
 
+// ----- Sharing and challenges / Compartir y retos -----
+
+export const GAME_URL = "https://jbalaguersalas.github.io/Javier-delete/game/";
+
+/** Link that challenges a friend to beat this score. / Enlace que reta a un amigo a superar esta nota. */
+export function challengeUrl(score) {
+  return `${GAME_URL}?beat=${score}`;
+}
+
+/** Text to share at the end of a game. / Texto para compartir al acabar una partida. */
+export function shareText(game) {
+  const url = challengeUrl(game.score);
+  if (game.damage >= MAX_DAMAGE) {
+    return `💀 Javier brought production down on me with ${game.escaped} pushes. Can you stop him? / Javier me tumbó producción con ${game.escaped} push. ¿Tú lo paras? ${url}`;
+  }
+  return `🎮 I stopped ${game.caught} of Javier's pushes and scored ${game.score} points (combo x${game.bestCombo}). Can you beat me? / He parado ${game.caught} push de Javier y he hecho ${game.score} puntos. ¿Me superas? ${url}`;
+}
+
+/** Reads ?beat=123 from the URL safely, or null. / Lee ?beat=123 de la URL de forma segura, o null. */
+export function parseChallenge(search) {
+  const value = new URLSearchParams(search).get("beat");
+  return value === null || parseRecord(value) === 0 ? null : parseRecord(value);
+}
+
+/** Result of a challenge, or null if there was none. / Resultado de un reto, o null si no había. */
+export function challengeResult(game, target) {
+  if (target === null) return null;
+  if (game.score > target) return "beaten";
+  if (game.score === target) return "tie";
+  return "lost";
+}
+
 /** Reads the saved record safely: anything strange counts as 0. / Lee el récord guardado de forma segura. */
 export function parseRecord(raw) {
   if (!/^\d{1,6}$/.test(String(raw ?? ""))) return 0;

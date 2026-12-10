@@ -127,8 +127,10 @@ function showBlueScreen() {
   });
 }
 
-/** @param {{ log: (text: string) => void, addBugs: (n: number) => void }} hooks */
-export function startMeltdown({ log, addBugs }) {
+/**
+ * @param {{ log: (text: string) => void, addBugs: (n: number) => void, play?: (name: string) => void }} hooks
+ */
+export function startMeltdown({ log, addBugs, play = () => {} }) {
   if (isMelting()) return;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   root.classList.add("meltdown");
@@ -140,7 +142,10 @@ export function startMeltdown({ log, addBugs }) {
   const consoleBox = addLayer("jv-console");
   const textNodes = pageTextNodes();
 
+  play("alarm");
   hiddenByBlueScreen.every(calm ? 900 : 280, () => spawnPopup(popups));
+  // One error sound every few popups, not on every one. / Un sonido cada pocas ventanas, no en todas.
+  hiddenByBlueScreen.every(calm ? 1800 : 900, () => play("popup"));
   hiddenByBlueScreen.every(160, () => writeConsole(consoleBox));
   hiddenByBlueScreen.every(calm ? 400 : 90, () => rotText(pick(textNodes)));
   timers.every(100, () => addBugs(rand(137, 2847 * 3)));
@@ -156,10 +161,12 @@ export function startMeltdown({ log, addBugs }) {
     const bars = [addLayer("jv-glitch"), addLayer("jv-glitch"), addLayer("jv-glitch")];
     timers.every(120, () => dropEmoji(rain));
     hiddenByBlueScreen.every(320, () => moveGlitchBars(bars));
+    hiddenByBlueScreen.every(1300, () => play("glitch"));
   }
 
   for (const { at, text } of STORY) timers.after(at, () => log(text));
   timers.after(BLUE_SCREEN_AT, () => {
+    play("bluescreen");
     hiddenByBlueScreen.clear();
     popups.remove();
     consoleBox.remove();
