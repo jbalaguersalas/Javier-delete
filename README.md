@@ -29,6 +29,7 @@
 - [New Year's Resolutions 2027](#-new-years-resolutions-2027)
 - [Hall of Shame](#-hall-of-shame)
 - [The Last Push](#-the-last-push)
+- [Javier's Bugs](#-javiers-bugs)
 - [How to survive Javier](#-how-to-survive-javier)
 - [Contributing](#-contributing)
 - [License](#-license)
@@ -195,6 +196,69 @@ It was New Year's Eve. The office was empty. Everyone was going home to eat the 
 - Never let Javier push. Ever.
 
 > 🕯️ _In memory of the 47 commits that left us that night. You were tested, reviewed and approved. You deserved better._
+
+## 🐛 Javier's Bugs
+
+> _"That's not a bug. It's a feature."_ — Javier, every single time
+
+Javier doesn't create bugs. He **breeds** them. Here is the official catalogue of species discovered in his code:
+
+| ID | Bug | Severity | Status | Javier says |
+| --- | --- | --- | --- | --- |
+| **JAV-001** | The login accepts any password, as long as it's wrong | 💀💀💀💀💀 | Won't fix | "It's more inclusive." |
+| **JAV-002** | The "Save" button deletes the document | 💀💀💀💀💀 | Feature | "It saves space." |
+| **JAV-003** | The footer appears at the top of the page | 💀💀💀 | Open since 2019 | "It's a design choice." |
+| **JAV-004** | The dark mode only works during the day | 💀💀 | Works as intended | "Night mode is premium." |
+| **JAV-005** | Prices are shown in pesetas | 💀💀💀💀 | Investigating | "Retro is trending." |
+| **JAV-006** | Every click opens 3 new tabs | 💀💀💀 | Closed (by Javier) | "More engagement." |
+| **JAV-007** | The app only works on Javier's laptop | 💀💀💀💀💀 | Can't reproduce | "It works on my machine." |
+| **JAV-008** | `console.log("aaaaaa")` in production, 40,000 times per second | 💀💀 | Ignored | "It's logging." |
+| **JAV-009** | The date shows the year 1970 | 💀💀💀 | Duplicate | "Time is relative." |
+| **JAV-010** | Fixing a bug creates two new ones | ♾️ | Infinite | "That's progress." |
+
+### Bug lifecycle (Javier edition)
+
+```text
+Bug reported ──▶ "Can't reproduce" ──▶ Bug reported again ──▶ "It's a cache problem"
+      ▲                                                               │
+      │                                                               ▼
+  2 new bugs ◀── git push --force ◀── "Fixed" (commented out) ◀── try/catch {}
+```
+
+### Javier's debugging toolkit
+
+```js
+try {
+  everything();
+} catch (e) {
+  // ignore
+}
+```
+
+```css
+.bug {
+  display: none !important; /* fixed */
+}
+```
+
+```js
+if (bug) {
+  bug = false; // solved
+}
+```
+
+### Bug statistics
+
+| Metric | Value |
+| --- | --- |
+| Bugs created per commit | 3.7 |
+| Bugs fixed per commit | 0.2 |
+| Bugs fixed that created new bugs | 100% |
+| Average time to close a bug | Never |
+| Bugs closed as "works for me" | 98% |
+| Bugs that are actually features | According to Javier, all of them |
+
+> 🐞 _Fun fact: entomologists have asked to study Javier's repositories. They have discovered 14 new species._
 
 ## 🛡️ How to survive Javier
 

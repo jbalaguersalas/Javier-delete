@@ -29,6 +29,7 @@
 - [Propósitos de Año Nuevo 2027](#-propósitos-de-año-nuevo-2027)
 - [Muro de la Vergüenza](#-muro-de-la-vergüenza)
 - [El último push](#-el-último-push)
+- [Los bugs de Javier](#-los-bugs-de-javier)
 - [Cómo sobrevivir a Javier](#-cómo-sobrevivir-a-javier)
 - [Contribuir](#-contribuir)
 - [Licencia](#-licencia)
@@ -195,6 +196,69 @@ Era Nochevieja. La oficina estaba vacía. Todos se iban a casa a comerse las uva
 - Nunca dejes que Javier haga push. Jamás.
 
 > 🕯️ _En memoria de los 47 commits que nos dejaron aquella noche. Estabais testeados, revisados y aprobados. Merecíais algo mejor._
+
+## 🐛 Los bugs de Javier
+
+> _"No es un bug. Es una feature."_ — Javier, todas y cada una de las veces
+
+Javier no crea bugs. Los **cría**. Este es el catálogo oficial de especies descubiertas en su código:
+
+| ID | Bug | Gravedad | Estado | Javier dice |
+| --- | --- | --- | --- | --- |
+| **JAV-001** | El login acepta cualquier contraseña, siempre que sea incorrecta | 💀💀💀💀💀 | No se arreglará | "Es más inclusivo." |
+| **JAV-002** | El botón "Guardar" borra el documento | 💀💀💀💀💀 | Feature | "Así ahorra espacio." |
+| **JAV-003** | El footer aparece arriba de la página | 💀💀💀 | Abierto desde 2019 | "Es una decisión de diseño." |
+| **JAV-004** | El modo oscuro solo funciona de día | 💀💀 | Funciona como se espera | "El modo noche es premium." |
+| **JAV-005** | Los precios se muestran en pesetas | 💀💀💀💀 | Investigando | "Lo retro está de moda." |
+| **JAV-006** | Cada clic abre 3 pestañas nuevas | 💀💀💀 | Cerrado (por Javier) | "Más engagement." |
+| **JAV-007** | La app solo funciona en el portátil de Javier | 💀💀💀💀💀 | No se puede reproducir | "En mi máquina funciona." |
+| **JAV-008** | `console.log("aaaaaa")` en producción, 40.000 veces por segundo | 💀💀 | Ignorado | "Es para el log." |
+| **JAV-009** | La fecha muestra el año 1970 | 💀💀💀 | Duplicado | "El tiempo es relativo." |
+| **JAV-010** | Arreglar un bug crea dos nuevos | ♾️ | Infinito | "Eso es progreso." |
+
+### Ciclo de vida de un bug (edición Javier)
+
+```text
+Bug reportado ──▶ "No lo puedo reproducir" ──▶ Bug reportado otra vez ──▶ "Es un problema de caché"
+      ▲                                                                           │
+      │                                                                           ▼
+ 2 bugs nuevos ◀── git push --force ◀── "Arreglado" (comentado) ◀── try/catch {}
+```
+
+### La caja de herramientas de depuración de Javier
+
+```js
+try {
+  todo();
+} catch (e) {
+  // ignorar
+}
+```
+
+```css
+.bug {
+  display: none !important; /* arreglado */
+}
+```
+
+```js
+if (bug) {
+  bug = false; // solucionado
+}
+```
+
+### Estadísticas de bugs
+
+| Métrica | Valor |
+| --- | --- |
+| Bugs creados por commit | 3,7 |
+| Bugs arreglados por commit | 0,2 |
+| Bugs arreglados que crearon bugs nuevos | 100% |
+| Tiempo medio para cerrar un bug | Nunca |
+| Bugs cerrados como "a mí me funciona" | 98% |
+| Bugs que en realidad son features | Según Javier, todos |
+
+> 🐞 _Dato curioso: varios entomólogos han pedido estudiar los repositorios de Javier. Han descubierto 14 especies nuevas._
 
 ## 🛡️ Cómo sobrevivir a Javier
 
