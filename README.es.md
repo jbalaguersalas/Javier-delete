@@ -14,7 +14,7 @@
 ![works on](https://img.shields.io/badge/funciona%20en-mi%20m%C3%A1quina-brightgreen)
 ![license](https://img.shields.io/badge/licencia-MIT-blue)
 
-**[▶️ Demo online](https://jbalaguersalas.github.io/Javier-delete/demo/)** · **[🔥 El comando](#-el-comando-javier)** · **[🪦 El último push](#-el-último-push)** · **[🐛 Reportar un bug](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose)**
+**[▶️ Demo online](https://jbalaguersalas.github.io/Javier-delete/demo/)** · **[🔥 El comando](#-el-comando-javier)** · **[🪦 El último push](#-el-último-push)** · **[🏅 Certificado](https://jbalaguersalas.github.io/Javier-delete/certificate/)** · **[🐛 Reportar un bug](https://github.com/jbalaguersalas/Javier-delete/issues/new/choose)**
 
 </div>
 
@@ -37,6 +37,8 @@
 - [Instalación](#-instalación)
 - [El comando `javier`](#-el-comando-javier)
 - [Demo: rompe una web con CSS](#-demo-rompe-una-web-con-css)
+- [Mientras tanto, Javier...](#-mientras-tanto-javier)
+- [Certificado: Sobreviví a Javier](#-certificado-sobreviví-a-javier)
 - [Propósitos de Año Nuevo 2027](#-propósitos-de-año-nuevo-2027)
 - [Muro de la Vergüenza](#-muro-de-la-vergüenza)
 - [El último push](#-el-último-push)
@@ -44,6 +46,7 @@
 - [Cómo sobrevivir a Javier](#-cómo-sobrevivir-a-javier)
 - [¿Tú también tienes un Javier?](#-tú-también-tienes-un-javier)
 - [Contribuir](#-contribuir)
+- [Seguridad](#-seguridad)
 - [Licencia](#-licencia)
 
 ## 👤 ¿Quién es Javier?
@@ -146,6 +149,35 @@ Qué pasa, en 7 segundos:
 - ↩️ **`git revert`** lo devuelve todo a la normalidad... **al segundo intento**. El primero siempre falla.
 
 > ⚠️ **Fotosensibilidad:** antes de empezar, la demo muestra un aviso y pide confirmación. Si tu sistema tiene activado "reducir movimiento", los efectos son mucho más suaves.
+
+## 📱 Mientras tanto, Javier...
+
+Mientras la web arde, **¿dónde está Javier?** La demo te lo dice en directo, y puedes espiar su móvil.
+
+- 👀 **"Javier ahora"** cambia cada 3 segundos: _viendo el partido_, _haciendo scroll en 𝕏_, _"compilando" (FIFA)_... Cuando producción se rompe, va a peor: _"¡GOOOOL! (producción arde)"_.
+- 📱 **Pulsa "Espiar a Javier"** para abrir su móvil, con tres apps:
+
+| App | Qué ves |
+| --- | --- |
+| 𝕏 | Javier tuiteando _"Recién subido un pequeño fix de CSS 😎"_ mientras todo internet pregunta _"¿Quién ha hecho push a main un viernes?"_ |
+| ⚽ | Un partido en directo: **Javier FC contra Deadline United**. Goles, tarjetas y una roja para el servidor de producción. |
+| 💬 | Slack, **silenciado hasta el lunes**. Mensajes de la tech lead, de QA y del CEO (_"¿Quién es Javier?"_). Visto: nunca. El contador de mensajes sin leer se dispara cuando rompes la web. |
+
+## 🏅 Certificado: Sobreviví a Javier
+
+¿Has sobrevivido a un Javier? Consigue tu certificado oficial.
+
+<p align="center">
+  <a href="https://jbalaguersalas.github.io/Javier-delete/certificate/"><b>👉 Consigue tu certificado 👈</b></a>
+</p>
+
+1. Escribe tu nombre.
+2. Elige a qué sobreviviste: _El último push_, _un `--force` en viernes_, _2.847 líneas de `!important`_...
+3. Descárgalo en PNG o compártelo. Perfecto para LinkedIn.
+
+Lleva número de certificado, fecha, la firma (muy desordenada) de Javier, la firma de Shema y un sello oficial de **SUPERVIVIENTE**. En español o en inglés.
+
+> 🔒 El certificado se crea **en tu navegador**. Tu nombre no se envía a ningún sitio.
 
 **Bookmarklet:** crea un marcador con esta URL y haz clic en él en cualquier web:
 
@@ -339,6 +371,39 @@ Otras formas de ayudar:
 - Commits legendarios para el Muro de la Vergüenza
 
 Regla: **nunca** hagas push directo a `main`. No somos Javier.
+
+### Para desarrolladores
+
+HTML, CSS y módulos de JavaScript sin más. Sin framework y sin paso de compilación.
+
+```text
+demo/          La demo: index.html + demo.css + js/ (main, meltdown, phone, content, utils)
+certificate/   El certificado: index.html + certificate.css + certificate.js + validation.js
+bin/javier     El comando (Bash)
+javier.css     El CSS que rompe cualquier web
+tests/         Tests (node:test)
+```
+
+```bash
+npm install      # solo herramientas de desarrollo: ESLint y Prettier
+npm run check    # lint + formato + tests (lo mismo que la CI)
+npm run format   # arregla el formato
+```
+
+Cada push y pull request pasa por la **CI**: ESLint, Prettier, tests, ShellCheck y `npm audit`. Los chistes viven en `demo/js/content.js`, así que puedes añadir nuevos sin tocar la lógica.
+
+## 🔒 Seguridad
+
+Irónicamente, este proyecto se toma la seguridad en serio. Javier no tiene acceso.
+
+- **Content Security Policy** en todas las páginas: solo código de esta web, nada en línea, nada de `eval` y ninguna petición externa.
+- **Sin XSS:** la página se construye con `textContent` y `createElement`, nunca con `innerHTML`. Una regla de lint (`no-unsanitized`) lo bloquea en la CI.
+- **Entradas validadas:** el certificado solo acepta letras, números, espacios y `. ' -` (máx. 40). Con tests.
+- **Sin recogida de datos:** sin cookies, sin analítica y sin servidor. Todo pasa en tu navegador.
+- **GitHub Actions seguras:** permisos mínimos, acciones fijadas a una versión concreta, y el bot nunca ejecuta código de las pull requests.
+- **Dependabot** mantiene las herramientas al día.
+
+¿Has encontrado una vulnerabilidad? Lee [SECURITY.md](SECURITY.md) y repórtala en privado.
 
 ## 📄 Licencia
 

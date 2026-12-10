@@ -1,0 +1,16 @@
+# Keeps dependencies and GitHub Actions up to date with security fixes.
+# Mantiene al día las dependencias y las GitHub Actions con los arreglos de seguridad.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dev-tools:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

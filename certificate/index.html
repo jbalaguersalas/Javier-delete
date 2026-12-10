@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>I survived Javier · Sobreviví a Javier</title>
+    <meta
+      name="description"
+      content="Get your official certificate: I survived Javier's git push. / Consigue tu certificado oficial: sobreviví al git push de Javier."
+    />
+    <meta name="author" content="Shema" />
+    <meta property="og:title" content="🏅 I survived Javier · Sobreviví a Javier" />
+    <meta
+      property="og:description"
+      content="Official certificate for surviving a Javier git push. / Certificado oficial por sobrevivir a un git push de Javier."
+    />
+    <meta property="og:image" content="https://jbalaguersalas.github.io/Javier-delete/assets/social-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="certificate.css" />
+    <script type="module" src="certificate.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>🏅 I survived Javier · Sobreviví a Javier</h1>
+      <p class="lead">
+        Type your name and download your official certificate. / Escribe tu nombre y descarga tu certificado oficial.
+      </p>
+
+      <form id="form">
+        <label>
+          Your name / Tu nombre
+          <input
+            id="name"
+            maxlength="40"
+            spellcheck="false"
+            aria-describedby="hint"
+            autocomplete="name"
+            placeholder="Ada Lovelace"
+          />
+        </label>
+        <label>
+          What did you survive? / ¿A qué sobreviviste?
+          <select id="feat">
+            <option value="0">The Last Push (31/12/2027)</option>
+            <option value="1">A git push --force on a Friday / Un git push --force en viernes</option>
+            <option value="2">2,847 lines of !important / 2.847 líneas de !important</option>
+            <option value="3">A code review from Javier / Una code review de Javier</option>
+            <option value="4">Javier's "small CSS fix" / El "pequeño fix de CSS" de Javier</option>
+          </select>
+        </label>
+        <label>
+          Language / Idioma
+          <select id="lang">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+      </form>
+
+      <canvas
+        id="cert"
+        width="1600"
+        height="1130"
+        role="img"
+        aria-label="Certificate preview / Vista previa del certificado"
+      ></canvas>
+
+      <div class="actions">
+        <button type="button" id="download">⬇️ Download PNG / Descargar PNG</button>
+        <button type="button" class="secondary" id="share">🔗 Share / Compartir</button>
+        <a class="link secondary" href="../demo/">💀 Back to the demo / Volver a la demo</a>
+      </div>
+      <p class="hint" id="hint">
+        Perfect for LinkedIn. Javier will not be tagged. / Perfecto para LinkedIn. Javier no saldrá etiquetado.
+      </p>
+
+      <footer>© 2026 Shema · <a href="https://github.com/jbalaguersalas/Javier-delete">Javier-delete</a> · MIT</footer>
+    </main>
+  </body>
+</html>

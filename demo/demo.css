@@ -1,0 +1,681 @@
+/* ===== Clean website / Web limpia ===== */
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background: #f6f7f9;
+  color: #1d1f23;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: #fff;
+  border-bottom: 1px solid #e3e5e8;
+}
+nav ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+nav a {
+  color: #1d1f23;
+  text-decoration: none;
+}
+main {
+  max-width: 860px;
+  margin: 32px auto 40px;
+  padding: 0 24px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+.card {
+  background: #fff;
+  border: 1px solid #e3e5e8;
+  border-radius: 12px;
+  padding: 20px;
+}
+.buy {
+  font-size: 16px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #2f6fed;
+  color: #fff;
+  cursor: pointer;
+}
+.site-footer {
+  max-width: 860px;
+  margin: 0 auto 120px;
+  padding: 16px 24px;
+  color: #6b7078;
+  font-size: 14px;
+  border-top: 1px solid #e3e5e8;
+}
+.site-footer a {
+  color: inherit;
+}
+
+/* ===== Control panel and warning: Javier can't touch them =====
+   ===== Panel de control y aviso: Javier no puede tocarlos ===== */
+html body .javier-panel {
+  position: fixed !important;
+  top: 12px !important;
+  right: 12px !important;
+  left: auto !important;
+  z-index: 2147483646;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px;
+  width: 236px;
+  padding: 12px;
+  background: #111 !important;
+  color: #fff !important;
+  border-radius: 10px;
+  font:
+    13px/1.4 Consolas,
+    "Courier New",
+    monospace !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transform: none !important;
+  animation: none !important;
+  filter: none !important;
+}
+html body .javier-panel *,
+html body .jv-modal * {
+  position: static !important;
+  transform: none !important;
+  animation: none !important;
+  font: inherit !important;
+  margin: 0 !important;
+  letter-spacing: normal !important;
+  text-shadow: none !important;
+  direction: ltr !important;
+  text-align: left !important;
+  filter: none !important;
+}
+html body .javier-panel button,
+html body .jv-modal button {
+  padding: 7px 10px;
+  border: 1px solid #444 !important;
+  border-radius: 6px !important;
+  background: #222 !important;
+  color: #fff !important;
+  cursor: pointer !important;
+}
+html body .javier-panel button:hover,
+html body .jv-modal button:hover {
+  background: #333 !important;
+}
+html body .javier-panel button:focus-visible,
+html body .jv-modal button:focus-visible {
+  outline: 2px solid #ffd60a !important;
+  outline-offset: 2px;
+}
+html body .javier-panel .nuclear,
+html body .jv-modal .nuclear {
+  border-color: #ff3b30 !important;
+  color: #ff6b60 !important;
+}
+html body .javier-panel .revert {
+  border-color: #34c759 !important;
+  color: #5be37f !important;
+}
+.javier-panel .stat {
+  color: #aaa !important;
+  padding-top: 4px !important;
+}
+.javier-panel .stat b {
+  color: #ffd60a !important;
+}
+.javier-panel .log {
+  min-height: 18px;
+  color: #ff6b60 !important;
+}
+.javier-panel .log.ok {
+  color: #5be37f !important;
+}
+html body .javier-panel .copy {
+  color: #777 !important;
+  font-size: 11px !important;
+  border-top: 1px solid #2a2a2a;
+  padding-top: 6px !important;
+}
+html body .javier-panel .copy a {
+  color: #aaa !important;
+  animation: none !important;
+  background: none !important;
+}
+
+html body .jv-modal {
+  position: fixed !important;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.7) !important;
+  font:
+    15px/1.5 system-ui,
+    sans-serif !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+html body .jv-modal[hidden] {
+  display: none !important;
+}
+html body .jv-modal-box {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px;
+  max-width: 440px;
+  padding: 24px;
+  background: #111 !important;
+  color: #fff !important;
+  border: 2px solid #ff3b30;
+  border-radius: 12px;
+}
+html body .jv-modal-box strong {
+  font-size: 20px !important;
+  color: #ff6b60 !important;
+}
+html body .jv-modal-actions {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px !important;
+}
+
+/* ===== Meanwhile, Javier... (status + phone) / Mientras tanto, Javier... (estado + móvil) ===== */
+html body .javier-panel .now {
+  color: #6cb6ff !important;
+  min-height: 36px;
+}
+html body .javier-panel .spy {
+  border-color: #1d9bf0 !important;
+  color: #6cb6ff !important;
+}
+
+html body .jv-phone {
+  position: fixed !important;
+  left: 16px !important;
+  bottom: 64px !important;
+  top: auto !important;
+  z-index: 2147483645;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 270px;
+  height: 440px;
+  margin: 0 !important;
+  padding: 10px !important;
+  background: #0d0d0d !important;
+  border: 3px solid #333 !important;
+  border-radius: 34px !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  color: #e7e9ea !important;
+  font:
+    13px/1.35 system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif !important;
+  transform: none !important;
+  animation: none !important;
+  filter: none !important;
+}
+html body .jv-phone * {
+  position: static !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  transform: none !important;
+  animation: none !important;
+  filter: none !important;
+  font: inherit !important;
+  letter-spacing: normal !important;
+  text-shadow: none !important;
+  text-transform: none !important;
+  direction: ltr !important;
+  text-align: left !important;
+}
+html body .jv-phone[hidden] {
+  display: none !important;
+}
+html body .jv-phone-top {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between;
+  padding: 2px 14px 8px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+html body .jv-phone-tabs {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 4px;
+  padding-bottom: 8px !important;
+}
+html body .jv-phone button {
+  flex: 1;
+  padding: 6px 4px !important;
+  border: 1px solid #333 !important;
+  border-radius: 10px !important;
+  background: #1a1a1a !important;
+  color: #e7e9ea !important;
+  text-align: center !important;
+  cursor: pointer !important;
+}
+html body .jv-phone button[aria-selected="true"] {
+  background: #1d9bf0 !important;
+  border-color: #1d9bf0 !important;
+  color: #fff !important;
+}
+html body .jv-phone button:focus-visible {
+  outline: 2px solid #ffd60a !important;
+  outline-offset: 2px;
+}
+html body .jv-phone .jv-badge {
+  color: #ff6b60 !important;
+  font-weight: 700 !important;
+}
+html body .jv-phone[data-tab="slack"] .jv-badge {
+  color: #fff !important;
+}
+html body .jv-phone-screen {
+  flex: 1;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px;
+  overflow-y: auto;
+  padding: 2px !important;
+}
+html body .jv-card {
+  display: block !important;
+  padding: 8px 10px !important;
+  background: #16181c !important;
+  border: 1px solid #2f3336 !important;
+  border-radius: 12px !important;
+}
+html body .jv-card.new {
+  border-color: #1d9bf0 !important;
+}
+html body .jv-who {
+  color: #71767b !important;
+  font-size: 12px !important;
+}
+html body .jv-who b {
+  color: #e7e9ea !important;
+  font-weight: 700 !important;
+}
+html body .jv-meta {
+  color: #71767b !important;
+  font-size: 12px !important;
+  padding-top: 4px !important;
+}
+html body .jv-score {
+  display: block !important;
+  padding: 12px 8px !important;
+  background: linear-gradient(135deg, #0b6e2e, #0a3d1d) !important;
+  border-radius: 14px !important;
+}
+html body .jv-score .jv-live {
+  display: block !important;
+  color: #ff6b60 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+}
+html body .jv-score .jv-goals {
+  display: block !important;
+  padding: 4px 0 !important;
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  text-align: center !important;
+}
+html body .jv-score .jv-teams {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between;
+  font-weight: 600 !important;
+}
+html body .jv-muted {
+  display: block !important;
+  color: #71767b !important;
+  font-size: 12px !important;
+  text-align: center !important;
+}
+html body .jv-phone .jv-phone-close {
+  flex: 0 0 auto;
+  align-self: center;
+  margin-top: 8px !important;
+  padding: 4px 22px !important;
+  border-radius: 999px !important;
+}
+
+@media (max-width: 640px) {
+  html body .jv-phone {
+    width: 230px;
+    height: 380px;
+  }
+}
+
+/* Keep the panel fixed: tilt the page content instead of <body>
+   Mantener el panel fijo: se inclina el contenido en vez de <body> */
+html body {
+  transform: none !important;
+}
+html.pushed header,
+html.pushed main,
+html.pushed .site-footer {
+  transform: rotate(-1.5deg);
+}
+
+/* ===== Level 2: --force ===== */
+html.force .card:nth-child(1) {
+  transform: translate(-40px, 30px) rotate(-8deg) !important;
+}
+html.force .card:nth-child(2) {
+  transform: translateY(90px) rotate(12deg) !important;
+}
+html.force .card:nth-child(3) {
+  transform: scale(1.4) rotate(-4deg) !important;
+}
+html.force main p {
+  filter: blur(1.5px);
+}
+html.force .buy {
+  animation: javier-escape 0.6s ease-in-out infinite alternate !important;
+}
+html.force header strong::after {
+  content: " (v2_final_FINAL)";
+}
+
+@keyframes javier-escape {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(260px, -40px) rotate(20deg);
+  }
+}
+
+/* ===== Level 3: The Last Push · colour meltdown / derretimiento de color =====
+   No full-screen flashing: colours shift smoothly, small elements move fast.
+   Sin destellos a pantalla completa: los colores cambian suave, lo rápido es pequeño. */
+html.meltdown,
+html.meltdown * {
+  cursor:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='26' font-size='26'>🐛</text></svg>")
+      16 16,
+    auto !important;
+}
+html.meltdown header,
+html.meltdown main,
+html.meltdown .site-footer {
+  animation:
+    jv-hue 2.5s linear infinite,
+    jv-quake 0.35s steps(2) infinite !important;
+}
+html.meltdown .card {
+  animation: jv-fall 6s cubic-bezier(0.5, 0, 1, 1) 1s forwards !important;
+}
+html.meltdown .card:nth-child(2) {
+  animation-delay: 2.5s !important;
+}
+html.meltdown .card:nth-child(3) {
+  animation-delay: 4s !important;
+}
+
+html body .jv-blend {
+  position: fixed;
+  inset: -50vmax;
+  z-index: 2147483000;
+  margin: 0 !important;
+  pointer-events: none;
+  background: conic-gradient(#ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+  mix-blend-mode: difference;
+  animation: jv-spin 5s linear infinite !important;
+}
+html body .jv-scan {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483001;
+  margin: 0 !important;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 2px, transparent 2px 5px);
+  animation: jv-scroll 1s linear infinite !important;
+}
+html body .jv-glitch {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 2147483001;
+  margin: 0 !important;
+  pointer-events: none;
+  backdrop-filter: invert(1) hue-rotate(120deg) saturate(4);
+  translate: 0 0;
+  transform: none !important;
+}
+html body .jv-popups,
+html body .jv-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483002;
+  margin: 0 !important;
+  pointer-events: none;
+  overflow: hidden;
+  transform: none !important;
+}
+html body .jv-rain {
+  z-index: 2147483005;
+}
+html body .jv-popup {
+  position: absolute;
+  width: 250px;
+  margin: 0 !important;
+  background: #c0c0c0;
+  border: 2px outset #fff;
+  box-shadow: 6px 6px 0 var(--c);
+  font:
+    13px/1.3 Tahoma,
+    "MS Sans Serif",
+    sans-serif !important;
+  color: #000 !important;
+  animation: jv-pop 0.15s ease-out !important;
+}
+html body .jv-popup * {
+  margin: 0 !important;
+  transform: none !important;
+  animation: none !important;
+}
+html body .jv-popup-bar {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between;
+  padding: 3px 6px;
+  background: linear-gradient(90deg, var(--c), #000080);
+  color: #fff !important;
+  font-weight: bold;
+}
+html body .jv-popup-body {
+  padding: 10px 8px;
+  white-space: pre-line;
+}
+html body .jv-popup-ok {
+  width: 60px;
+  margin: 0 auto 8px !important;
+  padding: 2px;
+  border: 2px outset #fff;
+  text-align: center;
+}
+html body .jv-rain span {
+  position: absolute;
+  top: -80px;
+  animation-name: jv-drop;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+html body .jv-console {
+  position: fixed;
+  left: 12px;
+  bottom: 52px;
+  z-index: 2147483003;
+  width: min(540px, 70vw);
+  margin: 0 !important;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.88);
+  border: 1px solid #ff3b30;
+  color: #ff6b60 !important;
+  font:
+    12px/1.35 Consolas,
+    monospace !important;
+  white-space: pre;
+  overflow: hidden;
+  pointer-events: none;
+  transform: none !important;
+}
+html body .jv-console div {
+  margin: 0 !important;
+  transform: none !important;
+}
+html body .jv-console .warn {
+  color: #ffd60a !important;
+}
+html body .jv-jsod {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483004;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center;
+  gap: 28px;
+  margin: 0 !important;
+  padding: 0 280px 0 8vw;
+  background: #0078d7;
+  color: #fff !important;
+  font-family: "Segoe UI", system-ui, sans-serif !important;
+  transform: none !important;
+  animation:
+    jv-jsod-in 0.4s ease-out,
+    jv-hue 8s linear infinite !important;
+}
+html body .jv-jsod * {
+  margin: 0 !important;
+  transform: none !important;
+  animation: none !important;
+  text-align: left !important;
+}
+html body .jv-sad {
+  font-size: 140px;
+  line-height: 1;
+}
+html body .jv-jsod-title {
+  font-size: 26px;
+  line-height: 1.35;
+  max-width: 900px;
+}
+html body .jv-jsod-progress {
+  font-size: 22px;
+}
+html body .jv-jsod-small {
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+@keyframes jv-hue {
+  from {
+    filter: hue-rotate(0deg) saturate(3) contrast(1.3);
+  }
+  to {
+    filter: hue-rotate(360deg) saturate(3) contrast(1.3);
+  }
+}
+@keyframes jv-quake {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 5px -3px;
+  }
+  50% {
+    translate: -6px 2px;
+  }
+  75% {
+    translate: 3px 5px;
+  }
+}
+@keyframes jv-fall {
+  to {
+    translate: 0 130vh;
+    rotate: 25deg;
+  }
+}
+@keyframes jv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes jv-scroll {
+  to {
+    background-position: 0 10px;
+  }
+}
+@keyframes jv-pop {
+  from {
+    scale: 0.2;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes jv-drop {
+  to {
+    translate: 0 calc(100vh + 160px);
+    rotate: 540deg;
+  }
+}
+@keyframes jv-jsod-in {
+  from {
+    opacity: 0;
+    scale: 1.1;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.force .buy,
+  html.meltdown header,
+  html.meltdown main,
+  html.meltdown .site-footer,
+  html.meltdown .card,
+  html body .jv-blend,
+  html body .jv-scan,
+  html body .jv-popup,
+  html body .jv-jsod {
+    animation: none !important;
+  }
+}
+
+html body .javier-panel .cert-link {
+  padding: 7px 10px !important;
+  border: 1px solid #c9a227 !important;
+  border-radius: 6px !important;
+  background: #222 !important;
+  color: #ffd60a !important;
+  text-decoration: none !important;
+  animation: none !important;
+}

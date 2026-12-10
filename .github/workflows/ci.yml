@@ -1,0 +1,43 @@
+# Checks every push and pull request: lint, format, tests, shell script and dependencies.
+# Comprueba cada push y pull request: lint, formato, tests, script de bash y dependencias.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      - name: Lint and format / Lint y formato
+        run: npm run lint
+
+      - name: Tests
+        run: npm test
+
+      - name: ShellCheck
+        run: shellcheck bin/javier
+
+      - name: Dependency audit / Auditoría de dependencias
+        run: npm audit --audit-level=high
