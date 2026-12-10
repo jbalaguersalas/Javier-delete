@@ -28,6 +28,7 @@
 - [Demo: rompe una web con CSS](#-demo-rompe-una-web-con-css)
 - [Propósitos de Año Nuevo 2027](#-propósitos-de-año-nuevo-2027)
 - [Muro de la Vergüenza](#-muro-de-la-vergüenza)
+- [El último push](#-el-último-push)
 - [Cómo sobrevivir a Javier](#-cómo-sobrevivir-a-javier)
 - [Contribuir](#-contribuir)
 - [Licencia](#-licencia)
@@ -143,6 +144,57 @@ e5f6a7b  pequeño cambio de css       (2.847 archivos modificados)
 f6a7b8c  revert revert revert
 0a1b2c3  final_final_v2_ok_ESTE_SI
 ```
+
+## 🪦 El último push
+
+> _"Es solo un pequeño cambio de CSS."_ — Javier, 17:58, viernes 31 de diciembre
+
+**Informe oficial de incidencia · Gravedad: 💀💀💀💀💀**
+
+Era Nochevieja. La oficina estaba vacía. Todos se iban a casa a comerse las uvas. Todos menos Javier.
+
+| Hora | Qué pasó |
+| --- | --- |
+| **17:58** | Javier abre `styles.css`. "Solo una línea", dice. |
+| **17:59** | Añade `* { position: absolute !important; }`. |
+| **17:59** | `git commit -m "small fix"` |
+| **18:00** | `git push --force origin main` |
+| **18:00** | La CI falla. Javier desactiva la CI. |
+| **18:01** | Todos los elementos de la web están ahora en la esquina superior izquierda. A la vez. Apilados. |
+| **18:03** | El botón de "Comprar" está girando. Nadie puede pulsarlo. Ventas: 0. |
+| **18:05** | El logo está boca abajo, en Comic Sans y mide 400 px. |
+| **18:10** | Llama el cliente. Javier responde: _"En mi máquina funciona."_ |
+| **18:15** | Javier intenta revertir. Ejecuta `git reset --hard HEAD~47`. |
+| **18:16** | Desaparecen los últimos 47 commits de 6 desarrolladores. |
+| **18:20** | Javier apaga el portátil. "Es un problema de caché." |
+| **23:59** | Los servidores reciben el Año Nuevo con un `500 Internal Server Error`. |
+| **00:00** | Javier, comiéndose las uvas, escribe su primer propósito: _"Hacer más push."_ |
+
+### El diff
+
+```diff
+- .header { display: flex; justify-content: space-between; }
+- .button { padding: 12px 20px; border-radius: 8px; }
+- body    { font-family: system-ui, sans-serif; }
++ * { position: absolute !important; font-family: "Comic Sans MS" !important; }
++ .button { animation: spin 0.1s infinite; }
++ /* TODO: arreglar luego */
+```
+
+`1 file changed, 2,847 insertions(+), 12,394 deletions(-)`
+
+### Causa raíz
+
+**Javier.**
+
+### Lecciones aprendidas
+
+- Nunca hagas push un viernes.
+- Nunca hagas push en festivo.
+- Nunca hagas push un viernes que además es festivo.
+- Nunca dejes que Javier haga push. Jamás.
+
+> 🕯️ _En memoria de los 47 commits que nos dejaron aquella noche. Estabais testeados, revisados y aprobados. Merecíais algo mejor._
 
 ## 🛡️ Cómo sobrevivir a Javier
 

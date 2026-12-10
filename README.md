@@ -28,6 +28,7 @@
 - [Live demo: break a website with CSS](#-live-demo-break-a-website-with-css)
 - [New Year's Resolutions 2027](#-new-years-resolutions-2027)
 - [Hall of Shame](#-hall-of-shame)
+- [The Last Push](#-the-last-push)
 - [How to survive Javier](#-how-to-survive-javier)
 - [Contributing](#-contributing)
 - [License](#-license)
@@ -143,6 +144,57 @@ e5f6a7b  css small change          (2,847 files changed)
 f6a7b8c  revert revert revert
 0a1b2c3  final_final_v2_ok_THIS_ONE
 ```
+
+## 🪦 The Last Push
+
+> _"It's just a small CSS change."_ — Javier, 17:58, Friday, December 31st
+
+**Official incident report · Severity: 💀💀💀💀💀**
+
+It was New Year's Eve. The office was empty. Everyone was going home to eat the twelve grapes. Everyone except Javier.
+
+| Time | What happened |
+| --- | --- |
+| **17:58** | Javier opens `styles.css`. "Just one line," he says. |
+| **17:59** | He adds `* { position: absolute !important; }`. |
+| **17:59** | `git commit -m "small fix"` |
+| **18:00** | `git push --force origin main` |
+| **18:00** | CI fails. Javier disables CI. |
+| **18:01** | Every element on the website is now in the top-left corner. All at once. Stacked. |
+| **18:03** | The "Buy" button is spinning. Nobody can click it. Sales: 0. |
+| **18:05** | The logo is upside down, in Comic Sans, and 400 px wide. |
+| **18:10** | The client calls. Javier answers: _"It works on my machine."_ |
+| **18:15** | Javier tries to revert. He runs `git reset --hard HEAD~47`. |
+| **18:16** | The last 47 commits, from 6 developers, disappear. |
+| **18:20** | Javier switches off his laptop. "It's a cache problem." |
+| **23:59** | The servers ring in the New Year with a `500 Internal Server Error`. |
+| **00:00** | Javier, eating grapes, writes his first resolution: _"Push more often."_ |
+
+### The diff
+
+```diff
+- .header { display: flex; justify-content: space-between; }
+- .button { padding: 12px 20px; border-radius: 8px; }
+- body    { font-family: system-ui, sans-serif; }
++ * { position: absolute !important; font-family: "Comic Sans MS" !important; }
++ .button { animation: spin 0.1s infinite; }
++ /* TODO: fix later */
+```
+
+`1 file changed, 2,847 insertions(+), 12,394 deletions(-)`
+
+### Root cause
+
+**Javier.**
+
+### Lessons learned
+
+- Never push on a Friday.
+- Never push on a holiday.
+- Never push on a Friday that is also a holiday.
+- Never let Javier push. Ever.
+
+> 🕯️ _In memory of the 47 commits that left us that night. You were tested, reviewed and approved. You deserved better._
 
 ## 🛡️ How to survive Javier
 
