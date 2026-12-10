@@ -1,3 +1,6 @@
 node_modules/
 .DS_Store
 *.javier.html
+
+# Screenshots from local test scripts / Capturas de los scripts de prueba
+/*.png
