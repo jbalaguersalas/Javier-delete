@@ -106,6 +106,17 @@ test("biggest commit ignores subjects that look like stats / ignora asuntos que 
   assert.equal(subject, "small fix");
 });
 
+test("blame badge uses the Javierómetro colours / la insignia usa los colores del Javierómetro", async () => {
+  const { GRADES } = await import("../meter/rules.js");
+  for (const grade of GRADES) {
+    const out = bash(`blame_badge ${grade.max}`).out.trim();
+    assert.equal(
+      out,
+      `[![javierized](https://img.shields.io/badge/javierized-${grade.max}%25-${grade.colour.slice(1)})](https://jbalaguersalas.github.io/Javier-delete/meter/)`,
+    );
+  }
+});
+
 test("blame outside a git repo fails cleanly / blame fuera de un repo falla limpio", () => {
   const result = javier("blame");
   assert.equal(result.code, 1);

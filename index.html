@@ -26,6 +26,9 @@
     <link rel="stylesheet" href="shared/theme.css" />
     <link rel="stylesheet" href="home.css" />
     <script type="module" src="home.js"></script>
+    <script type="module" src="shared/support-section.js"></script>
+    <!-- We use our own tool: the badge in the corner. / Usamos nuestra herramienta: la insignia de la esquina. -->
+    <script type="module" src="meter/widget.js" data-position="bottom-left"></script>
   </head>
   <body>
     <nav class="site-nav" aria-label="Main / Principal">
@@ -34,7 +37,8 @@
         <li><a href="demo/">Demo</a></li>
         <li><a href="game/">Game / Juego</a></li>
         <li><a href="certificate/">Certificate / Certificado</a></li>
-        <li><a href="https://github.com/jbalaguersalas/Javier-delete">GitHub</a></li>
+        <li><a href="meter/">Javierómetro</a></li>
+        <li><a href="#support">❤️ Support / Apoyar</a></li>
       </ul>
     </nav>
 
@@ -101,6 +105,14 @@
             </a>
           </li>
           <li>
+            <a class="card card-featured" href="meter/">
+              <span class="card-icon" aria-hidden="true">📟</span>
+              <strong>Javierómetro <span class="new">NEW</span></strong>
+              <span>Add it to your portfolio: 0% javierized means perfect.</span>
+              <span lang="es">Añádelo a tu portfolio: 0 % javierizado es perfecto.</span>
+            </a>
+          </li>
+          <li>
             <a class="card" href="https://github.com/jbalaguersalas/Javier-delete#-the-javier-command">
               <span class="card-icon" aria-hidden="true">🕵️</span>
               <strong>javier blame</strong>
@@ -131,6 +143,31 @@
           </p>
         </div>
         <a class="btn bookmark" id="bookmarklet" href="#bookmarklet-title" draggable="true">🔥 Javierize</a>
+      </section>
+
+      <section class="support" id="support" aria-labelledby="support-title">
+        <h2 class="section-title" id="support-title">
+          ❤️ Support any Javier in the world <span class="en-es">Apoya a cualquier Javier del mundo</span>
+        </h2>
+        <p>
+          Somewhere, right now, a Javier is pushing to <code>main</code> on a Friday. You can't stop him, but you can
+          help. Every donation keeps this project alive and free for everyone: hosting, new jokes, new games.
+          <br />
+          <span lang="es"
+            >En algún lugar, ahora mismo, un Javier está haciendo push a <code>main</code> un viernes. No puedes
+            pararlo, pero puedes ayudar. Cada donación mantiene este proyecto vivo y gratis para todos: alojamiento,
+            chistes nuevos y juegos nuevos.</span
+          >
+        </p>
+        <div data-support>
+          <p class="support-soon">❤️ Loading… / Cargando…</p>
+        </div>
+        <p class="note">
+          Donations are voluntary and don't unlock anything: everything here is and will stay free.
+          <span lang="es"
+            >Las donaciones son voluntarias y no desbloquean nada: todo esto es y seguirá siendo gratis.</span
+          >
+        </p>
       </section>
     </main>
 

@@ -234,8 +234,7 @@ function render() {
   ui.score.textContent = game.score;
   ui.time.textContent = game.timeLeft;
   ui.damage.textContent = `${game.damage}%`;
-  ui.damageBar.style.width = `${game.damage}%`;
-  ui.damageBar.classList.toggle("critical", game.damage >= 60);
+  ui.damageBar.value = game.damage;
   ui.combo.textContent = game.combo > 1 ? `x${game.combo} combo` : "";
   ui.record.textContent = record;
 }
