@@ -7,6 +7,7 @@ import {
   catchJavier,
   challengeResult,
   createGame,
+  glitchLevel,
   hitResult,
   hitTeammate,
   holeForKey,
@@ -93,6 +94,16 @@ const ui = {
   shareHint: $("#share-hint"),
   challenge: $("#challenge"),
 };
+
+// What Javier says each time the page breaks a bit more (level 1 to 5).
+// Lo que dice Javier cada vez que la página se rompe un poco más (nivel 1 a 5).
+const GLITCH_MESSAGES = [
+  "🔤 Javier: “Comic Sans is more readable.” / “La Comic Sans se lee mejor.”",
+  "🙃 Javier: “It's not crooked, it's dynamic.” / “No está torcido, es dinámico.”",
+  "🌈 Javier: “I've improved the colours.” / “He mejorado los colores.”",
+  "📳 Javier: “It's a responsive animation.” / “Es una animación responsive.”",
+  "💀 Javier: “Tests are optional. I've deleted them.” / “Los tests son opcionales. Los he borrado.”",
+];
 
 const CHALLENGE_VERDICTS = {
   beaten: "🏆 Challenge beaten! / ¡Reto superado!",
@@ -181,8 +192,10 @@ function hit(index) {
     hole.timer = setTimeout(() => hide(hole), CAUGHT_VISIBLE_MS);
   } else if (result === "penalty") {
     sound.play("wrong");
-    apply(hitTeammate(game));
+    // Said first, so Javier's glitch message (from apply) ends up on top.
+    // Se dice antes, para que el mensaje de Javier (de apply) quede encima.
     say("😬 That was a teammate! / ¡Era un compañero!");
+    apply(hitTeammate(game));
     flash();
     hide(hole);
   }
@@ -201,7 +214,23 @@ function flash() {
   ui.board.classList.add("flash-bad");
 }
 
+let shownGlitch = 0;
+
+/** Breaks the page a bit more when the level goes up. / Rompe un poco más la página al subir de nivel. */
+function renderGlitch() {
+  const level = glitchLevel(game);
+  if (level === shownGlitch) return;
+  if (level === 0) document.documentElement.removeAttribute("data-glitch");
+  else document.documentElement.dataset.glitch = String(level);
+  if (level > shownGlitch) {
+    say(GLITCH_MESSAGES[level - 1]);
+    sound.play("glitch");
+  }
+  shownGlitch = level;
+}
+
 function render() {
+  renderGlitch();
   ui.score.textContent = game.score;
   ui.time.textContent = game.timeLeft;
   ui.damage.textContent = `${game.damage}%`;

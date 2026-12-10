@@ -3,9 +3,11 @@ import { test } from "node:test";
 import {
   GAME_SECONDS,
   MAX_DAMAGE,
+  MAX_GLITCH,
   catchJavier,
   challengeResult,
   createGame,
+  glitchLevel,
   hitResult,
   hitTeammate,
   holeForKey,
@@ -109,6 +111,23 @@ test("rank boundaries / límites de los rangos", () => {
     "senior",
     "legend",
   ]);
+});
+
+test("hitting a test breaks the page one level / golpear un test rompe la página un nivel", () => {
+  assert.equal(glitchLevel(createGame()), 0);
+  assert.equal(glitchLevel(hitTeammate(createGame())), 1);
+  assert.equal(glitchLevel(repeat(hitTeammate, 3)), 3);
+});
+
+test("doing well also breaks the page: Javier's revenge / hacerlo bien también la rompe", () => {
+  assert.equal(glitchLevel(repeat(catchJavier, 9)), 0);
+  assert.equal(glitchLevel(repeat(catchJavier, 10)), 1);
+  assert.equal(glitchLevel(repeat(catchJavier, 30)), 3);
+  assert.equal(glitchLevel(hitTeammate(repeat(catchJavier, 10))), 2, "both add up / se suman");
+});
+
+test("the page never breaks beyond the max level / la página nunca pasa del nivel máximo", () => {
+  assert.equal(glitchLevel({ ...createGame(), testsHit: 40, caught: 200 }), MAX_GLITCH);
 });
 
 test("share text includes the score and a challenge link / el texto incluye la nota y un enlace de reto", () => {
