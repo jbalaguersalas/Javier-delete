@@ -20,7 +20,7 @@
 ![license](https://img.shields.io/badge/license-MIT-blue)
 [![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)
 
-**[🏠 Website](https://jbalaguersalas.github.io/The-last-Push-ByJavier/)** · **[▶️ Demo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/)** · **[🎮 Game](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/)** · **[🏅 Certificate](https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/)** · **[📟 Javierómetro](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)** · **[🔥 The command](#-the-javier-command)** · **[🐛 Report a bug](https://github.com/jbalaguersalas/The-last-Push-ByJavier/issues/new/choose)** · **[❤️ Support](#-support-any-javier-in-the-world)**
+**[🏠 Website](https://jbalaguersalas.github.io/The-last-Push-ByJavier/)** · **[▶️ Demo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/)** · **[🎮 Game](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/)** · **[📟 Javierómetro](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)** · **[🔥 The command](#-the-javier-command)** · **[🐛 Report a bug](https://github.com/jbalaguersalas/The-last-Push-ByJavier/issues/new/choose)** · **[❤️ Support](#-support-any-javier-in-the-world)**
 
 </div>
 
@@ -514,7 +514,7 @@ Only one person? `javier blame "Javier"` filters by author. Share your score in 
 | --- | --- | --- |
 | 💀 | **Demo:** break a clean website with three levels, up to The Last Push (blue screen included). And spy on Javier's phone: he's watching football. | [Open](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/) |
 | 🕹 | **Catch Javier:** 30 seconds to stop his pushes. Hit a test or let him escape and the page breaks; catch 3 in a row and it repairs itself. Challenge a friend with your score. | [Play](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
-| 🏅 | **"I survived Javier" certificate:** as a PNG, perfect for LinkedIn. | [Get it](https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/) |
+| 🏅 | **"I survived Javier" certificate:** not for everyone. Score **500+** in Catch Javier to earn it. As a PNG, perfect for LinkedIn. | 🔒 [Earn it](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
 | 🔥 | **Javierize any website:** drag the 🔥 Javierize button from the home page to your bookmarks. | [Home](https://jbalaguersalas.github.io/The-last-Push-ByJavier/#bookmarklet-title) |
 
 Or in your own page: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jbalaguersalas/The-last-Push-ByJavier@main/javier.css">`

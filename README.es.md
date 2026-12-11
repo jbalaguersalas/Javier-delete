@@ -20,7 +20,7 @@
 ![licencia](https://img.shields.io/badge/licencia-MIT-blue)
 [![javierized](https://img.shields.io/badge/javierized-0%25-22c55e)](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)
 
-**[🏠 Web](https://jbalaguersalas.github.io/The-last-Push-ByJavier/)** · **[▶️ Demo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/)** · **[🎮 Juego](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/)** · **[🏅 Certificado](https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/)** · **[📟 Javierómetro](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)** · **[🔥 El comando](#-el-comando-javier)** · **[🐛 Reportar un bug](https://github.com/jbalaguersalas/The-last-Push-ByJavier/issues/new/choose)** · **[❤️ Apoyar](#-apoya-a-cualquier-javier-del-mundo)**
+**[🏠 Web](https://jbalaguersalas.github.io/The-last-Push-ByJavier/)** · **[▶️ Demo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/)** · **[🎮 Juego](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/)** · **[📟 Javierómetro](https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/)** · **[🔥 El comando](#-el-comando-javier)** · **[🐛 Reportar un bug](https://github.com/jbalaguersalas/The-last-Push-ByJavier/issues/new/choose)** · **[❤️ Apoyar](#-apoya-a-cualquier-javier-del-mundo)**
 
 </div>
 
@@ -514,7 +514,7 @@ Nivel Javier: 100%  ████████████████████
 | --- | --- | --- |
 | 💀 | **Demo:** rompe una web limpia con tres niveles, hasta El último push (con pantalla azul). Y espía el móvil de Javier: está viendo el fútbol. | [Abrir](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/) |
 | 🕹 | **Atrapa a Javier:** 30 segundos para pararle los push. Si le das a un test o se te escapa, la página se rompe; pilla 3 seguidos y se repara. Reta a un amigo con tu puntuación. | [Jugar](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
-| 🏅 | **Certificado "Sobreviví a Javier":** en PNG, perfecto para LinkedIn. | [Conseguirlo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/) |
+| 🏅 | **Certificado "Sobreviví a Javier":** no es para cualquiera. Haz **500 puntos o más** en Atrapa a Javier para ganártelo. En PNG, perfecto para LinkedIn. | 🔒 [Ganártelo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
 | 🔥 | **Javieriza cualquier web:** arrastra el botón 🔥 Javierize de la portada a tus marcadores. | [Portada](https://jbalaguersalas.github.io/The-last-Push-ByJavier/#bookmarklet-title) |
 
 O en tu propia página: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jbalaguersalas/The-last-Push-ByJavier@main/javier.css">`
