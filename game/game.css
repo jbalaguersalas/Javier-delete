@@ -93,6 +93,33 @@ html.down body {
   text-align: center;
 }
 
+/* Damage urgency feedback / Urgencia visual del daño */
+.damage--critical #damage {
+  animation: damage-pulse 0.65s steps(1) infinite;
+}
+
+.damage--max #damage {
+  animation: damage-pulse 0.3s steps(1) infinite;
+  color: #ff2200;
+}
+
+@keyframes damage-pulse {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.damage--max #damage-bar::-webkit-meter-even-less-good-value {
+  animation: bar-glow 0.3s steps(1) infinite;
+}
+
+@keyframes bar-glow {
+  50% {
+    background: linear-gradient(90deg, #ff0000, #ff6600);
+    box-shadow: 0 0 10px #ff3b30;
+  }
+}
+
 /* ----- Board / Tablero ----- */
 
 .arena {
@@ -147,9 +174,9 @@ html.down body {
   margin: 0 auto;
   object-fit: contain;
   opacity: 0;
-  transform: translateY(60%);
+  translate: 0 60%;
   transition:
-    transform 0.15s ease-out,
+    translate 0.15s ease-out,
     opacity 0.1s,
     filter 0.12s;
 }
@@ -210,7 +237,7 @@ html.down body {
 
 .hole.up .who {
   opacity: 1;
-  transform: translateY(0);
+  translate: 0 0;
 }
 
 .hole.up .bubble {
@@ -242,8 +269,50 @@ html.down body {
 }
 
 .hole.caught .who {
-  transform: translateY(0) rotate(-25deg) scale(0.75);
+  rotate: -25deg;
+  scale: 0.75;
   filter: grayscale(0.9) brightness(1.6) sepia(0.3);
+  animation: none;
+}
+
+/* Idle face animations: Javier menaces, teammate breathes.
+   Only after the entry transition finishes (0.18s delay).
+   Animaciones en reposo: Javier amenaza, el compañero respira.
+   Solo tras la transición de entrada (retardo de 0,18 s). */
+.hole.javier.up .who {
+  animation: javier-idle 0.85s ease-in-out 0.18s infinite;
+}
+
+.hole.teammate.up .who {
+  animation: teammate-idle 1.3s ease-in-out 0.18s infinite;
+}
+
+@keyframes javier-idle {
+  0%,
+  100% {
+    rotate: 0deg;
+    scale: 1;
+  }
+  33% {
+    rotate: -4deg;
+    scale: 1.1;
+  }
+  66% {
+    rotate: 3deg;
+    scale: 0.93;
+  }
+}
+
+@keyframes teammate-idle {
+  0%,
+  100% {
+    rotate: 0deg;
+    scale: 1;
+  }
+  50% {
+    rotate: 2deg;
+    scale: 1.07;
+  }
 }
 
 .hole.caught .bubble {
@@ -689,13 +758,39 @@ html[data-glitch="5"] body::after {
   animation: glitch-flicker 0.18s steps(2) infinite;
 }
 
+/* Level 5: server names look corrupted — adds to the visual chaos without breaking tags/faces.
+   Los nombres de servidor se corrompen en nivel 5. */
+html[data-glitch="5"] .hole.up .server {
+  animation: glitch-server-name 0.5s steps(2) infinite;
+  color: #ff00ff;
+}
+
+@keyframes glitch-server-name {
+  25% {
+    opacity: 0.1;
+    letter-spacing: 0.5em;
+  }
+  50% {
+    color: #00ff00;
+    transform: skewX(-10deg);
+    opacity: 0.6;
+  }
+  75% {
+    opacity: 0.3;
+    letter-spacing: 0;
+  }
+}
+
 /* The board never gets its own animations: buttons always stay clickable.
    The overlay resets fully so the results screen is always readable.
    El tablero no tiene animaciones propias. El overlay se resetea para ser legible. */
+/* Board: Comic Sans never invades, but animations ARE allowed (idle faces, flash-bad).
+   The glitch rules don't target anything inside .board, so animation:none was blocking
+   the new idle face animations for no reason.
+   El tablero: Comic Sans no invade, pero las animaciones SÍ están permitidas. */
 html[data-glitch] .board,
 html[data-glitch] .board * {
   font-family: var(--font);
-  animation: none;
   letter-spacing: initial;
   word-spacing: initial;
 }
@@ -738,6 +833,19 @@ html[data-glitch] .overlay * {
     animation: none;
     filter: none;
     transform: none;
+  }
+
+  /* Idle face animations and server glitch also pause with reduced motion */
+  .hole.javier.up .who,
+  .hole.teammate.up .who,
+  html[data-glitch="5"] .hole.up .server {
+    animation: none;
+  }
+
+  /* Damage urgency: no flashing */
+  .damage--critical #damage,
+  .damage--max #damage {
+    animation: none;
   }
 }
 

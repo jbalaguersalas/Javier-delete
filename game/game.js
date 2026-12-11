@@ -175,6 +175,7 @@ const ui = {
   challenge: $("#challenge"),
   fatalityDialog: $("#fatality-dialog"),
   fatalityCountdown: $("#fatality-countdown"),
+  damageContainer: $(".damage"),
 };
 
 // What Javier says each time the page breaks a bit more (level 1 to 5).
@@ -226,6 +227,17 @@ let record = parseRecord(store.get(RECORD_KEY));
 const challenge = parseChallenge(location.search);
 const sound = createSound();
 
+// ----- Text corruption / Corrupción de texto -----
+
+// At high glitch levels, Javier's messages get corrupted — harder to know what you're clicking.
+// A niveles altos, los mensajes se corrompen: más difícil saber a quién das.
+const GLITCH_CHARS_GAME = ["Ж", "Ø", "ñ", "∂", "Δ", "ß", "Ω", "▓", "░", "▄", "╗", "╚", "═", "║", "⚡", "▀"];
+
+function corruptText(text, level) {
+  const rate = level >= 5 ? 0.65 : 0.32;
+  return [...text].map((c) => (c.trim() && Math.random() < rate ? pick(GLITCH_CHARS_GAME) : c)).join("");
+}
+
 // ----- Board / Tablero -----
 
 function buildBoard() {
@@ -267,7 +279,9 @@ function popUp() {
   hole.who = who;
   hole.face.src = character.face;
   hole.tag.textContent = character.tag;
-  hole.bubble.textContent = pick(character.lines);
+  const level = glitchLevel(game);
+  const rawLine = pick(character.lines);
+  hole.bubble.textContent = level >= 4 ? corruptText(rawLine, level) : rawLine;
   hole.button.classList.add("up", who);
   hole.button.setAttribute("aria-label", `${hole.label} · ${character.label}`);
   if (who === "javier") ui.alert.textContent = `Javier: ${hole.name}`;
@@ -348,6 +362,10 @@ function render() {
   ui.damageBar.value = game.damage;
   ui.combo.textContent = game.combo > 1 ? `x${game.combo} combo` : "";
   ui.record.textContent = record;
+  // Pulsing urgency classes on the damage panel (drives CSS animations).
+  // Clases de urgencia en el panel de daño (alimentan las animaciones CSS).
+  ui.damageContainer.classList.toggle("damage--critical", game.damage >= 70);
+  ui.damageContainer.classList.toggle("damage--max", game.damage >= 90);
 }
 
 function apply(next) {
@@ -359,11 +377,16 @@ function apply(next) {
 // ----- Game loop / Bucle de juego -----
 
 function scheduleSpawn() {
-  // Faster as time runs out / Más rápido según pasa el tiempo
-  const delay = Math.max(320, 900 - (GAME_SECONDS - game.timeLeft) * 18);
+  const level = glitchLevel(game);
+  // At high glitch levels the page is broken: Javier attacks faster and from more holes.
+  // A niveles altos, Javier ataca más rápido y desde más huecos.
+  const minDelay = level >= 4 ? 180 : level >= 2 ? 250 : 320;
+  const delay = Math.max(minDelay, 900 - (GAME_SECONDS - game.timeLeft) * 18);
   timers.after(delay, () => {
     popUp();
-    if (!game.over && Math.random() < 0.25) popUp();
+    if (!game.over && Math.random() < 0.25 + level * 0.07) popUp();
+    if (!game.over && level >= 3 && Math.random() < 0.35) popUp();
+    if (!game.over && level >= 5 && Math.random() < 0.45) popUp();
     if (!game.over) scheduleSpawn();
   });
 }
@@ -524,6 +547,7 @@ function start() {
   shownGlitch = 0;
   document.documentElement.classList.remove("down");
   document.documentElement.removeAttribute("data-glitch");
+  ui.damageContainer.classList.remove("damage--critical", "damage--max");
   ui.feed.replaceChildren();
   ui.overlay.hidden = true;
   for (const hole of holes) {
