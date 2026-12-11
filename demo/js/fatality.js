@@ -1,0 +1,127 @@
+// ☠️ Fatality-push: a fake "hack" of the demo website. Pure theatre: no network, no storage,
+// nothing outside this page. It always ends with "just kidding", and reloading always fixes it.
+// ☠️ Fatality-push: un "hackeo" falso de la web de la demo. Puro teatro: sin red, sin almacenamiento,
+// nada fuera de esta página. Siempre acaba con "era broma", y recargar siempre lo arregla.
+import { EFFECT_EMOJI, FATALITY_SCRIPT, TAUNTS, nextCancelCount } from "./fatality-script.js";
+import { createScheduler, el, pick } from "../../shared/utils.js";
+import { t } from "../../shared/lang.js";
+
+const root = document.documentElement;
+// Animated images can't be paused with CSS, so reduced motion gets the plain emoji.
+// Las imágenes animadas no se pueden parar con CSS: con movimiento reducido, el emoji normal.
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const timers = createScheduler();
+let stage = null;
+
+/** Starts the show. Returns a function that stops it. / Empieza el show. Devuelve una función que lo para. */
+export function startFatality({ log, play = () => {}, onRestore = () => {} }) {
+  stopFatality();
+
+  const output = el("p", { class: "fatality-output" });
+  const badge = el("span", { class: "fatality-emoji", "aria-hidden": "true" });
+  const history = el("ol", { class: "fatality-history", "aria-hidden": "true" });
+  const cancels = el("div", { class: "fatality-cancels" });
+  const restore = el("button", { type: "button", class: "fatality-restore", hidden: "" });
+  const live = el("p", { class: "visually-hidden", "aria-live": "polite" });
+  stage = el(
+    "section",
+    { class: "fatality-story", "aria-label": "Fatality-push" },
+    badge,
+    history,
+    output,
+    cancels,
+    restore,
+  );
+  document.body.append(stage, live);
+  root.classList.add("fatality-active");
+
+  let current = FATALITY_SCRIPT[0];
+  const say = (text) => {
+    live.textContent = text;
+    log(text);
+  };
+
+  function showStep(step) {
+    current = step;
+    if (output.textContent) history.append(el("li", {}, output.textContent));
+    output.textContent = t(step);
+    stage.dataset.effect = step.effect;
+    showEmoji(badge, EFFECT_EMOJI[step.effect]);
+    root.dataset.fatality = step.effect;
+    say(output.textContent);
+    play(step.effect === "fatality" ? "bluescreen" : "glitch");
+    if (step.effect === "trapped") addCancelButtons(1);
+    if (step.effect === "fatality") cancels.replaceChildren();
+    if (step.effect === "reveal") showRestore();
+  }
+
+  // Each click on Cancel doubles the buttons. / Cada clic en Cancelar duplica los botones.
+  function addCancelButtons(total) {
+    while (cancels.children.length < total) {
+      const button = el("button", { type: "button" }, t(pick(TAUNTS)));
+      button.addEventListener("click", () => {
+        say(t({ en: "Nice try. Javier added more buttons.", es: "Buen intento. Javier ha añadido más botones." }));
+        play("popup");
+        addCancelButtons(nextCancelCount(cancels.children.length));
+      });
+      cancels.append(button);
+    }
+  }
+
+  function showRestore() {
+    history.replaceChildren();
+    restore.textContent = t({ en: "♻️ Restore the website", es: "♻️ Restaurar la web" });
+    restore.hidden = false;
+    restore.focus();
+  }
+
+  // Escape does nothing useful, as promised. / Escape no sirve de nada, como prometimos.
+  function onKey(event) {
+    if (event.key !== "Escape" || current.effect === "reveal") return;
+    event.preventDefault();
+    say(
+      t({
+        en: "Escape? git revert: permission denied. Javier owns main now.",
+        es: "¿Escape? git revert: permiso denegado. Ahora main es de Javier.",
+      }),
+    );
+  }
+
+  const onLang = () => (output.textContent = t(current));
+
+  restore.addEventListener("click", () => {
+    stopFatality();
+    onRestore();
+  });
+  document.addEventListener("keydown", onKey);
+  document.addEventListener("langchange", onLang);
+  for (const step of FATALITY_SCRIPT) timers.after(step.at, () => showStep(step));
+
+  cleanup = () => {
+    document.removeEventListener("keydown", onKey);
+    document.removeEventListener("langchange", onLang);
+    live.remove();
+  };
+  return stopFatality;
+}
+
+let cleanup = () => {};
+
+function showEmoji(badge, emoji) {
+  if (calm) return (badge.textContent = emoji.text);
+  const image = el("img", { src: `../assets/emoji/${emoji.name}.webp`, alt: "", width: "96", height: "96" });
+  image.addEventListener("error", () => (badge.textContent = emoji.text));
+  badge.replaceChildren(image);
+}
+
+export const isFatalityRunning = () => stage !== null;
+
+export function stopFatality() {
+  timers.clear();
+  cleanup();
+  cleanup = () => {};
+  stage?.remove();
+  stage = null;
+  root.classList.remove("fatality-active");
+  delete root.dataset.fatality;
+}

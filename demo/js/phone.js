@@ -2,6 +2,7 @@
 // "Mientras tanto, Javier...": línea de estado + su móvil (𝕏, fútbol, Slack).
 import { MATCH_EVENTS, SLACK, STATUS, TWEETS } from "./content.js";
 import { $, el, formatNumber, pick, rand } from "../../shared/utils.js";
+import { t } from "../../shared/lang.js";
 
 const TICK_MS = 3000;
 
@@ -48,7 +49,7 @@ function footballView() {
   const scoreboard = el(
     "div",
     { class: "jv-score" },
-    el("span", { class: "jv-live" }, `● LIVE / EN DIRECTO · ${state.minute}'`),
+    el("span", { class: "jv-live" }, `${t({ en: "● LIVE", es: "● EN DIRECTO" })} · ${state.minute}'`),
     el("span", { class: "jv-goals" }, `${goals} - 0`),
     el("span", { class: "jv-teams" }, el("span", {}, "Javier FC"), el("span", {}, "Deadline United")),
   );
@@ -57,15 +58,15 @@ function footballView() {
     scoreboard,
     ...(events.length
       ? events
-      : [muted("Kick-off. Javier stops working. / Empieza el partido. Javier deja de trabajar.")]),
+      : [muted(t({ en: "Kick-off. Javier stops working.", es: "Empieza el partido. Javier deja de trabajar." }))]),
   ];
 }
 
 function slackView() {
   return [
-    muted("🔕 Notifications muted until Monday / Notificaciones silenciadas hasta el lunes"),
+    muted(t({ en: "🔕 Notifications muted until Monday", es: "🔕 Notificaciones silenciadas hasta el lunes" })),
     ...SLACK.map((msg) => card("jv-card", el("span", { class: "jv-who" }, el("b", {}, msg.who)), el("br"), msg.text)),
-    muted("Seen: never / Visto: nunca"),
+    muted(t({ en: "Seen: never", es: "Visto: nunca" })),
   ];
 }
 
@@ -109,7 +110,9 @@ export function initPhone(isDisaster) {
 
   function tick() {
     const disaster = isDisaster();
-    ui.status.textContent = `👀 Javier now / ahora: ${pick(disaster ? STATUS.disaster : STATUS.calm)}`;
+    ui.status.replaceChildren(
+      `👀 ${t({ en: "Javier now", es: "Javier ahora" })}: ${pick(disaster ? STATUS.disaster : STATUS.calm)}`,
+    );
     advanceMatch();
     state.unread += disaster ? rand(5, 40) : rand(0, 2);
     state.feedOffset += 1;
@@ -164,7 +167,9 @@ export function initPhone(isDisaster) {
   // Redraw only, without advancing the match. / Solo redibuja, sin adelantar el partido.
   return {
     refresh() {
-      ui.status.textContent = `👀 Javier now / ahora: ${pick(isDisaster() ? STATUS.disaster : STATUS.calm)}`;
+      ui.status.replaceChildren(
+        `👀 ${t({ en: "Javier now", es: "Javier ahora" })}: ${pick(isDisaster() ? STATUS.disaster : STATUS.calm)}`,
+      );
       if (isOpen()) renderScreen(isDisaster());
     },
   };
