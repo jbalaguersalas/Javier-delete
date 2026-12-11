@@ -47,7 +47,7 @@ El proyecto tiene dos mitades:
 
 ## 📑 Índice
 
-- **😂 La leyenda:** [El Efecto Javier](#-el-efecto-javier) · [Diccionario](#-el-diccionario-de-javier) · [Códigos HTTP](#-los-códigos-http-según-javier) · [El daily](#-el-daily-de-javier) · [El último push](#-el-último-push) · [Muro de la Vergüenza](#-muro-de-la-vergüenza) · [Su .gitconfig](#-el-gitconfig-de-javier) · [Su plantilla de PR](#-la-plantilla-de-pull-request-de-javier) · [Bugs](#-los-bugs-de-javier) · [Estimaciones](#-conversor-de-estimaciones) · [Versionado](#-versionado-semántico-edición-javier) · [status.javier.dev](#-statusjavierdev) · [Su LinkedIn](#-el-linkedin-de-javier) · [Propósitos 2027](#-propósitos-de-año-nuevo-2027)
+- **😂 La leyenda:** [Lo que hace](#-lo-que-hace-javier-y--lo-que-no) · [Un día con Javier](#-un-día-con-javier) · [Sus code reviews](#-las-code-reviews-de-javier) · [El Efecto Javier](#-el-efecto-javier) · [Diccionario](#-el-diccionario-de-javier) · [Códigos HTTP](#-los-códigos-http-según-javier) · [El daily](#-el-daily-de-javier) · [El último push](#-el-último-push) · [Muro de la Vergüenza](#-muro-de-la-vergüenza) · [Su .gitconfig](#-el-gitconfig-de-javier) · [Su plantilla de PR](#-la-plantilla-de-pull-request-de-javier) · [Bugs](#-los-bugs-de-javier) · [Estimaciones](#-conversor-de-estimaciones) · [Versionado](#-versionado-semántico-edición-javier) · [status.javier.dev](#-statusjavierdev) · [Su LinkedIn](#-el-linkedin-de-javier) · [Propósitos 2027](#-propósitos-de-año-nuevo-2027)
 - **🛠 La parte útil:** [Javierómetro](#-javierómetro-0--javierizado--perfecto) · [El comando `javier`](#-el-comando-javier) · [`javier blame`](#-javier-blame-cuánto-javier-eres)
 - **🎮 Si te aburres:** [Rómpelo tú](#-y-si-te-aburres-rómpelo-tú)
 - **🤝 Comunidad:** [Cómo sobrevivir](#-cómo-sobrevivir-a-javier) · [¿Tienes un Javier?](#-tú-también-tienes-un-javier) · [Contribuir](#-contribuir) · [❤️ Apoyar](#-apoya-a-cualquier-javier-del-mundo)
@@ -56,6 +56,40 @@ El proyecto tiene dos mitades:
 ---
 
 # 📜 La leyenda de Javier
+
+## ✅ Lo que hace Javier (y ❌ lo que no)
+
+| ✅ Javier sí | ❌ Javier no |
+| --- | --- |
+| Hace push a `main` | Abre pull requests |
+| Despliega el viernes a las 17:59 | Contesta en Slack después de las 18:00 |
+| Escribe `// TODO: tests` | Escribe tests |
+| Usa `!important` | Sabe por qué |
+| Dice _"en mi máquina funciona"_ | Tiene la misma máquina que producción |
+| Aprueba su propio código | Lee su propio código |
+| Arregla bugs | Los arregla sin crear otros nuevos |
+
+## 🕐 Un día con Javier
+
+| Hora | Javier |
+| --- | --- |
+| 09:47 | Llega. _"Había tráfico."_ Teletrabaja. |
+| 10:00 | Daily: _"Un pequeño fix."_ |
+| 11:30 | Abre Stack Overflow. Copia la pregunta, no la respuesta. |
+| 14:00 | Come. Producción se cae. Casualidad. |
+| 16:00 | _"¿Quién me ha tocado el código?"_ (Fue él.) |
+| 17:59 | `git push --force` |
+| 18:00 | 🟢 Fuera de la oficina. |
+
+## 💬 Las code reviews de Javier
+
+Todos los comentarios que Javier ha dejado en una pull request:
+
+- _"LGTM 👍"_ (2.847 archivos cambiados)
+- _"nit: yo lo haría distinto"_ (no dice cómo)
+- _"¿Por qué no has usado `!important` y ya?"_
+- _"En mi máquina funciona, aprobada."_ (No se bajó la rama.)
+- _"¿Lo mergeamos hoy? Es viernes."_
 
 ## 🌀 El Efecto Javier
 
@@ -479,7 +513,7 @@ Nivel Javier: 100%  ████████████████████
 | | Qué | |
 | --- | --- | --- |
 | 💀 | **Demo:** rompe una web limpia con tres niveles, hasta El último push (con pantalla azul). Y espía el móvil de Javier: está viendo el fútbol. | [Abrir](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/) |
-| 🕹 | **Atrapa a Javier:** 30 segundos para pararle los push. Reta a un amigo con tu puntuación. | [Jugar](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
+| 🕹 | **Atrapa a Javier:** 30 segundos para pararle los push. Si le das a un test o se te escapa, la página se rompe; pilla 3 seguidos y se repara. Reta a un amigo con tu puntuación. | [Jugar](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
 | 🏅 | **Certificado "Sobreviví a Javier":** en PNG, perfecto para LinkedIn. | [Conseguirlo](https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/) |
 | 🔥 | **Javieriza cualquier web:** arrastra el botón 🔥 Javierize de la portada a tus marcadores. | [Portada](https://jbalaguersalas.github.io/The-last-Push-ByJavier/#bookmarklet-title) |
 

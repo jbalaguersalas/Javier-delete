@@ -47,7 +47,7 @@ The project has two halves:
 
 ## 📑 Table of Contents
 
-- **😂 The legend:** [The Javier Effect](#-the-javier-effect) · [Dictionary](#-the-javier-dictionary) · [HTTP codes](#-http-status-codes-according-to-javier) · [The stand-up](#-javiers-daily-stand-up) · [The Last Push](#-the-last-push) · [Hall of Shame](#-hall-of-shame) · [His .gitconfig](#-javiers-gitconfig) · [His PR template](#-javiers-pull-request-template) · [Bugs](#-javiers-bugs) · [Estimates](#-estimate-converter) · [Versioning](#-semantic-versioning-javier-edition) · [status.javier.dev](#-statusjavierdev) · [His LinkedIn](#-javiers-linkedin) · [Resolutions 2027](#-new-years-resolutions-2027)
+- **😂 The legend:** [What he does](#-what-javier-does-and--what-he-doesnt) · [A day with Javier](#-a-day-with-javier) · [His code reviews](#-javiers-code-reviews) · [The Javier Effect](#-the-javier-effect) · [Dictionary](#-the-javier-dictionary) · [HTTP codes](#-http-status-codes-according-to-javier) · [The stand-up](#-javiers-daily-stand-up) · [The Last Push](#-the-last-push) · [Hall of Shame](#-hall-of-shame) · [His .gitconfig](#-javiers-gitconfig) · [His PR template](#-javiers-pull-request-template) · [Bugs](#-javiers-bugs) · [Estimates](#-estimate-converter) · [Versioning](#-semantic-versioning-javier-edition) · [status.javier.dev](#-statusjavierdev) · [His LinkedIn](#-javiers-linkedin) · [Resolutions 2027](#-new-years-resolutions-2027)
 - **🛠 The useful part:** [Javierómetro](#-javierómetro-0-javierized--perfect) · [The `javier` command](#-the-javier-command) · [`javier blame`](#-javier-blame-how-javier-are-you)
 - **🎮 If you get bored:** [Break it yourself](#-if-you-get-bored-break-it-yourself)
 - **🤝 Community:** [How to survive](#-how-to-survive-javier) · [Do you have a Javier?](#-do-you-have-a-javier-too) · [Contributing](#-contributing) · [❤️ Support](#-support-any-javier-in-the-world)
@@ -56,6 +56,40 @@ The project has two halves:
 ---
 
 # 📜 The legend of Javier
+
+## ✅ What Javier does (and ❌ what he doesn't)
+
+| ✅ Javier does | ❌ Javier doesn't |
+| --- | --- |
+| Push to `main` | Open pull requests |
+| Deploy on Friday at 17:59 | Answer Slack after 18:00 |
+| Write `// TODO: tests` | Write tests |
+| Use `!important` | Know why |
+| Say _"it works on my machine"_ | Have the same machine as production |
+| Approve his own code | Read his own code |
+| Fix bugs | Fix them without creating new ones |
+
+## 🕐 A day with Javier
+
+| Time | Javier |
+| --- | --- |
+| 09:47 | Arrives. _"Traffic."_ He works from home. |
+| 10:00 | Daily stand-up: _"A small fix."_ |
+| 11:30 | Opens Stack Overflow. Copies the question, not the answer. |
+| 14:00 | Lunch. Production goes down. Coincidence. |
+| 16:00 | _"Who touched my code?"_ (It was him.) |
+| 17:59 | `git push --force` |
+| 18:00 | 🟢 Out of office. |
+
+## 💬 Javier's code reviews
+
+Every comment Javier has ever left on a pull request:
+
+- _"LGTM 👍"_ (2,847 files changed)
+- _"nit: I'd do it differently"_ (doesn't say how)
+- _"Why didn't you just use `!important`?"_
+- _"Works on my machine, approved."_ (He didn't pull the branch.)
+- _"Can we merge this today? It's Friday."_
 
 ## 🌀 The Javier Effect
 
@@ -479,7 +513,7 @@ Only one person? `javier blame "Javier"` filters by author. Share your score in 
 | | What | |
 | --- | --- | --- |
 | 💀 | **Demo:** break a clean website with three levels, up to The Last Push (blue screen included). And spy on Javier's phone: he's watching football. | [Open](https://jbalaguersalas.github.io/The-last-Push-ByJavier/demo/) |
-| 🕹 | **Catch Javier:** 30 seconds to stop his pushes. Challenge a friend with your score. | [Play](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
+| 🕹 | **Catch Javier:** 30 seconds to stop his pushes. Hit a test or let him escape and the page breaks; catch 3 in a row and it repairs itself. Challenge a friend with your score. | [Play](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/) |
 | 🏅 | **"I survived Javier" certificate:** as a PNG, perfect for LinkedIn. | [Get it](https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/) |
 | 🔥 | **Javierize any website:** drag the 🔥 Javierize button from the home page to your bookmarks. | [Home](https://jbalaguersalas.github.io/The-last-Push-ByJavier/#bookmarklet-title) |
 
