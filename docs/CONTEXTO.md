@@ -34,7 +34,7 @@ Un homenaje de humor (en **inglés y español**) a **Javier**, un desarrollador 
 - **💀 Demo** (`demo/`): una web limpia y un panel con 3 niveles de destrucción.
   - `git push` (37 bugs) · `git push --force` (412 bugs) · `☢️ The Last Push`: colores locos, ventanas de error, glitch, consola, lluvia de emojis y **pantalla azul**. Antes pide confirmación por fotosensibilidad.
   - `git revert`: falla a veces. Tras The Last Push el primero falla siempre y el segundo funciona siempre.
-  - **📱 Móvil de Javier**: 𝕏, partido de fútbol en directo y Slack silenciado.
+  - **📱 Móvil de Javier** (estilo iPhone): 𝕏 de coches, derrapes y Lambos, À Punt Motor en directo y Slack silenciado.
   - Sonidos opcionales.
   - **☠️ Fatality-push**: simulación local de unos 20 segundos; restaurable con un botón o recargando, sin acciones reales.
 - **🕹 Juego "Atrapa a Javier"** (`game/`): tablero de 9 servidores, 30 segundos, combos, daño en producción, récord y rangos.
