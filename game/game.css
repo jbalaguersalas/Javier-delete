@@ -679,3 +679,106 @@ html[class*="glitch-"] .overlay * {
     transition: none;
   }
 }
+
+/* ----- Debris that piles up / Restos que se acumulan -----
+   Error windows and glass cracks: one of each per level. They never block clicks.
+   Ventanas de error y grietas de cristal: una de cada por nivel. Nunca bloquean los clics. */
+.debris {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.error-window {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  width: min(260px, 70vw);
+  border: 2px outset #fff;
+  background: #c0c0c0;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6);
+  color: #000;
+  font:
+    13px/1.3 Tahoma,
+    "MS Sans Serif",
+    sans-serif;
+  opacity: 0.92;
+  transform: rotate(var(--r));
+  animation: window-pop 0.2s ease-out;
+}
+
+.error-window b {
+  padding: 3px 8px;
+  background: linear-gradient(90deg, #c8231a, #000080);
+  color: #fff;
+}
+
+.error-window span {
+  padding: 12px 10px;
+}
+
+/* A shattered-glass mark drawn with gradients (no images). / Una marca de cristal roto con degradados (sin imágenes). */
+.crack {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 220px;
+  height: 220px;
+  background:
+    linear-gradient(var(--r), transparent 49.5%, rgba(255, 255, 255, 0.85) 50%, transparent 50.5%),
+    linear-gradient(calc(var(--r) + 60deg), transparent 49.6%, rgba(255, 255, 255, 0.7) 50%, transparent 50.4%),
+    linear-gradient(calc(var(--r) + 115deg), transparent 49.6%, rgba(255, 255, 255, 0.7) 50%, transparent 50.4%),
+    linear-gradient(calc(var(--r) + 160deg), transparent 49.7%, rgba(255, 255, 255, 0.6) 50%, transparent 50.3%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 4px, transparent 5px);
+  mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8));
+}
+
+/* Each new break: the whole page jolts once (no flashing). / Cada rotura: la página da un golpe (sin destellos). */
+body.glitch-hit {
+  animation: page-hit 0.35s ease-out;
+}
+
+/* From level 5 the page is no longer centred: everything slides and tilts. / Desde el 5 la página se descoloca entera. */
+.glitch-5 .page {
+  transform: rotate(-1.5deg) translateX(-30px);
+}
+.glitch-6 .page {
+  transform: rotate(2deg) translateX(40px) skewX(-3deg);
+}
+.glitch-7 .page {
+  transform: rotate(-3deg) translateX(-20px) skewY(1deg) scale(0.96);
+}
+.glitch-6 .site-nav,
+.glitch-7 .site-nav {
+  filter: blur(1.5px);
+  opacity: 0.6;
+}
+
+@keyframes window-pop {
+  from {
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+
+@keyframes page-hit {
+  25% {
+    translate: -10px 6px;
+    rotate: -0.6deg;
+  }
+  60% {
+    translate: 8px -4px;
+    rotate: 0.4deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error-window,
+  body.glitch-hit {
+    animation: none;
+  }
+}

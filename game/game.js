@@ -28,7 +28,7 @@ import {
   tick,
 } from "./game-logic.js";
 import { bindSoundToggle, createSound } from "../shared/sound.js";
-import { $, createScheduler, el, pick, safeStorage } from "../shared/utils.js";
+import { $, createScheduler, el, pick, rand, safeStorage } from "../shared/utils.js";
 import { initLang, t } from "../shared/lang.js";
 
 initLang();
@@ -280,10 +280,57 @@ function setGlitchClasses(level) {
   for (let i = 1; i <= MAX_GLITCH; i++) document.documentElement.classList.toggle(`glitch-${i}`, i <= level);
 }
 
+// ----- Debris: error windows and cracks that pile up / Restos: ventanas de error y grietas que se acumulan -----
+// One per level. They never block the board (pointer-events: none) and go away as you repair.
+// Una por nivel. Nunca bloquean el tablero (pointer-events: none) y se van al reparar.
+
+const ERROR_WINDOWS = [
+  { en: "Merge conflict in: EVERYTHING", es: "Conflicto de merge en: TODO" },
+  { en: "Segmentation fault (core dumped)", es: "Violación de segmento (core volcado)" },
+  { en: "Tests not found. Were there any?", es: "No se encuentran los tests. ¿Había?" },
+  { en: "undefined is not a function", es: "undefined no es una función" },
+  { en: "CSS: 4,382 !important rules", es: "CSS: 4.382 reglas !important" },
+  { en: "Production is on fire. Ignore?", es: "Producción arde. ¿Ignorar?" },
+  { en: "Javier pushed again.", es: "Javier ha vuelto a hacer push." },
+];
+const debris = el("div", { class: "debris", "aria-hidden": "true" });
+document.body.append(debris);
+
+function errorWindow(level) {
+  return el(
+    "div",
+    { class: "error-window", "--x": `${rand(0, 70)}vw`, "--y": `${rand(5, 75)}vh`, "--r": `${rand(-12, 12)}deg` },
+    el("b", {}, "⚠️ javier.exe"),
+    el("span", {}, t(ERROR_WINDOWS[(level - 1) % ERROR_WINDOWS.length])),
+  );
+}
+
+function crack() {
+  return el("div", {
+    class: "crack",
+    "--x": `${rand(0, 85)}vw`,
+    "--y": `${rand(0, 80)}vh`,
+    "--r": `${rand(0, 360)}deg`,
+  });
+}
+
+/** Keeps one error window and one crack per level. / Mantiene una ventana y una grieta por nivel. */
+function renderDebris(level) {
+  while (debris.children.length > level * 2) debris.lastElementChild.remove();
+  while (debris.children.length < level * 2) {
+    const next = debris.children.length / 2 + 1;
+    debris.append(crack(), errorWindow(next));
+  }
+}
+
 function renderGlitch() {
   const level = glitchLevel(game);
   if (level === shownGlitch) return;
   setGlitchClasses(level);
+  renderDebris(level);
+  document.body.classList.remove("glitch-hit");
+  void document.body.offsetWidth; // restart the hit animation / reinicia la animación del golpe
+  if (level > shownGlitch) document.body.classList.add("glitch-hit");
   if (level > shownGlitch) {
     say(t(GLITCH_MESSAGES[level - 1]));
     sound.play("glitch");
@@ -372,6 +419,7 @@ function start() {
   game = createGame();
   shownGlitch = 0;
   setGlitchClasses(0);
+  renderDebris(0);
   document.documentElement.classList.remove("down");
   ui.feed.replaceChildren();
   ui.overlay.hidden = true;
