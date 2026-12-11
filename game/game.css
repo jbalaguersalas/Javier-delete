@@ -40,6 +40,15 @@ html.down body {
   color: var(--text-muted);
   font-size: 12px;
 }
+.page-status {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
 
 .damage b {
   font-size: 14px;
@@ -326,6 +335,9 @@ html.down body {
   .damage {
     grid-column: 1 / -1;
   }
+  .page-status {
+    grid-column: span 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -405,26 +417,34 @@ html[data-glitch] .label {
 html[data-glitch="2"] .page-title,
 html[data-glitch="3"] .page-title,
 html[data-glitch="4"] .page-title,
-html[data-glitch="5"] .page-title {
+html[data-glitch="5"] .page-title,
+html[data-glitch="6"] .page-title,
+html[data-glitch="7"] .page-title {
   transform: rotate(-2.5deg);
 }
 html[data-glitch="2"] .hud > div:nth-child(odd),
 html[data-glitch="3"] .hud > div:nth-child(odd),
 html[data-glitch="4"] .hud > div:nth-child(odd),
-html[data-glitch="5"] .hud > div:nth-child(odd) {
+html[data-glitch="5"] .hud > div:nth-child(odd),
+html[data-glitch="6"] .hud > div:nth-child(odd),
+html[data-glitch="7"] .hud > div:nth-child(odd) {
   transform: rotate(1.5deg) translateY(3px);
 }
 
 /* 3 · Colours get weird / Los colores se vuelven raros */
 html[data-glitch="3"] body,
 html[data-glitch="4"] body,
-html[data-glitch="5"] body {
+html[data-glitch="5"] body,
+html[data-glitch="6"] body,
+html[data-glitch="7"] body {
   --bg-glow: #3b0b4f;
   --accent: #ff4fd8;
 }
 html[data-glitch="3"] .page-title,
 html[data-glitch="4"] .page-title,
-html[data-glitch="5"] .page-title {
+html[data-glitch="5"] .page-title,
+html[data-glitch="6"] .page-title,
+html[data-glitch="7"] .page-title {
   color: #ffef5c;
   text-shadow:
     3px 3px 0 #ff00aa,
@@ -433,15 +453,21 @@ html[data-glitch="5"] .page-title {
 
 /* 4 · The header shakes and the scoreboard flips / La cabecera tiembla y el marcador se gira */
 html[data-glitch="4"] .top,
-html[data-glitch="5"] .top {
+html[data-glitch="5"] .top,
+html[data-glitch="6"] .top,
+html[data-glitch="7"] .top {
   animation: glitch-shake 0.4s steps(2) infinite;
 }
 html[data-glitch="4"] .hud > div:nth-child(2),
-html[data-glitch="5"] .hud > div:nth-child(2) {
+html[data-glitch="5"] .hud > div:nth-child(2),
+html[data-glitch="6"] .hud > div:nth-child(2),
+html[data-glitch="7"] .hud > div:nth-child(2) {
   transform: scaleX(-1);
 }
 html[data-glitch="4"] .site-nav,
-html[data-glitch="5"] .site-nav {
+html[data-glitch="5"] .site-nav,
+html[data-glitch="6"] .site-nav,
+html[data-glitch="7"] .site-nav {
   transform: rotate(180deg);
 }
 
@@ -473,6 +499,31 @@ html[data-glitch="5"] body::after {
     cursive;
   text-align: center;
 }
+html[data-glitch="6"] .top,
+html[data-glitch="7"] .top {
+  letter-spacing: 0.12em;
+  margin-left: 18px;
+}
+html[data-glitch="6"] body::before,
+html[data-glitch="7"] body::before {
+  content: "Uncaught TypeError: javier is not a function";
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  padding: 6px 10px;
+  background: #210;
+  color: #ffd60a;
+  font: 12px/1.4 monospace;
+}
+html[data-glitch="7"] body {
+  background: #064b9b;
+}
+html[data-glitch="7"] .page-title {
+  background: #064b9b;
+  color: white;
+  padding: 12px;
+}
 
 /* The board is never broken: Javier needs you to keep playing.
    El tablero nunca se rompe: Javier necesita que sigas jugando. */
@@ -481,6 +532,14 @@ html[data-glitch] .board *,
 html[data-glitch] .overlay,
 html[data-glitch] .overlay * {
   font-family: var(--font);
+}
+.page.repaired {
+  animation: repair-glow 400ms ease-out;
+}
+@keyframes repair-glow {
+  50% {
+    box-shadow: 0 0 24px rgba(52, 199, 89, 0.55);
+  }
 }
 
 @keyframes glitch-shake {
@@ -497,7 +556,71 @@ html[data-glitch] .overlay * {
 
 @media (prefers-reduced-motion: reduce) {
   html[data-glitch] .top,
-  html[data-glitch] .page-title {
+  html[data-glitch] .page-title,
+  html[data-glitch] .page.repaired {
     animation: none;
+  }
+  .page.repaired {
+    animation: none;
+  }
+}
+
+/* ----- Javier's animated faces / Las caras animadas de Javier ----- */
+
+.who img {
+  display: block;
+  width: clamp(48px, 12vw, 72px);
+  height: auto;
+}
+
+/* He peeks out with a little bounce. / Se asoma con un pequeño rebote. */
+.hole.up.javier .who {
+  animation: peek 0.35s ease-out;
+}
+
+/* Caught: grey for a moment, and BONK. / Pillado: gris un momento, y BONK. */
+.hole.caught .who img {
+  filter: grayscale(1);
+}
+
+.bonk {
+  position: absolute;
+  top: 40%;
+  z-index: 2;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #ffd60a;
+  color: #111;
+  font:
+    900 14px/1.3 system-ui,
+    sans-serif;
+  opacity: 0;
+  transform: scale(0.5) rotate(-12deg);
+  pointer-events: none;
+}
+
+.hole.caught .bonk {
+  opacity: 1;
+  transform: scale(1) rotate(-12deg);
+  transition: transform 0.12s ease-out;
+}
+
+@keyframes peek {
+  0% {
+    transform: translateY(60%);
+  }
+  70% {
+    transform: translateY(-10%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hole.up.javier .who,
+  .hole.caught .bonk {
+    animation: none;
+    transition: none;
   }
 }

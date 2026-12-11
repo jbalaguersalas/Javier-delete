@@ -1,9 +1,15 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { test } from "node:test";
 import {
+  CAUGHT_FACE,
+  JAVIER_FACES,
+  nextFace,
   GAME_SECONDS,
   MAX_DAMAGE,
   MAX_GLITCH,
+  CERTIFICATE_POINTS,
+  earnsCertificate,
   catchJavier,
   challengeResult,
   createGame,
@@ -113,21 +119,40 @@ test("rank boundaries / límites de los rangos", () => {
   ]);
 });
 
-test("hitting a test breaks the page one level / golpear un test rompe la página un nivel", () => {
+test("hitting a test breaks the page two levels / golpear un test rompe la página dos niveles", () => {
   assert.equal(glitchLevel(createGame()), 0);
-  assert.equal(glitchLevel(hitTeammate(createGame())), 1);
-  assert.equal(glitchLevel(repeat(hitTeammate, 3)), 3);
+  assert.equal(glitchLevel(hitTeammate(createGame())), 2);
 });
 
-test("doing well also breaks the page: Javier's revenge / hacerlo bien también la rompe", () => {
+test("an escape breaks the page one level / una fuga rompe la página un nivel", () => {
+  assert.equal(glitchLevel(javierEscaped(createGame())), 1);
+});
+
+test("three and six catches repair the page / tres y seis capturas reparan la página", () => {
+  assert.equal(glitchLevel(repeat(catchJavier, 3, { ...createGame(), glitch: 4 })), 3);
+  assert.equal(glitchLevel(repeat(catchJavier, 6, { ...createGame(), glitch: 4 })), 2);
+});
+
+test("a mistake breaks the catch streak / un fallo corta la racha", () => {
+  const game = hitTeammate(repeat(catchJavier, 2, { ...createGame(), glitch: 4 }));
+  assert.equal(game.combo, 0);
+  assert.equal(glitchLevel(repeat(catchJavier, 1, game)), 6);
+});
+
+test("the page stays between zero and MAX_GLITCH / la página queda entre cero y MAX_GLITCH", () => {
+  assert.equal(glitchLevel(repeat(hitTeammate, 10)), MAX_GLITCH);
   assert.equal(glitchLevel(repeat(catchJavier, 9)), 0);
-  assert.equal(glitchLevel(repeat(catchJavier, 10)), 1);
-  assert.equal(glitchLevel(repeat(catchJavier, 30)), 3);
-  assert.equal(glitchLevel(hitTeammate(repeat(catchJavier, 10))), 2, "both add up / se suman");
 });
 
-test("the page never breaks beyond the max level / la página nunca pasa del nivel máximo", () => {
-  assert.equal(glitchLevel({ ...createGame(), testsHit: 40, caught: 200 }), MAX_GLITCH);
+test("finished games cannot change page damage / las partidas acabadas no cambian el daño", () => {
+  const over = { ...createGame(), over: true, glitch: 4 };
+  for (const move of [catchJavier, hitTeammate, javierEscaped]) assert.deepEqual(move(over), over);
+});
+
+test("certificates require 500 points / el certificado requiere 500 puntos", () => {
+  assert.equal(earnsCertificate(CERTIFICATE_POINTS - 1), false);
+  assert.equal(earnsCertificate(CERTIFICATE_POINTS), true);
+  for (const score of ["500", null, NaN, Infinity, -1]) assert.equal(earnsCertificate(score), false);
 });
 
 test("share text includes the score and a challenge link / el texto incluye la nota y un enlace de reto", () => {
@@ -168,4 +193,24 @@ test("the saved record is read safely / el récord guardado se lee de forma segu
   assert.equal(parseRecord("012"), 12);
   assert.equal(parseRecord("120"), 120);
   for (const bad of [null, "", "abc", "-5", "1e99", "999999999", "<script>"]) assert.equal(parseRecord(bad), 0, bad);
+});
+
+test("Javier gets a random face, never the same twice / Javier sale con una cara al azar, nunca repetida", () => {
+  assert.equal(nextFace(-1, 0), 0);
+  assert.equal(nextFace(-1, 0.999), JAVIER_FACES.length - 1);
+  assert.equal(nextFace(0, 0), 1, "repeats move to the next face / si repite, pasa a la siguiente");
+  assert.equal(nextFace(JAVIER_FACES.length - 1, 0.999), 0, "and wraps around / y vuelve al principio");
+  for (let previous = 0; previous < JAVIER_FACES.length; previous++) {
+    for (const random of [0, 0.25, 0.5, 0.75, 0.999]) {
+      const face = nextFace(previous, random);
+      assert.ok(face >= 0 && face < JAVIER_FACES.length && face !== previous, `${previous} → ${face}`);
+    }
+  }
+});
+
+test("every face has an animated image and a plain emoji / cada cara tiene imagen animada y emoji", () => {
+  for (const face of [...JAVIER_FACES, CAUGHT_FACE]) {
+    assert.ok(face.text && face.text !== "🧪", face.name);
+    assert.ok(existsSync(new URL(`../assets/emoji/${face.name}.webp`, import.meta.url)), face.name);
+  }
 });
