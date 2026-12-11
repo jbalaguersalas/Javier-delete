@@ -17,7 +17,7 @@
 | Certificado | https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/ |
 | **Javierómetro** | https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/ |
 | Donaciones | https://ko-fi.com/Shema0 |
-| Carpeta local | `C:\Users\TB Val 07.DESKTOP-G93BCBN\Javier-delete` (pendiente de renombrar) |
+| Carpeta local | `Javier-delete`, en tu carpeta de usuario (pendiente de renombrar) |
 
 ---
 
