@@ -25,6 +25,7 @@ const START_SHOW_MS = 1400;
 const TEAMMATE_CHANCE = 0.2;
 const GLITCH_PER_TEST = 2;
 const GLITCH_PER_ESCAPE = 1;
+const GLITCH_PER_MISS = 1;
 const COMBO_TO_REPAIR = 3;
 
 // ----- Javier's faces / Las caras de Javier -----
@@ -90,12 +91,15 @@ function finish(game) {
  * Qué hace un golpe según quién esté en el hueco. Un Javier recién pillado, o un hueco vacío,
  * no hace nada (un doble clic nunca debe contar como golpear a un compañero).
  *
+ * An empty hole is a miss: you hit where nobody was. / Un hueco vacío es un fallo: diste donde no había nadie.
+ *
  * @param {"javier" | "teammate" | "caught" | null} who
- * @returns {"catch" | "penalty" | "ignore"}
+ * @returns {"catch" | "penalty" | "miss" | "ignore"}
  */
 export function hitResult(who) {
   if (who === "javier") return "catch";
   if (who === "teammate") return "penalty";
+  if (who === null) return "miss";
   return "ignore";
 }
 
@@ -137,6 +141,12 @@ export function hitTeammate(game) {
     score: Math.max(0, game.score + POINTS_PER_TEAMMATE),
     damage: Math.min(MAX_DAMAGE, game.damage + DAMAGE_PER_TEAMMATE),
   });
+}
+
+/** The player hit an empty hole: the streak ends and the page breaks a bit. / Golpe al aire: se corta la racha y la página se rompe un poco. */
+export function missHit(game) {
+  if (game.over) return game;
+  return finish({ ...game, combo: 0, glitch: clampGlitch(game.glitch + GLITCH_PER_MISS) });
 }
 
 export function tick(game) {

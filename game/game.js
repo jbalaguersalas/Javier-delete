@@ -7,6 +7,7 @@ import {
   GAME_SECONDS,
   HOLES,
   MAX_DAMAGE,
+  MAX_GLITCH,
   CERTIFICATE_SCORE_KEY,
   earnsCertificate,
   catchJavier,
@@ -17,6 +18,7 @@ import {
   hitTeammate,
   holeForKey,
   javierEscaped,
+  missHit,
   nextCharacter,
   parseChallenge,
   parseRecord,
@@ -248,6 +250,11 @@ function hit(index) {
     apply(hitTeammate(game));
     flash();
     hide(hole);
+  } else if (result === "miss") {
+    sound.play("wrong");
+    say(t({ en: "🙈 Missed! Nobody there.", es: "🙈 ¡Fallo! Ahí no había nadie." }));
+    apply(missHit(game));
+    flash();
   }
 }
 
@@ -267,11 +274,16 @@ function flash() {
 let shownGlitch = 0;
 
 /** Breaks the page a bit more when the level goes up. / Rompe un poco más la página al subir de nivel. */
+// Levels add up: at level 4 the page has glitch-1 … glitch-4, so the CSS stays short.
+// Los niveles se suman: en el nivel 4 la página tiene glitch-1 … glitch-4, así el CSS es corto.
+function setGlitchClasses(level) {
+  for (let i = 1; i <= MAX_GLITCH; i++) document.documentElement.classList.toggle(`glitch-${i}`, i <= level);
+}
+
 function renderGlitch() {
   const level = glitchLevel(game);
   if (level === shownGlitch) return;
-  if (level === 0) document.documentElement.removeAttribute("data-glitch");
-  else document.documentElement.dataset.glitch = String(level);
+  setGlitchClasses(level);
   if (level > shownGlitch) {
     say(t(GLITCH_MESSAGES[level - 1]));
     sound.play("glitch");
@@ -359,7 +371,7 @@ function start() {
   ui.shareHint.textContent = "";
   game = createGame();
   shownGlitch = 0;
-  document.documentElement.removeAttribute("data-glitch");
+  setGlitchClasses(0);
   document.documentElement.classList.remove("down");
   ui.feed.replaceChildren();
   ui.overlay.hidden = true;

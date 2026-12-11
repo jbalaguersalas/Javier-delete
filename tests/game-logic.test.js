@@ -18,6 +18,7 @@ import {
   hitTeammate,
   holeForKey,
   javierEscaped,
+  missHit,
   nextCharacter,
   parseChallenge,
   parseRecord,
@@ -78,7 +79,7 @@ test("a double click on a caught Javier does nothing / un doble clic sobre un Ja
   assert.equal(hitResult("javier"), "catch");
   assert.equal(hitResult("teammate"), "penalty");
   assert.equal(hitResult("caught"), "ignore");
-  assert.equal(hitResult(null), "ignore");
+  assert.equal(hitResult(null), "miss");
 });
 
 test("keys follow the numeric keypad layout / las teclas siguen el teclado numérico", () => {
@@ -213,4 +214,11 @@ test("every face has an animated image and a plain emoji / cada cara tiene image
     assert.ok(face.text && face.text !== "🧪", face.name);
     assert.ok(existsSync(new URL(`../assets/emoji/${face.name}.webp`, import.meta.url)), face.name);
   }
+});
+
+test("hitting an empty hole breaks the streak and the page / golpear un hueco vacío rompe la racha y la página", () => {
+  const game = missHit(repeat(catchJavier, 2));
+  assert.equal(game.combo, 0);
+  assert.equal(glitchLevel(game), 1);
+  assert.equal(game.score, repeat(catchJavier, 2).score, "no points lost / no se pierden puntos");
 });
