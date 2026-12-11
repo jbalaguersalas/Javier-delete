@@ -987,7 +987,7 @@ html[data-fatality="trapped"] main {
 }
 html body .fatality-story {
   box-shadow:
-    0 0 0 100vmax rgba(0, 0, 0, 0.55),
+    0 0 0 3px rgba(255, 0, 40, 0.4),
     0 0 80px rgba(255, 0, 40, 0.6) !important;
 }
 
@@ -1163,17 +1163,6 @@ html body .fatality-story {
   animation: fatality-breathe 2.4s ease-in-out infinite !important;
 }
 
-/* Old-TV scanlines over the whole screen. / Líneas de televisión vieja sobre toda la pantalla. */
-html[data-fatality] body::before {
-  content: "" !important;
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 2147483641 !important;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 2px, transparent 2px 4px) !important;
-  pointer-events: none !important;
-  animation: fatality-scan 6s linear infinite !important;
-}
-
 /* Chromatic aberration: the website splits into red and cyan. / La web se separa en rojo y cian. */
 html[data-fatality="infect"] main,
 html[data-fatality="trapped"] main,
@@ -1276,14 +1265,8 @@ html body .fatality-story[data-effect="jumpscare"] .fatality-emoji img {
 @keyframes fatality-breathe {
   50% {
     box-shadow:
-      0 0 0 100vmax rgba(0, 0, 0, 0.6),
+      0 0 0 3px rgba(255, 0, 40, 0.7),
       0 0 120px rgba(255, 0, 40, 0.9);
-  }
-}
-
-@keyframes fatality-scan {
-  to {
-    background-position: 0 100vh;
   }
 }
 
@@ -1336,7 +1319,6 @@ html body .fatality-story[data-effect="jumpscare"] .fatality-emoji img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-fatality] body::before,
   html[data-fatality] body::after,
   html[data-fatality] main,
   html body .fatality-story,
@@ -1501,4 +1483,159 @@ html body .fatality-emoji img {
   object-fit: contain !important;
   aspect-ratio: 1 / 1 !important;
   max-width: none !important;
+}
+
+/* ===== Small terminal + chaos everywhere / Terminal pequeña + caos por todas partes ===== */
+
+/* The terminal is a small window that drifts and tilts, like the rest of the mess.
+   La terminal es una ventana pequeña que se mueve y se tuerce, como el resto del desastre. */
+html body .fatality-story {
+  inset: auto auto 6vh 4vw !important;
+  width: min(520px, 88vw) !important;
+  height: auto !important;
+  max-height: 46vh !important;
+  padding: 16px 18px !important;
+  font-size: clamp(12px, 1.6vw, 15px) !important;
+  animation: fatality-wander 7s ease-in-out infinite alternate !important;
+}
+html body .fatality-story .fatality-emoji img {
+  width: 56px !important;
+  height: 56px !important;
+}
+/* Only the big moments take the whole screen. / Solo los grandes momentos ocupan toda la pantalla. */
+html body .fatality-story[data-effect="jumpscare"],
+html body .fatality-story[data-effect="fatality"],
+html body .fatality-story[data-effect="reveal"] {
+  inset: 0 !important;
+  width: auto !important;
+  max-height: none !important;
+  animation: none !important;
+}
+html body .fatality-story[data-effect="jumpscare"] .fatality-emoji img {
+  width: min(70vmin, 640px) !important;
+  height: min(70vmin, 640px) !important;
+}
+html body .fatality-story[data-effect="fatality"] .fatality-emoji img {
+  width: min(40vmin, 320px) !important;
+  height: min(40vmin, 320px) !important;
+}
+
+/* Chaos: everything on the website spins, flips and drifts on its own.
+   Caos: todo en la web gira, se da la vuelta y se mueve por su cuenta. */
+html[data-fatality="infect"] main > *,
+html[data-fatality="trapped"] main > * {
+  animation: fatality-chaos 2.2s ease-in-out infinite alternate !important;
+}
+html[data-fatality="infect"] main > :nth-child(2n),
+html[data-fatality="trapped"] main > :nth-child(2n) {
+  animation-duration: 1.6s !important;
+  animation-direction: alternate-reverse !important;
+}
+html[data-fatality="infect"] main > :nth-child(3n),
+html[data-fatality="trapped"] main > :nth-child(3n) {
+  animation-duration: 2.9s !important;
+}
+html[data-fatality="trapped"] header {
+  animation: fatality-chaos 1.4s ease-in-out infinite alternate-reverse !important;
+}
+
+/* Error windows and spiders keep moving too. / Las ventanas y las arañas también se mueven. */
+html body .fatality-window {
+  animation:
+    fatality-window-in 0.25s ease-out var(--d) both,
+    fatality-float 3.5s ease-in-out var(--d) infinite alternate !important;
+}
+html body .fatality-window:nth-child(odd) {
+  animation-duration: 0.25s, 2.4s !important;
+}
+
+/* Red-hot glitch bars sliding across the screen (slow: no flashing). / Barras de glitch que cruzan la pantalla (lentas). */
+html[data-fatality="trapped"] body::before,
+html[data-fatality="collapse"] body::before {
+  content: "" !important;
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  height: 28px !important;
+  z-index: 2147483641 !important;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 0, 60, 0.55),
+    rgba(0, 255, 255, 0.45),
+    transparent
+  ) !important;
+  box-shadow:
+    0 22vh 0 rgba(255, 0, 255, 0.35),
+    0 51vh 0 rgba(0, 255, 255, 0.3),
+    0 77vh 0 rgba(255, 214, 10, 0.35) !important;
+  pointer-events: none !important;
+  animation: fatality-bars 2.8s linear infinite !important;
+}
+
+@keyframes fatality-wander {
+  0% {
+    translate: 0 0;
+    rotate: -2deg;
+  }
+  50% {
+    translate: 30vw -8vh;
+    rotate: 3deg;
+  }
+  100% {
+    translate: 8vw -30vh;
+    rotate: -4deg;
+  }
+}
+
+@keyframes fatality-chaos {
+  0% {
+    transform: rotate(0) translate(0, 0) scale(1);
+  }
+  50% {
+    transform: rotate(-14deg) translate(-40px, 30px) scale(1.15) skewX(10deg);
+  }
+  100% {
+    transform: rotate(18deg) translate(60px, -40px) scale(0.85) scaleX(-1);
+  }
+}
+
+@keyframes fatality-float {
+  to {
+    translate: 40px -30px;
+    rotate: 14deg;
+  }
+}
+
+@keyframes fatality-bars {
+  from {
+    transform: translateY(-30vh);
+  }
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .fatality-story,
+  html[data-fatality] main > *,
+  html[data-fatality] header,
+  html body .fatality-window,
+  html[data-fatality] body::before {
+    animation: none !important;
+  }
+}
+/* The message stays inside its window. / El mensaje se queda dentro de su ventana. */
+html body .fatality-window {
+  grid-template-columns: 1fr !important;
+  flex-direction: column !important;
+}
+html body .fatality-window span {
+  position: static !important;
+  width: auto !important;
+  background: #c0c0c0 !important;
+  color: #000 !important;
+  white-space: normal !important;
+  writing-mode: horizontal-tb !important;
 }
