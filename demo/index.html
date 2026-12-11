@@ -104,7 +104,10 @@
       data-label-es="El móvil de Javier"
       hidden
     >
-      <div class="jv-phone-top"><span id="jv-clock">17:58</span><span>📶 🔋 3%</span></div>
+      <!-- iPhone-style status bar with the Dynamic Island. / Barra de estado tipo iPhone con la isla dinámica. -->
+      <div class="jv-phone-top">
+        <span id="jv-clock">17:58</span><span class="jv-island" aria-hidden="true"></span><span>5G 🔋 3%</span>
+      </div>
       <div class="jv-phone-tabs" role="tablist" aria-label="Apps">
         <button
           type="button"
@@ -120,16 +123,14 @@
         <button
           type="button"
           role="tab"
-          id="jv-tab-football"
-          data-tab="football"
+          id="jv-tab-race"
+          data-tab="race"
           aria-selected="false"
           aria-controls="jv-screen"
-          aria-label="Football"
-          data-label-en="Football"
-          data-label-es="Fútbol"
+          aria-label="À Punt Motor"
           tabindex="-1"
         >
-          ⚽
+          🏎️ À Punt
         </button>
         <button
           type="button"
@@ -152,9 +153,7 @@
         aria-label="Close phone"
         data-label-en="Close phone"
         data-label-es="Cerrar móvil"
-      >
-        ✕
-      </button>
+      ></button>
     </div>
 
     <header>

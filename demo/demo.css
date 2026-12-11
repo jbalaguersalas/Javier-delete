@@ -1083,3 +1083,422 @@ html body .fatality-story[data-effect="fatality"] .fatality-emoji img {
     animation: none !important;
   }
 }
+
+/* ===== Push banners: each push looks different / Banners de push: cada push se ve distinto ===== */
+html body .push-banner {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 2147483500 !important;
+  padding: 12px 16px !important;
+  background: #ffd60a !important;
+  color: #111 !important;
+  font:
+    700 16px/1.3 system-ui,
+    sans-serif !important;
+  letter-spacing: normal !important;
+  text-align: center !important;
+  transform: none !important;
+  animation: banner-drop 0.3s ease-out !important;
+}
+/* --force: red, bigger, hazard stripes and a slow pulse. / --force: rojo, más grande, rayas de peligro y un pulso lento. */
+html body .push-banner.force-banner {
+  padding: 18px 16px !important;
+  border-bottom: 10px solid transparent !important;
+  border-image: repeating-linear-gradient(45deg, #111 0 14px, #ffd60a 14px 28px) 10 !important;
+  background: #c8000f !important;
+  color: #fff !important;
+  font-size: 20px !important;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.6) !important;
+  animation:
+    banner-drop 0.3s ease-out,
+    banner-pulse 1.4s ease-in-out infinite !important;
+}
+
+/* --force breaks much more than a normal push. / --force rompe mucho más que un push normal. */
+html.force main {
+  filter: hue-rotate(-25deg) saturate(1.6) !important;
+}
+html.force header {
+  transform: rotate(4deg) translateY(30px) !important;
+}
+html.force main h1 {
+  transform: skewX(-18deg) translateX(-40px) !important;
+  color: #c8000f !important;
+}
+
+@keyframes banner-drop {
+  from {
+    translate: 0 -100%;
+  }
+}
+
+@keyframes banner-pulse {
+  50% {
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .push-banner {
+    animation: none !important;
+  }
+}
+
+/* ===== Fatality-push · special effects / efectos especiales =====
+   Glows, chromatic aberration, scanlines, error windows, glass shards and a light blast.
+   Photosensitivity: nothing changes brightness more than 3 times per second (WCAG 2.3.1).
+   Brillos, aberración cromática, líneas de TV, ventanas de error, cristales y una explosión de luz.
+   Fotosensibilidad: nada cambia de brillo más de 3 veces por segundo (WCAG 2.3.1). */
+
+/* Neon glow on the terminal text and border. / Brillo de neón en el texto y el borde de la terminal. */
+html body .fatality-story .fatality-output {
+  text-shadow:
+    0 0 6px currentColor,
+    0 0 18px currentColor,
+    0 0 42px currentColor !important;
+}
+html body .fatality-story {
+  animation: fatality-breathe 2.4s ease-in-out infinite !important;
+}
+
+/* Old-TV scanlines over the whole screen. / Líneas de televisión vieja sobre toda la pantalla. */
+html[data-fatality] body::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483641 !important;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 2px, transparent 2px 4px) !important;
+  pointer-events: none !important;
+  animation: fatality-scan 6s linear infinite !important;
+}
+
+/* Chromatic aberration: the website splits into red and cyan. / La web se separa en rojo y cian. */
+html[data-fatality="infect"] main,
+html[data-fatality="trapped"] main,
+html[data-fatality="collapse"] main {
+  text-shadow:
+    -4px 0 rgba(255, 0, 60, 0.85),
+    4px 0 rgba(0, 255, 255, 0.85) !important;
+  animation: fatality-split 1.1s steps(2) infinite !important;
+}
+
+/* A red glow pulsing from the edges (slow, under 1 per second). / Un brillo rojo que late desde los bordes (lento). */
+html[data-fatality="trapped"] body::after,
+html[data-fatality="collapse"] body::after,
+html[data-fatality="countdown"] body::after {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483642 !important;
+  padding: 0 !important;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(255, 0, 30, 0.55) 100%) !important;
+  pointer-events: none !important;
+  animation: fatality-vignette 1.6s ease-in-out infinite !important;
+}
+
+/* Fake error windows. / Ventanas de error falsas. */
+html body .fatality-window {
+  position: absolute !important;
+  left: var(--x) !important;
+  top: var(--y) !important;
+  display: grid !important;
+  width: min(250px, 70vw) !important;
+  border: 2px outset #fff !important;
+  background: #c0c0c0 !important;
+  box-shadow:
+    6px 6px 0 #000,
+    0 0 30px rgba(255, 0, 40, 0.7) !important;
+  color: #000 !important;
+  font:
+    13px/1.3 Tahoma,
+    "MS Sans Serif",
+    sans-serif !important;
+  letter-spacing: normal !important;
+  transform: rotate(var(--r)) !important;
+  animation: fatality-window-in 0.25s ease-out var(--d) both !important;
+}
+html body .fatality-window b {
+  padding: 3px 8px !important;
+  background: linear-gradient(90deg, #c8000f, #000080) !important;
+  color: #fff !important;
+}
+html body .fatality-window span {
+  padding: 12px 10px !important;
+}
+
+/* Glass shards flying out from the centre. / Cristales que salen volando desde el centro. */
+html body .fatality-shard {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: var(--s) !important;
+  height: var(--s) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(140, 200, 255, 0.25)) !important;
+  clip-path: polygon(50% 0, 100% 70%, 20% 100%) !important;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.6) !important;
+  animation: fatality-shard 1.6s cubic-bezier(0.2, 0.7, 0.3, 1) forwards !important;
+}
+
+/* The website gets sucked in and spun during the collapse. / La web se hunde y gira durante el derrumbe. */
+html[data-fatality="collapse"] main,
+html[data-fatality="countdown"] main {
+  transform: perspective(800px) rotateX(25deg) rotateZ(-8deg) scale(0.8) !important;
+  transition: transform 1.5s ease-in !important;
+}
+
+/* Jumpscare: one single white-red blast, then the face. / Susto: una sola explosión de luz y luego la cara. */
+html body .fatality-story[data-effect="jumpscare"]::after,
+html body .fatality-story[data-effect="fatality"]::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: radial-gradient(circle, #fff 0%, #ff1744 35%, transparent 70%) !important;
+  pointer-events: none !important;
+  animation: fatality-blast 0.9s ease-out forwards !important;
+}
+
+/* FATALITY: the letters burn with a red glow and the skull glows. / Las letras arden y la calavera brilla. */
+html body .fatality-story[data-effect="fatality"] .fatality-output {
+  text-shadow:
+    0 0 10px #ff1744,
+    0 0 30px #ff1744,
+    0 0 80px #ff0000,
+    0 0 140px #ff0000 !important;
+  animation: fatality-burn 1.2s ease-in-out infinite alternate !important;
+}
+html body .fatality-story[data-effect="fatality"] .fatality-emoji img,
+html body .fatality-story[data-effect="jumpscare"] .fatality-emoji img {
+  filter: drop-shadow(0 0 30px #ff0000) drop-shadow(0 0 60px #ff1744) !important;
+}
+
+@keyframes fatality-breathe {
+  50% {
+    box-shadow:
+      0 0 0 100vmax rgba(0, 0, 0, 0.6),
+      0 0 120px rgba(255, 0, 40, 0.9);
+  }
+}
+
+@keyframes fatality-scan {
+  to {
+    background-position: 0 100vh;
+  }
+}
+
+@keyframes fatality-split {
+  50% {
+    translate: 3px -2px;
+  }
+}
+
+@keyframes fatality-vignette {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes fatality-window-in {
+  from {
+    scale: 0.2;
+    opacity: 0;
+  }
+}
+
+@keyframes fatality-shard {
+  from {
+    transform: translate(-50%, -50%) rotate(var(--a)) translateY(0) scale(0.3);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--dist) * -1)) rotate(220deg) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes fatality-blast {
+  from {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+}
+
+@keyframes fatality-burn {
+  to {
+    letter-spacing: 0.12em;
+    filter: brightness(1.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-fatality] body::before,
+  html[data-fatality] body::after,
+  html[data-fatality] main,
+  html body .fatality-story,
+  html body .fatality-story::after,
+  html body .fatality-story .fatality-output,
+  html body .fatality-window,
+  html body .fatality-shard {
+    animation: none !important;
+    transition: none !important;
+  }
+  html body .fatality-shard {
+    display: none !important;
+  }
+}
+
+/* javier.css must not break the effects themselves. / javier.css no debe romper los propios efectos. */
+html body .fatality-crawlers *,
+html body .fatality-crawlers *::before {
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  letter-spacing: normal !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+  direction: ltr !important;
+}
+html body .fatality-window,
+html body .fatality-window * {
+  font-family: Tahoma, "MS Sans Serif", sans-serif !important;
+}
+html body .fatality-window b,
+html body .fatality-window span {
+  display: block !important;
+  font-size: 13px !important;
+  animation: none !important;
+  transform: none !important;
+}
+html body .fatality-emoji,
+html body .fatality-emoji img {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+/* ===== Javier's phone: latest iPhone look / El móvil de Javier: estilo iPhone último modelo =====
+   Titanium frame, Dynamic Island, side buttons and the home bar (which closes the phone).
+   Marco de titanio, isla dinámica, botones laterales y la barra de inicio (que cierra el móvil). */
+html body .jv-phone {
+  width: 290px !important;
+  height: 600px !important;
+  max-height: calc(100vh - 90px) !important;
+  padding: 12px 12px 10px !important;
+  border: 4px solid #8a8d91 !important;
+  border-radius: 52px !important;
+  background: #000 !important;
+  box-shadow:
+    0 0 0 2px #3a3c40,
+    inset 0 0 0 6px #000,
+    0 30px 70px rgba(0, 0, 0, 0.6) !important;
+}
+/* Side buttons: volume on the left, power on the right. / Botones laterales: volumen a la izquierda, encendido a la derecha. */
+html body .jv-phone::before,
+html body .jv-phone::after {
+  content: "" !important;
+  position: absolute !important;
+  width: 4px !important;
+  border-radius: 2px !important;
+  background: #8a8d91 !important;
+}
+html body .jv-phone::before {
+  left: -8px !important;
+  top: 120px !important;
+  height: 90px !important;
+  box-shadow: 0 -40px 0 #8a8d91 !important;
+}
+html body .jv-phone::after {
+  right: -8px !important;
+  top: 150px !important;
+  height: 70px !important;
+}
+html body .jv-phone-top {
+  align-items: center !important;
+  padding: 6px 16px 12px !important;
+  font-size: 13px !important;
+}
+html body .jv-island {
+  display: block !important;
+  width: 92px !important;
+  height: 26px !important;
+  border-radius: 20px !important;
+  background: #000 !important;
+  box-shadow: 0 0 0 1px #1c1c1e !important;
+}
+html body .jv-phone-screen {
+  padding: 2px 2px 6px !important;
+}
+html body .jv-phone-tabs button {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+/* The home bar closes the phone. / La barra de inicio cierra el móvil. */
+html body .jv-phone .jv-phone-close {
+  width: 120px !important;
+  height: 5px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  background: #e7e9ea !important;
+  box-shadow: 0 0 0 10px transparent !important;
+}
+html body .jv-phone .jv-phone-close:hover {
+  background: #fff !important;
+}
+
+/* À Punt Motor: dark red header and a car that drifts across. / Cabecera granate y un coche que derrapa. */
+html body .jv-race {
+  background: linear-gradient(135deg, #6a0d25, #1b0710) !important;
+}
+html body .jv-race .jv-live {
+  color: #ffcc00 !important;
+}
+html body .jv-track {
+  display: block !important;
+  height: 52px !important;
+  overflow: hidden !important;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.35) !important;
+}
+html body .jv-phone .jv-car {
+  display: block !important;
+  width: 48px !important;
+  height: 48px !important;
+  animation: jv-drift 3s ease-in-out infinite !important;
+}
+
+@keyframes jv-drift {
+  0% {
+    transform: translateX(-60px) rotate(0);
+  }
+  45% {
+    transform: translateX(110px) rotate(-18deg);
+  }
+  60% {
+    transform: translateX(130px) rotate(25deg);
+  }
+  100% {
+    transform: translateX(280px) rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .jv-phone .jv-car {
+    animation: none !important;
+  }
+}
+@media (max-width: 640px) {
+  html body .jv-phone {
+    width: auto !important;
+    height: min(520px, 50vh) !important;
+  }
+}
+/* The emoji always keeps its square shape. / El emoji siempre mantiene su forma cuadrada. */
+html body .fatality-emoji img {
+  object-fit: contain !important;
+  aspect-ratio: 1 / 1 !important;
+  max-width: none !important;
+}

@@ -2,7 +2,7 @@
 // nothing outside this page. It always ends with "just kidding", and reloading always fixes it.
 // ☠️ Fatality-push: un "hackeo" falso de la web de la demo. Puro teatro: sin red, sin almacenamiento,
 // nada fuera de esta página. Siempre acaba con "era broma", y recargar siempre lo arregla.
-import { EFFECT_EMOJI, FATALITY_SCRIPT, TAUNTS, nextCancelCount } from "./fatality-script.js";
+import { EFFECT_EMOJI, ERROR_MESSAGES, FATALITY_SCRIPT, TAUNTS, nextCancelCount } from "./fatality-script.js";
 import { createScheduler, el, pick, rand } from "../../shared/utils.js";
 import { t } from "../../shared/lang.js";
 
@@ -44,6 +44,38 @@ export function startFatality({ log, play = () => {}, onRestore = () => {} }) {
       crawlers.append(spot);
     }
   };
+  // Fake error windows that keep piling up. / Ventanas de error falsas que se van acumulando.
+  const addErrorWindows = (count) => {
+    for (let i = 0; i < count; i++) {
+      const message = t(pick(ERROR_MESSAGES));
+      const box = el(
+        "div",
+        {
+          class: "fatality-window",
+          "--x": `${rand(0, 75)}vw`,
+          "--y": `${rand(0, 80)}vh`,
+          "--r": `${rand(-15, 15)}deg`,
+          "--d": `${i * 120}ms`,
+        },
+        el("b", {}, "⚠️ javier.exe"),
+        el("span", {}, message),
+      );
+      crawlers.append(box);
+    }
+  };
+  // The screen breaks like glass: shards fly out from the centre. / La pantalla se rompe como un cristal.
+  const shatter = () => {
+    for (let i = 0; i < 14; i++) {
+      crawlers.append(
+        el("i", {
+          class: "fatality-shard",
+          "--a": `${i * 26}deg`,
+          "--dist": `${rand(35, 60)}vmax`,
+          "--s": `${rand(40, 140)}px`,
+        }),
+      );
+    }
+  };
   document.body.append(crawlers, stage, live);
   root.classList.add("fatality-active");
 
@@ -63,7 +95,15 @@ export function startFatality({ log, play = () => {}, onRestore = () => {} }) {
     say(output.textContent);
     play(SOUNDS[step.effect] ?? "glitch");
     if (step.effect === "watching") scatter("eyes", 6);
-    if (step.effect === "infect") scatter("spider", 8);
+    if (step.effect === "infect") {
+      scatter("spider", 8);
+      addErrorWindows(4);
+    }
+    if (step.effect === "trapped") addErrorWindows(6);
+    if (step.effect === "collapse") {
+      shatter();
+      addErrorWindows(8);
+    }
     if (step.effect === "fatality") crawlers.replaceChildren();
     if (step.effect === "trapped") addCancelButtons(1);
     if (step.effect === "fatality") cancels.replaceChildren();

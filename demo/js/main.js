@@ -1,7 +1,7 @@
 import { isMelting, startMeltdown, stopMeltdown } from "./meltdown.js";
 import { initPhone } from "./phone.js";
 import { bindSoundToggle, createSound } from "../../shared/sound.js";
-import { $, formatNumber, safeStorage, trapFocus } from "../../shared/utils.js";
+import { $, el, formatNumber, safeStorage, trapFocus } from "../../shared/utils.js";
 import { initLang, t } from "../../shared/lang.js";
 import { isFatalityRunning, startFatality } from "./fatality.js";
 
@@ -77,12 +77,43 @@ function push(level) {
   root.classList.toggle("force", level >= 2);
   countBugsTo(Math.max(bugs, BUGS_BY_LEVEL[level]));
   sound.play(level >= 2 ? "force" : "push");
-  log(t({ en: "Everything up-to-date. (lie)", es: "Todo actualizado. (mentira)" }));
+  log(t(PUSH_LOGS[level]));
+  showPushBanner(level);
+}
+
+// Each push has its own message and banner, so they never look the same.
+// Cada push tiene su propio mensaje y banner, así nunca se ven iguales.
+const PUSH_LOGS = {
+  1: { en: "Everything up-to-date. (lie)", es: "Todo actualizado. (mentira)" },
+  2: {
+    en: "+ a1b2c3d...d3c2b1a main -> main (forced update). Your work is gone.",
+    es: "+ a1b2c3d...d3c2b1a main -> main (forzado). Tu trabajo ya no está.",
+  },
+};
+
+const PUSH_BANNERS = {
+  1: {
+    className: "push-banner",
+    en: "⚠️ Javier pushed to main · 37 bugs introduced",
+    es: "⚠️ Javier ha hecho push a main · 37 bugs introducidos",
+  },
+  2: {
+    className: "push-banner force-banner",
+    en: "🚨 FORCED PUSH · history rewritten · 3 colleagues' commits deleted",
+    es: "🚨 PUSH FORZADO · historial reescrito · 3 commits de tus compañeros borrados",
+  },
+};
+
+function showPushBanner(level) {
+  document.querySelector(".push-banner")?.remove();
+  const banner = PUSH_BANNERS[level];
+  document.body.append(el("div", { class: banner.className, role: "status" }, t(banner)));
 }
 
 function lastPush() {
   if (isMelting()) return;
   loadJavierCss();
+  document.querySelector(".push-banner")?.remove();
   root.classList.add("pushed", "force");
   lastPushReverts = 0;
   startMeltdown({ log, addBugs, play: (name) => sound.play(name) });
@@ -115,6 +146,7 @@ function revert() {
   stopMeltdown();
   lastPushReverts = null;
   javierCss.remove();
+  document.querySelector(".push-banner")?.remove();
   javierCss = null;
   root.classList.remove("pushed", "force");
   countBugsTo(0);
@@ -142,11 +174,13 @@ function runPendingAction() {
 
 function fatality() {
   stopMeltdown();
+  document.querySelector(".push-banner")?.remove();
   startFatality({
     log,
     play: (name) => sound.play(name),
     onRestore: () => {
       javierCss?.remove();
+      document.querySelector(".push-banner")?.remove();
       javierCss = null;
       lastPushReverts = null;
       root.classList.remove("pushed", "force");

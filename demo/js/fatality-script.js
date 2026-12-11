@@ -118,6 +118,18 @@ export const TAUNTS = [
   { en: "Cancel (Javier said no)", es: "Cancelar (Javier dice que no)" },
 ];
 
+// Fake error windows that pile up. / Ventanas de error falsas que se acumulan.
+export const ERROR_MESSAGES = [
+  { en: "Merge conflict in: EVERYTHING", es: "Conflicto de merge en: TODO" },
+  { en: "Segmentation fault (core dumped)", es: "Violación de segmento (core volcado)" },
+  { en: "Database deleted. Undo?", es: "Base de datos borrada. ¿Deshacer?" },
+  { en: "403: you are not Javier", es: "403: no eres Javier" },
+  { en: "Backup not found. Never was.", es: "Copia no encontrada. Nunca la hubo." },
+  { en: "CPU at 666%", es: "CPU al 666 %" },
+  { en: "He is behind you.", es: "Está detrás de ti." },
+  { en: "Production: ☠️ critical", es: "Producción: ☠️ crítico" },
+];
+
 export const MAX_CANCEL_BUTTONS = 16;
 
 /** How many Cancel buttons there are after a click: they double, up to a maximum. / Cuántos hay tras un clic. */

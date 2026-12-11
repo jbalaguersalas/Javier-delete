@@ -25,3 +25,4 @@ Estos archivos son los [Noto Animated Emoji](https://googlefonts.github.io/noto-
 | `eyes.webp` | 👀 |
 | `blood.webp` | 🩸 |
 | `spider.webp` | 🕷️ |
+| `race-car.webp` | 🏎️ |
