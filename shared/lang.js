@@ -21,6 +21,12 @@ export function applyLang(lang) {
   for (const button of document.querySelectorAll("[data-set-lang]")) {
     button.setAttribute("aria-pressed", String(button.dataset.setLang === lang));
   }
+  for (const element of document.querySelectorAll("[data-label-en][data-label-es]")) {
+    element.setAttribute("aria-label", element.dataset[`label${lang === "es" ? "Es" : "En"}`]);
+  }
+  for (const element of document.querySelectorAll(".lang-switch")) {
+    element.setAttribute("aria-label", lang === "es" ? "Idioma" : "Language");
+  }
   document.dispatchEvent(new CustomEvent("langchange", { detail: lang }));
 }
 

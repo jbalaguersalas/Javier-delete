@@ -188,14 +188,6 @@ dd {
   text-wrap: pretty;
 }
 
-.en-es {
-  display: block;
-  color: var(--text-muted);
-  font-size: 0.6em;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
 /* ----- Buttons / Botones ----- */
 
 .btn {
