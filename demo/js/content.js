@@ -14,6 +14,26 @@ export const POPUPS = [
   "Error 418: I'm a teapot (and Javier)",
   "Your tests have been deleted.\nTus tests han sido borrados.",
   "Friday 17:59 detected.\nViernes 17:59 detectado. Deploying…",
+  "npm install · 2,847 vulnerabilities found",
+  "TypeError: Cannot read properties of null (reading 'style') · Javier",
+  "git push --force · 🚀 deploy in progress · DO NOT CLOSE",
+  "OutOfMemoryError: Java heap space · Added by Javier",
+  "Cannot destructure property 'prod' of undefined · it was fine yesterday",
+  "WARNING: 47 console.log statements in production",
+  "CSSStyleSheet: !important overflow · limit: 2847, found: 2848",
+  "ReferenceError: tests is not defined · (Javier deleted them)",
+  "npm ERR! code E403 · 'node_modules' should not exist in git",
+  "UnhandledPromiseRejection · fix: added try{} catch{}",
+  "SQL injection attempt · source: Javier's input field",
+  "CORS error · Access-Control-Allow-Origin: * (Javier's fix)",
+  "Stack overflow: recursive function with no base case · author: Javier",
+  "413 Request Entity Too Large · Javier committed node_modules (2.3 GB)",
+  "Production database: 0 rows · cause: WHERE clause missing",
+  "React key prop warning × 2847 · 'it works without keys'",
+  "Infinite loop detected · javier.js line 1: while(true){}",
+  "Certificate expired · Javier: 'SSL is optional'",
+  "'use strict' removed · 'it was making errors'",
+  "localStorage quota exceeded · cause: JSON.stringify(window)",
 ];
 
 export const CONSOLE_LINES = [
@@ -27,13 +47,48 @@ export const CONSOLE_LINES = [
   "WARN  z-index: 999999999999",
   "ERROR 500 Internal Server Error",
   "ERROR color: hsl(NaN, javier%, 💀)",
+  "ERROR Uncaught ReferenceError: jQuery is not defined (Javier removed it)",
+  "WARN [javier.js:1] 'use strict' is so strict, bro",
+  "ERROR Failed to fetch · API key expired (committed to GitHub by Javier)",
+  "ERROR Maximum call stack size exceeded · javier_recursion.js:47",
+  "WARN 2847 !important declarations found in production stylesheet",
+  "ERROR SyntaxError: Unexpected token 'final_final_v2' at javier.js:1",
+  "ERROR net::ERR_CERT_AUTHORITY_INVALID · Javier: 'just click proceed'",
+  "WARN console.log('aaaaaaaaa') × 40,000 · javier_debug.js",
+  "ERROR Cannot read property of undefined · 'it worked locally'",
+  "WARN localStorage is not defined · Javier ran this on the server",
 ];
 
 export const GLITCH_CHARS = ["█", "▓", "▒", "░", "#", "@", "$", "%", "&", "!", "¿", "?", "☠", "Ж", "∑", "¥"];
 
 export const POPUP_COLORS = ["#ff00ff", "#00ffff", "#ffff00", "#ff3b30", "#00ff00", "#ff8800"];
 
-export const RAIN = ["💀", "🐛", "🔥", "☠️", "🪲", "💥", "🦠", "!important"];
+export const RAIN = [
+  "💀",
+  "🐛",
+  "🔥",
+  "☠️",
+  "🪲",
+  "💥",
+  "🦠",
+  "!important",
+  "💾",
+  "📟",
+  "🖥️",
+  "🧨",
+  "⚡",
+  "🕳️",
+  "👾",
+  "🤖",
+  "☢️",
+  "🧪",
+  "💊",
+  "🔮",
+  "🪲",
+  "🕷️",
+  "💀",
+  "🗑️",
+];
 
 export const STORY = [
   { at: 1500, text: "CI disabled. / CI desactivada." },
@@ -51,12 +106,27 @@ export const STATUS = {
     "☕ 4th coffee break / 4º descanso para café",
     "📱 Replying to a meme / Respondiendo a un meme",
     "🔕 Slack on mute / Slack silenciado",
+    "🛁 Taking a bath (with his laptop open) / Bañándose (con el portátil abierto)",
+    "🧘 'Meditating' (reading his own tweets) / 'Meditando' (leyendo sus tuits)",
+    '🎮 "Compiling" (playing FIFA) / "Compilando" (jugando a FIFA)',
+    "📱 Scrolling LinkedIn (calling it 'research') / Scroll en LinkedIn ('investigación')",
+    "☕ Getting coffee (his 7th today) / Café (el séptimo de hoy)",
+    "🎸 'Fixing a bug' (watching YouTube tutorials) / 'Arreglando un bug' (viendo tutoriales)",
+    "💤 'Working from home' (napping) / 'Teletrabajando' (echando una siesta)",
+    "🍕 On lunch (since 11am) / En la comida (desde las 11)",
+    "📺 'Sprint planning' (watching Netflix) / 'Planning' (viendo Netflix)",
+    "🎯 'Reviewing PRs' (approving without reading) / 'Revisando PRs' (aprobando sin leer)",
   ],
   disaster: [
     "⚽ GOOOOL! (production is on fire) / ¡GOOOOL! (producción arde)",
     '🐦 Tweeting "just shipped 🚀" / Tuiteando "recién desplegado 🚀"',
     "🔕 47 unread messages. Ignoring. / 47 sin leer. Ignorando.",
     "📱 Still on 𝕏. Hasn't noticed. / Sigue en 𝕏. No se ha enterado.",
+    "⚽ GOOOL! (meanwhile, production is down) / ¡GOOOL! (mientras, producción caída)",
+    "🏖️ 'Already on PTO' (since this morning) / 'Ya de vacaciones' (desde esta mañana)",
+    "📵 Phone off. Try again Monday. / Móvil apagado. Vuelve a probar el lunes.",
+    "🎮 Level 47 of Candy Crush (can't stop now) / Nivel 47 de Candy Crush (no puede parar)",
+    "😴 Zzz... (his Slack is on Do Not Disturb) / Zzz... (su Slack está en No molestar)",
   ],
 };
 
@@ -78,6 +148,36 @@ export const TWEETS = {
       ...JAVIER,
       likes: 0,
       text: "Hot take: !important is a design pattern. / Opinión: !important es un patrón de diseño.",
+    },
+    {
+      ...JAVIER,
+      likes: 5,
+      text: "Just pushed a small fix to prod 😎 nothing could go wrong",
+    },
+    {
+      ...JAVIER,
+      likes: 2,
+      text: "Who needs tests when you have try { } catch { } ? #productivity",
+    },
+    {
+      ...JAVIER,
+      likes: 7,
+      text: "Deleted the failing tests. Build is green now 🎉 #devops",
+    },
+    {
+      ...JAVIER,
+      likes: 1,
+      text: "LGTM 👍 (I didn't read it but it looks fine)",
+    },
+    {
+      ...JAVIER,
+      likes: 4,
+      text: "My code works on my machine. Ship the machine. #innovation",
+    },
+    {
+      ...JAVIER,
+      likes: 9,
+      text: "font-family: Comic Sans !important; /* temporary fix */ // TODO: remove",
     },
     {
       ...JAVIER,
