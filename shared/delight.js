@@ -40,7 +40,7 @@ export function comeBackTitle(message = "💀 Come back… Javier is pushing / V
 export function devtoolsHello() {
   // console.log (not error), so the Javierómetro still scores 0%. / log y no error: el Javierómetro sigue en 0 %.
   console.log(
-    "%c💀 You opened DevTools. Javier opens them in production.\n%cAbriste DevTools. Javier los abre en producción. → https://github.com/jbalaguersalas/Javier-delete",
+    "%c💀 You opened DevTools. Javier opens them in production.\n%cAbriste DevTools. Javier los abre en producción. → https://github.com/jbalaguersalas/The-last-Push-ByJavier",
     "font: 700 16px system-ui; color: #ffd60a",
     "font: 13px system-ui; color: #aeb4c6",
   );

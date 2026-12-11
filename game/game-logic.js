@@ -129,7 +129,7 @@ export function rank(game) {
 
 // ----- Sharing and challenges / Compartir y retos -----
 
-export const GAME_URL = "https://jbalaguersalas.github.io/Javier-delete/game/";
+export const GAME_URL = "https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/";
 
 /** Link that challenges a friend to beat this score. / Enlace que reta a un amigo a superar esta nota. */
 export function challengeUrl(score) {

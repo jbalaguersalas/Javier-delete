@@ -3,7 +3,7 @@
 import { GRADES, RULES, analyse, badgeSvg, gradeFor } from "./rules.js";
 import { $, el } from "../shared/utils.js";
 
-const SITE = "https://jbalaguersalas.github.io/Javier-delete";
+const SITE = "https://jbalaguersalas.github.io/The-last-Push-ByJavier";
 const WIDGET_SNIPPET = `<script type="module" src="${SITE}/meter/widget.js"></script>`;
 
 // Two sample pages, described as facts (what scan.js would collect from them).
