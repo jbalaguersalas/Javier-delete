@@ -30,11 +30,88 @@ const FATALITY_DURATION_MS = 20_000;
 const CAUGHT_VISIBLE_MS = 250;
 const FEED_LINES = 4;
 
+// SVG portrait faces encoded as data URIs (CSP allows img-src data:).
+// Retratos SVG codificados como data URIs (el CSP permite img-src data:).
+function svgUri(svg) {
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+const FACE_JAVIER = svgUri(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">` +
+    `<circle cx="40" cy="42" r="34" fill="#1a0505" opacity=".7"/>` +
+    `<rect x="29" y="62" width="22" height="16" rx="5" fill="#c8703a"/>` +
+    `<ellipse cx="40" cy="40" rx="27" ry="29" fill="#c8703a"/>` +
+    `<ellipse cx="34" cy="24" rx="8" ry="6" fill="#d98048" opacity=".4"/>` +
+    `<path d="M13 30Q11 10 25 8Q28 20 32 18Q35 6 40 8Q45 6 48 18Q52 20 55 8Q69 10 67 30" fill="#1a1a1a"/>` +
+    `<path d="M13 30Q10 18 16 12" fill="#222"/>` +
+    `<path d="M67 30Q70 18 64 12" fill="#222"/>` +
+    `<path d="M17 31Q24 25 33 29" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>` +
+    `<path d="M63 31Q56 25 47 29" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>` +
+    `<ellipse cx="26" cy="38" rx="9" ry="7" fill="#fff"/>` +
+    `<ellipse cx="54" cy="38" rx="9" ry="7" fill="#fff"/>` +
+    `<circle cx="26" cy="38" r="6" fill="#cc0000"/>` +
+    `<circle cx="54" cy="38" r="6" fill="#cc0000"/>` +
+    `<circle cx="26" cy="38" r="3" fill="#080000"/>` +
+    `<circle cx="54" cy="38" r="3" fill="#080000"/>` +
+    `<circle cx="28" cy="36" r="1.8" fill="#fff" opacity=".9"/>` +
+    `<circle cx="56" cy="36" r="1.8" fill="#fff" opacity=".9"/>` +
+    `<ellipse cx="26" cy="43" rx="10" ry="4" fill="#8a3d10" opacity=".45"/>` +
+    `<ellipse cx="54" cy="43" rx="10" ry="4" fill="#8a3d10" opacity=".45"/>` +
+    `<path d="M37 47Q40 52 43 47" stroke="#9a4a1a" stroke-width="2" fill="none"/>` +
+    `<circle cx="37" cy="49" r="1.8" fill="#a05020" opacity=".5"/>` +
+    `<circle cx="43" cy="49" r="1.8" fill="#a05020" opacity=".5"/>` +
+    `<path d="M25 60Q32 68 55 60" stroke="#111" stroke-width="2" fill="none"/>` +
+    `<path d="M27 59Q38 67 53 60Q43 64 38 63Q32 64 27 59Z" fill="#fff"/>` +
+    `<line x1="34" y1="60" x2="34" y2="63" stroke="#ddd" stroke-width="1"/>` +
+    `<line x1="40" y1="61" x2="40" y2="64" stroke="#ddd" stroke-width="1"/>` +
+    `<line x1="46" y1="60" x2="46" y2="63" stroke="#ddd" stroke-width="1"/>` +
+    `<circle cx="20" cy="52" r="1.5" fill="#6b3010" opacity=".6"/>` +
+    `<circle cx="23" cy="57" r="1.5" fill="#6b3010" opacity=".6"/>` +
+    `<circle cx="57" cy="52" r="1.5" fill="#6b3010" opacity=".6"/>` +
+    `<circle cx="60" cy="57" r="1.5" fill="#6b3010" opacity=".6"/>` +
+    `</svg>`,
+);
+
+const FACE_TEAMMATE = svgUri(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">` +
+    `<circle cx="40" cy="42" r="34" fill="#051a0d" opacity=".7"/>` +
+    `<rect x="29" y="62" width="22" height="16" rx="5" fill="#f5c4a0"/>` +
+    `<ellipse cx="40" cy="40" rx="27" ry="29" fill="#f5c4a0"/>` +
+    `<ellipse cx="34" cy="24" rx="9" ry="7" fill="#ffd5b0" opacity=".5"/>` +
+    `<path d="M13 25Q14 8 30 7Q40 10 50 7Q66 8 67 25" fill="#5c3a10"/>` +
+    `<path d="M14 24Q12 14 17 10" fill="#6b4518"/>` +
+    `<path d="M66 24Q68 14 63 10" fill="#6b4518"/>` +
+    `<path d="M28 9Q35 7 42 9" stroke="#8a5520" stroke-width="3" fill="none" opacity=".6"/>` +
+    `<rect x="10" y="30" width="22" height="16" rx="8" fill="none" stroke="#2d3748" stroke-width="2.5"/>` +
+    `<rect x="48" y="30" width="22" height="16" rx="8" fill="none" stroke="#2d3748" stroke-width="2.5"/>` +
+    `<path d="M32 38Q40 35 48 38" stroke="#2d3748" stroke-width="2" fill="none"/>` +
+    `<line x1="10" y1="38" x2="2" y2="41" stroke="#2d3748" stroke-width="2" stroke-linecap="round"/>` +
+    `<line x1="70" y1="38" x2="78" y2="41" stroke="#2d3748" stroke-width="2" stroke-linecap="round"/>` +
+    `<rect x="11" y="31" width="20" height="14" rx="7" fill="#3b82f6" opacity=".1"/>` +
+    `<rect x="49" y="31" width="20" height="14" rx="7" fill="#3b82f6" opacity=".1"/>` +
+    `<ellipse cx="21" cy="38" rx="7" ry="6" fill="#fff"/>` +
+    `<ellipse cx="59" cy="38" rx="7" ry="6" fill="#fff"/>` +
+    `<circle cx="21" cy="38" r="4.5" fill="#2563eb"/>` +
+    `<circle cx="59" cy="38" r="4.5" fill="#2563eb"/>` +
+    `<circle cx="21" cy="38" r="2" fill="#0a0a1a"/>` +
+    `<circle cx="59" cy="38" r="2" fill="#0a0a1a"/>` +
+    `<circle cx="23" cy="36" r="1.5" fill="#fff" opacity=".9"/>` +
+    `<circle cx="61" cy="36" r="1.5" fill="#fff" opacity=".9"/>` +
+    `<path d="M14 28Q21 24 28 27" stroke="#5c3a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>` +
+    `<path d="M66 28Q59 24 52 27" stroke="#5c3a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>` +
+    `<path d="M37 48Q40 52 43 48" stroke="#c99070" stroke-width="1.5" fill="none"/>` +
+    `<path d="M22 57Q40 72 58 57" stroke="#5c3a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>` +
+    `<ellipse cx="13" cy="49" rx="7" ry="5" fill="#ff8fab" opacity=".25"/>` +
+    `<ellipse cx="67" cy="49" rx="7" ry="5" fill="#ff8fab" opacity=".25"/>` +
+    `<path d="M68 16L70 11L72 16L77 18L72 20L70 25L68 20L63 18Z" fill="#ffd700" opacity=".9"/>` +
+    `</svg>`,
+);
+
 // Each character has a different face, tag and border, so colour is never the only cue.
 // Cada personaje tiene cara, etiqueta y borde distintos: el color nunca es la única pista.
 const CHARACTERS = {
   javier: {
-    face: "😈",
+    face: FACE_JAVIER,
     tag: "JAVIER",
     label: "Javier!",
     lines: [
@@ -47,7 +124,7 @@ const CHARACTERS = {
     ],
   },
   teammate: {
-    face: "🧪",
+    face: FACE_TEAMMATE,
     tag: "TEAM",
     label: "teammate / compañero",
     lines: ["Writing tests ✅", "Code review 👀", "Fixing Javier's bug", "Reading the docs 📚"],
@@ -155,7 +232,7 @@ function buildBoard() {
   for (let i = 0; i < HOLES; i++) {
     const name = `prod-0${i + 1}`;
     const label = `Server ${name} / Servidor ${name}`;
-    const face = el("span", { class: "who", "aria-hidden": "true" });
+    const face = el("img", { class: "who", "aria-hidden": "true", alt: "" });
     const tag = el("span", { class: "tag", "aria-hidden": "true" });
     const bubble = el("span", { class: "bubble", "aria-hidden": "true" });
     const button = el(
@@ -188,7 +265,7 @@ function popUp() {
   const character = CHARACTERS[who];
 
   hole.who = who;
-  hole.face.textContent = character.face;
+  hole.face.src = character.face;
   hole.tag.textContent = character.tag;
   hole.bubble.textContent = pick(character.lines);
   hole.button.classList.add("up", who);
@@ -291,7 +368,29 @@ function scheduleSpawn() {
   });
 }
 
-// ----- Fatality: the page goes down for 20 seconds / Fatality: la página cae 20 segundos -----
+// ----- Fatality: 20 seconds of pure epileptic chaos / Fatality: 20 segundos de caos epiléptico puro -----
+
+// DOM elements corrupted during the fatality; reset on stopFatality.
+// Elementos del DOM corrompidos durante el fatality; se restauran en stopFatality.
+const CORRUPT_SELECTORS = [".site-nav", ".feed", ".top", ".links", ".combo", ".page-lead"];
+let corruptTargets = null;
+
+function corruptDom() {
+  if (!corruptTargets) {
+    corruptTargets = CORRUPT_SELECTORS.map((s) => document.querySelector(s)).filter(Boolean);
+  }
+  for (const target of corruptTargets) {
+    if (Math.random() < 0.55) {
+      const angle = (Math.random() - 0.5) * 80;
+      const tx = (Math.random() - 0.5) * 100;
+      const ty = (Math.random() - 0.5) * 50;
+      const sc = 0.3 + Math.random() * 1.3;
+      target.style.transform = `rotate(${angle}deg) translate(${tx}px,${ty}px) scale(${sc})`;
+      target.style.opacity = String(0.08 + Math.random() * 0.92);
+      target.style.filter = `hue-rotate(${Math.floor(Math.random() * 360)}deg) saturate(${1 + Math.random() * 5})`;
+    }
+  }
+}
 
 function spawnFatalityPopup() {
   const popup = el(
@@ -301,26 +400,36 @@ function spawnFatalityPopup() {
       "aria-hidden": "true",
       style: {
         left: `${Math.max(0, Math.floor(Math.random() * (window.innerWidth - 290)))}px`,
-        top: `${Math.max(40, Math.floor(Math.random() * (window.innerHeight - 120)))}px`,
+        top: `${Math.max(50, Math.floor(Math.random() * (window.innerHeight - 120)))}px`,
       },
     },
     el("div", { class: "fatality-popup-title" }, el("span", {}, "⚠️ javier.exe"), el("span", {}, "✕")),
     el("div", { class: "fatality-popup-body" }, pick(FATALITY_POPUPS)),
   );
   document.body.appendChild(popup);
-  // Removed after a while so popups don't pile up. / Se quita al rato para que no se acumulen.
-  setTimeout(() => popup.remove(), 3000 + Math.random() * 3000);
+  setTimeout(() => popup.remove(), 2000 + Math.random() * 2500);
 }
 
 function stopFatality() {
   fatalityTimers.clear();
   document.documentElement.removeAttribute("data-fatality");
   ui.fatalityCountdown.hidden = true;
-  document.querySelectorAll(".fatality-popup").forEach((node) => node.remove());
+  document.querySelectorAll(".fatality-popup, .fatality-bug-counter").forEach((n) => n.remove());
+  // Restore any elements that were randomly corrupted.
+  // Restaurar los elementos que se corrompieron aleatoriamente.
+  if (corruptTargets) {
+    for (const target of corruptTargets) {
+      target.style.transform = "";
+      target.style.opacity = "";
+      target.style.filter = "";
+    }
+    corruptTargets = null;
+  }
 }
 
-/** Runs the chaos for 20 seconds, then calls onDone. / Ejecuta el caos 20 segundos y luego llama a onDone. */
+/** Runs 20 s of epileptic chaos, then calls onDone. / 20 s de caos epiléptico, luego llama a onDone. */
 function startFatality(onDone) {
+  if (document.documentElement.hasAttribute("data-fatality")) return; // guard: never start twice
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.setAttribute("data-fatality", "1");
   ui.fatalityCountdown.hidden = false;
@@ -328,8 +437,28 @@ function startFatality(onDone) {
   let seconds = Math.round(FATALITY_DURATION_MS / 1000);
   ui.fatalityCountdown.textContent = `💀 JAVIER WAS HERE · ${seconds}s`;
 
-  // Reduced motion: no popups, the calmer colour loop is set in CSS. / Movimiento reducido: sin popups.
-  if (!calm) fatalityTimers.every(350, spawnFatalityPopup);
+  // Bug counter mounts at the bottom of the page.
+  // El contador de bugs se monta al pie de la página.
+  let bugCount = 0;
+  const bugCounter = el("div", { class: "fatality-bug-counter", "aria-hidden": "true" }, "🐛 BUGS: 0");
+  document.body.appendChild(bugCounter);
+
+  if (!calm) {
+    fatalityTimers.every(140, spawnFatalityPopup);
+    // Bugs increment by thousands per tick — truly infinite.
+    // Los bugs suben a miles por tick: verdaderamente infinitos.
+    fatalityTimers.every(70, () => {
+      bugCount += Math.floor(Math.random() * 2847) + 137;
+      bugCounter.textContent = `🐛 BUGS: ${bugCount.toLocaleString("es-ES")}`;
+    });
+    fatalityTimers.every(160, corruptDom);
+  } else {
+    // Calm version: counter still climbs, just much slower.
+    fatalityTimers.every(400, () => {
+      bugCount += 1;
+      bugCounter.textContent = `🐛 BUGS: ${bugCount}`;
+    });
+  }
 
   fatalityTimers.every(1000, () => {
     seconds -= 1;
@@ -432,6 +561,10 @@ function end() {
 }
 
 function showGameOver() {
+  // Clear glitch so the results overlay is always readable. / Limpia el glitch para que el overlay sea legible.
+  document.documentElement.removeAttribute("data-glitch");
+  shownGlitch = 0;
+
   const isRecord = game.score > record;
   if (isRecord) {
     record = game.score;
