@@ -128,7 +128,8 @@ function revert() {
 // El aviso sale una vez por sesión; después, la acción empieza directamente.
 function ask(action) {
   pendingAction = action;
-  if (session.get(WARNED_KEY)) return runPendingAction();
+  // The Fatality-push has a jumpscare, so it always asks. / El Fatality-push tiene un susto: siempre pregunta.
+  if (action !== "fatality" && session.get(WARNED_KEY)) return runPendingAction();
   ui.modal.hidden = false;
   $("#jv-no").focus();
 }

@@ -968,3 +968,118 @@ html body .fatality-story[data-effect="fatality"],
 html body .fatality-story[data-effect="reveal"] {
   z-index: 2147483647 !important;
 }
+
+/* ===== Fatality-push · the scary part / la parte que asusta =====
+   Slow, dark changes; the jumpscare is one single zoom, never a strobe (photosensitivity).
+   Cambios lentos y oscuros; el susto es un único zoom, nunca un estroboscopio (fotosensibilidad). */
+
+/* The lights go out around the terminal. / Se apagan las luces alrededor de la terminal. */
+html[data-fatality] body {
+  transition: filter 1.2s !important;
+}
+html[data-fatality="watching"] main,
+html[data-fatality="watching"] header {
+  filter: brightness(0.45) sepia(0.6) hue-rotate(-30deg) !important;
+}
+html[data-fatality="infect"] main,
+html[data-fatality="trapped"] main {
+  filter: brightness(0.55) hue-rotate(-40deg) saturate(3) !important;
+}
+html body .fatality-story {
+  box-shadow:
+    0 0 0 100vmax rgba(0, 0, 0, 0.55),
+    0 0 80px rgba(255, 0, 40, 0.6) !important;
+}
+
+/* Eyes and spiders over the website. / Ojos y arañas sobre la web. */
+html body .fatality-crawlers {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483639 !important;
+  pointer-events: none !important;
+}
+html body .fatality-crawlers span {
+  position: absolute !important;
+  left: var(--x) !important;
+  top: var(--y) !important;
+  font-size: 40px !important;
+  transform: rotate(var(--r)) !important;
+  animation: fatality-creep 4s ease-in-out infinite alternate !important;
+}
+html body .fatality-crawlers img {
+  width: 56px !important;
+  height: 56px !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+/* Red text and a creeping red tint. / Texto rojo y un tinte rojo que avanza. */
+html body .fatality-story[data-effect="collapse"],
+html body .fatality-story[data-effect="countdown"] {
+  border-color: #b00020 !important;
+  background: radial-gradient(circle at 50% 120%, rgba(160, 0, 20, 0.7), rgba(5, 0, 0, 0.96) 70%) !important;
+  color: #ff5252 !important;
+}
+
+/* JUMPSCARE: Javier's face zooms in to fill the screen, once. / La cara de Javier hace zoom y llena la pantalla, una vez. */
+html body .fatality-story[data-effect="jumpscare"] {
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: radial-gradient(circle, #3a0000, #000 75%) !important;
+  text-align: center !important;
+}
+html body .fatality-story[data-effect="jumpscare"] .fatality-history,
+html body .fatality-story[data-effect="jumpscare"] .fatality-cancels {
+  display: none !important;
+}
+html body .fatality-story[data-effect="jumpscare"] .fatality-emoji {
+  font-size: 50vmin !important;
+  animation: fatality-jumpscare 0.25s cubic-bezier(0.2, 2, 0.4, 1) both !important;
+}
+html body .fatality-story[data-effect="jumpscare"] .fatality-emoji img {
+  width: min(70vmin, 640px) !important;
+  height: min(70vmin, 640px) !important;
+}
+html body .fatality-story[data-effect="jumpscare"] .fatality-output {
+  color: #ff1744 !important;
+  font-size: clamp(36px, 9vw, 110px) !important;
+  letter-spacing: 0.1em !important;
+  text-shadow: 0 0 40px #ff0000 !important;
+}
+html body .fatality-story[data-effect="jumpscare"] .fatality-output::before {
+  content: none;
+}
+
+/* FATALITY: the skull is huge too. / FATALITY: la calavera también es enorme. */
+html body .fatality-story[data-effect="fatality"] .fatality-emoji img {
+  width: min(40vmin, 320px) !important;
+  height: min(40vmin, 320px) !important;
+}
+
+@keyframes fatality-jumpscare {
+  from {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fatality-creep {
+  to {
+    translate: 18px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .fatality-crawlers span,
+  html body .fatality-story[data-effect="jumpscare"] .fatality-emoji {
+    animation: none !important;
+  }
+}

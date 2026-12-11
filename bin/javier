@@ -236,6 +236,26 @@ fatality_say() {
   fatality_sleep "${2:-0.7}"
 }
 
+# The jumpscare: the screen clears and Javier's face appears at once (only on a real terminal).
+# El susto: se borra la pantalla y aparece la cara de Javier de golpe (solo en una terminal real).
+fatality_jumpscare() {
+  [[ -t 1 ]] && clear
+  printf '%s\n' "${RED}${BLD}"
+  printf '%s\n' '              ▄▄████████████▄▄'
+  printf '%s\n' '           ▄██████████████████▄'
+  printf '%s\n' '          ████▀▀    ████    ▀▀████'
+  printf '%s\n' '          ███   ◉   ████   ◉   ███'
+  printf '%s\n' '          ████▄▄  ▄██████▄  ▄▄████'
+  printf '%s\n' '           ████████▀▀  ▀▀████████'
+  printf '%s\n' '            ██ ▼▼▼▼▼▼▼▼▼▼▼▼ ██'
+  printf '%s\n' '             ██ ▲▲▲▲▲▲▲▲▲▲ ██'
+  printf '%s\n' '              ▀████████████▀'
+  printf '%s\n' "${RST}"
+  printf '%s\n' "${BLD}${RED}            H E ' S   H E R E .   /   Y A   E S T Á   A Q U Í .${RST}"
+  [[ -t 1 ]] && printf '\a'
+  fatality_sleep 1.5
+}
+
 cmd_fatality_push() {
   FATALITY_INTERRUPTS=0
   trap fatality_on_interrupt INT
@@ -245,7 +265,7 @@ cmd_fatality_push() {
   echo "${BLD}${RED}☠️  FATALITY-PUSH${RST}  ${YEL}(simulation / simulación)${RST}"
   echo
   fatality_say "javier@prod:~\$ git push --fatality"
-  fatality_say "${YEL}Connecting from 127.0.0.1 (Javier's house)… / Conectando desde casa de Javier…${RST}"
+  fatality_say "${YEL}Connected from 127.0.0.1 (Javier's house). He can see you. / Te está viendo.${RST}"
   fatality_bar "Bypassing branch protection / Saltándose la protección "
   fatality_bar "Disabling CI / Desactivando la CI                     "
   fatality_say "${RED}✖ Deleting tests… 2,847 deleted / 2.847 tests borrados${RST}"
@@ -262,6 +282,8 @@ cmd_fatality_push() {
   fatality_say "${YEL}\$ git push --force (your fix / tu arreglo)${RST}"
   fatality_say "${RED}error: rejected. Javier pushed on top. / Javier ha hecho push encima.${RST}"
   echo
+  fatality_say "${MAG}… he is in your terminal. / … está en tu terminal.${RST}" 1.2
+  fatality_jumpscare
   local n
   for n in 3 2 1; do
     fatality_say "${BLD}${RED}Production self-destruct in $n… / Autodestrucción en $n…${RST}" 1

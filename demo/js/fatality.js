@@ -3,7 +3,7 @@
 // ☠️ Fatality-push: un "hackeo" falso de la web de la demo. Puro teatro: sin red, sin almacenamiento,
 // nada fuera de esta página. Siempre acaba con "era broma", y recargar siempre lo arregla.
 import { EFFECT_EMOJI, FATALITY_SCRIPT, TAUNTS, nextCancelCount } from "./fatality-script.js";
-import { createScheduler, el, pick } from "../../shared/utils.js";
+import { createScheduler, el, pick, rand } from "../../shared/utils.js";
 import { t } from "../../shared/lang.js";
 
 const root = document.documentElement;
@@ -12,6 +12,9 @@ const root = document.documentElement;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const timers = createScheduler();
 let stage = null;
+
+// Sounds from shared/sound.js (only if the visitor turned sound on). / Sonidos (solo si se activó el sonido).
+const SOUNDS = { jumpscare: "alarm", collapse: "force", fatality: "bluescreen", reveal: "ok" };
 
 /** Starts the show. Returns a function that stops it. / Empieza el show. Devuelve una función que lo para. */
 export function startFatality({ log, play = () => {}, onRestore = () => {} }) {
@@ -32,7 +35,16 @@ export function startFatality({ log, play = () => {}, onRestore = () => {} }) {
     cancels,
     restore,
   );
-  document.body.append(stage, live);
+  // Eyes and spiders scattered over the website. / Ojos y arañas repartidos por la web.
+  const crawlers = el("div", { class: "fatality-crawlers", "aria-hidden": "true" });
+  const scatter = (name, count) => {
+    for (let i = 0; i < count; i++) {
+      const spot = el("span", { "--x": `${rand(2, 92)}vw`, "--y": `${rand(2, 88)}vh`, "--r": `${rand(-40, 40)}deg` });
+      showEmoji(spot, EFFECT_EMOJI[name === "eyes" ? "watching" : "infect"]);
+      crawlers.append(spot);
+    }
+  };
+  document.body.append(crawlers, stage, live);
   root.classList.add("fatality-active");
 
   let current = FATALITY_SCRIPT[0];
@@ -49,7 +61,10 @@ export function startFatality({ log, play = () => {}, onRestore = () => {} }) {
     showEmoji(badge, EFFECT_EMOJI[step.effect]);
     root.dataset.fatality = step.effect;
     say(output.textContent);
-    play(step.effect === "fatality" ? "bluescreen" : "glitch");
+    play(SOUNDS[step.effect] ?? "glitch");
+    if (step.effect === "watching") scatter("eyes", 6);
+    if (step.effect === "infect") scatter("spider", 8);
+    if (step.effect === "fatality") crawlers.replaceChildren();
     if (step.effect === "trapped") addCancelButtons(1);
     if (step.effect === "fatality") cancels.replaceChildren();
     if (step.effect === "reveal") showRestore();
@@ -101,6 +116,7 @@ export function startFatality({ log, play = () => {}, onRestore = () => {} }) {
     document.removeEventListener("keydown", onKey);
     document.removeEventListener("langchange", onLang);
     live.remove();
+    crawlers.remove();
   };
   return stopFatality;
 }
