@@ -36,8 +36,7 @@ Un homenaje de humor (en **inglés y español**) a **Javier**, un desarrollador 
   - `git revert`: falla a veces. Tras The Last Push el primero falla siempre y el segundo funciona siempre.
   - **📱 Móvil de Javier** (estilo iPhone): 𝕏 de coches, derrapes y Lambos, À Punt Motor en directo y Slack silenciado.
   - Sonidos opcionales.
-  - **☠️ Fatality-push**: ojos, arañas, ventanas de error, jumpscare y memes clásicos recreados con CSS (hitmarkers, MLG, logro desbloqueado, DEAL WITH IT, SUBSCRIBE, WASTED, Continuará, Dirigido por). Sin imágenes con derechos.
-  - **☠️ Fatality-push**: simulación local de unos 20 segundos; restaurable con un botón o recargando, sin acciones reales.
+  - **☠️ Fatality-push**: ojos, arañas, ventanas de error, jumpscare y memes clásicos recreados con CSS (hitmarkers, MLG, logro desbloqueado, DEAL WITH IT, SUBSCRIBE, WASTED, Continuará, Dirigido por). Dura unos 20 s, sin acciones reales; se restaura con un botón o recargando. Sin imágenes con derechos.
 - **🕹 Juego "Atrapa a Javier"** (`game/`): tablero de 9 servidores, 30 segundos, combos, daño en producción, récord y rangos.
   - Teclado numérico, ratón o táctil.
   - Javier 😈 "JAVIER" contra compañero 🧪 "TEAM", distinguibles sin depender del color.
