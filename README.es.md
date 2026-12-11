@@ -78,7 +78,7 @@ El proyecto tiene dos mitades:
 | 11:30 | Abre Stack Overflow. Copia la pregunta, no la respuesta. |
 | 14:00 | Come. Producción se cae. Casualidad. |
 | 16:00 | _"¿Quién me ha tocado el código?"_ (Fue él.) |
-| 17:59 | `git push --force` |
+| 16:59 | `git push --force` |
 | 18:00 | 🟢 Fuera de la oficina. |
 
 ## 💬 Las code reviews de Javier

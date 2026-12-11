@@ -78,7 +78,7 @@ The project has two halves:
 | 11:30 | Opens Stack Overflow. Copies the question, not the answer. |
 | 14:00 | Lunch. Production goes down. Coincidence. |
 | 16:00 | _"Who touched my code?"_ (It was him.) |
-| 17:59 | `git push --force` |
+| 16:59 | `git push --force` |
 | 18:00 | 🟢 Out of office. |
 
 ## 💬 Javier's code reviews
