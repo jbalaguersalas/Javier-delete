@@ -25,6 +25,15 @@ link.addEventListener("click", (event) => {
   link.textContent = t({ en: "↗ Drag me to your bookmarks", es: "↗ Arrástrame a tus marcadores" });
 });
 
+// ----- Hero video / Vídeo de portada -----
+// With reduced motion it stays still on the poster. / Con movimiento reducido se queda en la imagen fija.
+
+if (!calm)
+  document
+    .getElementById("hero-video")
+    .play()
+    .catch(() => {});
+
 // ----- Friday detector in the eyebrow / Detector de viernes en la cabecera -----
 
 const eyebrow = document.getElementById("eyebrow");

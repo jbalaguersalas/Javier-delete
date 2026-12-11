@@ -34,15 +34,12 @@
     <script type="module" src="meter/widget.js" data-position="bottom-left"></script>
   </head>
   <body>
-    <nav class="site-nav" aria-label="Main / Principal">
+    <nav class="site-nav" aria-label="Main" data-label-en="Main" data-label-es="Principal">
       <a class="brand" href="./" aria-current="page">💀 The-last-Push-ByJavier</a>
       <ul>
         <li><a href="demo/">Demo</a></li>
         <li>
           <a href="game/"><span lang="en">Game</span><span lang="es">Juego</span></a>
-        </li>
-        <li>
-          <a href="certificate/"><span lang="en">Certificate</span><span lang="es">Certificado</span></a>
         </li>
         <li><a href="meter/">Javierómetro</a></li>
         <li>
@@ -85,7 +82,12 @@
         </div>
 
         <!-- Live "Javier status" board. / Marcador en vivo del "estado de Javier". -->
-        <dl class="status-board" aria-label="Javier, live / Javier, en directo">
+        <dl
+          class="status-board"
+          aria-label="Javier, live"
+          data-label-en="Javier, live"
+          data-label-es="Javier, en directo"
+        >
           <div>
             <dt><span lang="en">Pushes today</span><span lang="es">Push hoy</span></dt>
             <dd><span id="pushes-today">47</span> <small aria-hidden="true">🔥</small></dd>
@@ -107,15 +109,141 @@
         </dl>
 
         <a class="hero-figure" href="demo/">
-          <img
-            class="hero-gif"
-            src="assets/javier-push.gif"
+          <!-- A video weighs a third of the GIF. No autoplay here: home.js starts it unless reduced motion.
+               Un vídeo pesa un tercio que el GIF. Sin autoplay aquí: home.js lo arranca salvo movimiento reducido. -->
+          <video
+            class="hero-video"
+            id="hero-video"
+            src="assets/javier-push.mp4"
+            poster="assets/javier-push-poster.webp"
             width="900"
             height="520"
-            alt="A clean website before and after Javier's push / Una web limpia antes y después del push de Javier"
-          />
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-hidden="true"
+          ></video>
+          <span class="visually-hidden">
+            <span lang="en">A clean website before and after Javier's push.</span>
+            <span lang="es">Una web limpia antes y después del push de Javier.</span>
+          </span>
           <span class="play-chip">▶ <span lang="en">Try it live</span><span lang="es">Pruébalo en directo</span></span>
         </a>
+      </section>
+
+      <section class="javier-facts" aria-labelledby="facts-title">
+        <h2 class="section-title" id="facts-title">
+          <span lang="en">✅ What Javier does / ❌ what he doesn't</span
+          ><span lang="es">✅ Lo que hace Javier / ❌ lo que no</span>
+        </h2>
+        <table>
+          <tbody>
+            <tr>
+              <td>
+                <span lang="en">Push to <code>main</code></span
+                ><span lang="es">Subir a <code>main</code></span>
+              </td>
+              <td><span lang="en">Open pull requests</span><span lang="es">Abrir pull requests</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span lang="en">Deploy Friday at 17:59</span><span lang="es">Desplegar el viernes a las 17:59</span>
+              </td>
+              <td>
+                <span lang="en">Answer Slack after 18:00</span
+                ><span lang="es">Contestar Slack después de las 18:00</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span lang="en">Write <code>// TODO: tests</code></span
+                ><span lang="es">Escribir <code>// TODO: tests</code></span>
+              </td>
+              <td><span lang="en">Write tests</span><span lang="es">Escribir tests</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span lang="en">Use <code>!important</code></span
+                ><span lang="es">Usar <code>!important</code></span>
+              </td>
+              <td><span lang="en">Know why</span><span lang="es">Saber por qué</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">Approve his own code</span><span lang="es">Aprobar su propio código</span></td>
+              <td><span lang="en">Read his own code</span><span lang="es">Leer su propio código</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">Fix bugs</span><span lang="es">Arreglar bugs</span></td>
+              <td>
+                <span lang="en">Fix them without adding new ones</span
+                ><span lang="es">Arreglarlos sin crear otros</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="javier-day" aria-labelledby="day-title">
+        <h2 class="section-title" id="day-title">
+          <span lang="en">🕐 A day with Javier</span><span lang="es">🕐 Un día con Javier</span>
+        </h2>
+        <ol>
+          <li>
+            <time>09:47</time> <span lang="en">Arrives. “Traffic.” He works from home.</span
+            ><span lang="es">Llega. «Había tráfico». Teletrabaja.</span>
+          </li>
+          <li>
+            <time>10:00</time> <span lang="en">Daily: “A small fix.”</span
+            ><span lang="es">Daily: «Un pequeño fix».</span>
+          </li>
+          <li>
+            <time>11:30</time> <span lang="en">Opens Stack Overflow. Copies the question, not the answer.</span
+            ><span lang="es">Abre Stack Overflow. Copia la pregunta, no la respuesta.</span>
+          </li>
+          <li>
+            <time>14:00</time> <span lang="en">Lunch. Production goes down. Coincidence.</span
+            ><span lang="es">Come. Producción se cae. Casualidad.</span>
+          </li>
+          <li>
+            <time>16:00</time> <span lang="en">“Who touched my code?” (It was him.)</span
+            ><span lang="es">«¿Quién me ha tocado el código?» (Fue él).</span>
+          </li>
+          <li><time>16:59</time> <code>git push --force</code></li>
+          <li><time>18:00</time> 🟢 <span lang="en">Out of office</span><span lang="es">Fuera de la oficina</span></li>
+        </ol>
+      </section>
+
+      <section class="javier-reviews" aria-labelledby="reviews-title">
+        <h2 class="section-title" id="reviews-title">
+          <span lang="en">💬 Javier's code reviews</span><span lang="es">💬 Las code reviews de Javier</span>
+        </h2>
+        <ul>
+          <li>
+            <strong>“LGTM 👍”</strong> <span lang="en">(2,847 files changed)</span
+            ><span lang="es">(2.847 archivos cambiados)</span>
+          </li>
+          <li>
+            <strong>“nit: I'd do it differently”</strong> <span lang="en">(doesn't say how)</span
+            ><span lang="es">(no dice cómo)</span>
+          </li>
+          <li>
+            <strong
+              ><span lang="en">“Why didn't you just use <code>!important</code>?”</span
+              ><span lang="es">«¿Por qué no has usado <code>!important</code> y ya?»</span></strong
+            >
+          </li>
+          <li>
+            <strong>“Works on my machine, approved.”</strong> <span lang="en">(He didn't pull the branch.)</span
+            ><span lang="es">(No se bajó la rama.)</span>
+          </li>
+          <li>
+            <strong
+              ><span lang="en">“Can we merge this today? It's Friday.”</span
+              ><span lang="es">«¿Lo mergeamos hoy? Es viernes.»</span></strong
+            >
+          </li>
+        </ul>
       </section>
 
       <section aria-labelledby="try-title">
@@ -137,14 +265,8 @@
               <strong><span lang="en">Catch Javier</span><span lang="es">Atrapa a Javier</span></strong>
               <span lang="en">30 seconds to stop his pushes before production goes down.</span>
               <span lang="es">30 segundos para parar sus push antes de que caiga producción.</span>
-            </a>
-          </li>
-          <li>
-            <a class="card" href="certificate/">
-              <span class="card-icon" aria-hidden="true">🏅</span>
-              <strong><span lang="en">Certificate</span><span lang="es">Certificado</span></strong>
-              <span lang="en">“I survived Javier”, with your name. Ready for LinkedIn.</span>
-              <span lang="es">“Sobreviví a Javier”, con tu nombre. Listo para LinkedIn.</span>
+              <span lang="en">Score 500+ to earn the certificate.</span>
+              <span lang="es">Haz 500+ y gánate el certificado.</span>
             </a>
           </li>
           <li class="span-2">

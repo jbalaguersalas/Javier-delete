@@ -45,7 +45,7 @@
   font-size: 0.85em;
 }
 
-.hero-title .en-es {
+.hero-title [lang="es"] {
   margin-top: 14px;
   font-size: clamp(18px, 2.6vw, 24px);
 }
@@ -172,7 +172,7 @@
   transform: scale(1.06);
 }
 
-.hero-gif {
+.hero-video {
   display: block;
   width: 100%;
   height: auto;
@@ -182,6 +182,79 @@
 }
 
 /* ----- Cards / Tarjetas ----- */
+
+.javier-facts,
+.javier-day,
+.javier-reviews {
+  margin-top: 32px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.javier-facts .section-title,
+.javier-day .section-title,
+.javier-reviews .section-title {
+  margin-top: 0;
+}
+
+.javier-facts table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.javier-facts td,
+.javier-day li,
+.javier-reviews li {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.javier-facts td:first-child {
+  color: var(--danger);
+}
+
+.javier-facts td:last-child {
+  color: var(--ok);
+}
+
+.javier-day ol,
+.javier-reviews ul {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.javier-day time {
+  margin-right: 8px;
+  color: var(--accent);
+  font: 700 14px var(--mono);
+}
+
+.javier-reviews li {
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.javier-reviews li span {
+  color: var(--text-muted);
+}
+
+@media (max-width: 560px) {
+  .javier-facts,
+  .javier-day,
+  .javier-reviews {
+    padding: 14px;
+  }
+  .javier-facts td {
+    display: block;
+    width: 100%;
+    padding: 6px 4px;
+  }
+}
 
 .section-title {
   margin: 40px 0 16px;
