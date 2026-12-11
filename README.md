@@ -250,15 +250,16 @@ Score **500 or more points** to unlock the [official Javier survivor certificate
 
 ## 🏅 Certificate: I survived Javier
 
-Did you survive a Javier? Get your official certificate.
+Did you survive a Javier? Get your official certificate. **You need 500 or more points in [Catch Javier](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/)** first — the game tells you when you've unlocked it and takes you straight there.
 
 <p align="center">
   <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/"><b>👉 Get your certificate 👈</b></a>
 </p>
 
-1. Type your name.
-2. Choose what you survived: _The Last Push_, _a `--force` on a Friday_, _2,847 lines of `!important`_...
-3. Download it as PNG, or share it. Perfect for LinkedIn.
+1. Score 500+ in Catch Javier.
+2. Type your name.
+3. Choose what you survived: _The Last Push_, _a `--force` on a Friday_, _2,847 lines of `!important`_...
+4. Download it as PNG, or share it. Perfect for LinkedIn.
 
 It comes with a certificate number, the date, Javier's (very messy) signature, Shema's signature and an official **SURVIVOR** stamp. In English or Spanish.
 

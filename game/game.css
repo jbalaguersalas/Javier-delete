@@ -535,7 +535,6 @@ html[data-glitch] .overlay * {
   animation: none;
   filter: none;
   transform: none;
-  color: initial;
   letter-spacing: initial;
   word-spacing: initial;
 }

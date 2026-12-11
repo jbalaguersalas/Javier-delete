@@ -218,10 +218,27 @@ Javier aparece en los servidores de producción listo para hacer push. **Tienes 
 - 😈 **JAVIER** (rojo, borde continuo): dale antes de que haga push. Cada push que se le escapa daña producción.
 - 🧪 **TEAM** (verde, borde discontinuo): **no le des**. Está escribiendo tests. Pierdes puntos.
 - 🔥 **Combos:** pilla a varios seguidos para ganar puntos extra. Con sonido, cada paso del combo suena más agudo.
+- 🧨 **La página se rompe:** cada compañero que golpeas sube un nivel de caos (Comic Sans, inclinaciones, colores psicodélicos, el nav al revés y un banner en el nivel 5). Pillar a Javier **repara** un nivel. El tablero y los botones siempre se pueden usar.
 - ⏱ Cada vez va más rápido, y los últimos 5 segundos hacen tic-tac. Si producción llega al **100 % de daño**, pierdes: _500 Internal Server Error_.
 - 🏆 Tu récord se guarda en tu navegador. Rangos: ☕ Becario · 🐣 Junior · 🛡 Senior · 🏆 Cazador de Javieres.
 
 Se juega con el ratón, tocando en el móvil o con el **teclado numérico** (7 8 9 = fila de arriba, 1 2 3 = fila de abajo).
+
+### 💀 Fatality
+
+Si producción llega al **100 % de daño**, Javier gana — y la página no cae en silencio. Tras un aviso de fotosensibilidad, empiezan **20 segundos de caos absoluto**:
+
+- 🌈 Destellos rápidos de color que hacen pulsar la pantalla
+- 💻 Popups de error a mansalva: _"JAVIER_PUSHED_TO_MAIN · 500 Internal Server Error"_, _"git reset --hard HEAD~47 · 47 commits borrados"_...
+- 💀 Un banner de cuenta atrás: _"JAVIER WAS HERE · 20s"_
+
+Tras 20 segundos, la página se restaura y aparece la puntuación final. ¿Puedes aguantar jugando en esas condiciones? No. Ese es el punto.
+
+> ⚠️ **Fotosensibilidad:** el aviso siempre aparece antes de que empiece el fatality. Activa "reducir movimiento" en tu sistema para una versión más tranquila.
+
+### 🏅 Desbloqueo del certificado
+
+Saca **500 puntos o más** para desbloquear el [certificado oficial de superviviente](https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/). El juego te avisa cuando lo has conseguido.
 
 ### 📣 Reta a un amigo
 
@@ -233,15 +250,16 @@ Quien lo abre ve _"🎯 Un amigo hizo 890 puntos. ¡Supéralo!"_, y al final: **
 
 ## 🏅 Certificado: Sobreviví a Javier
 
-¿Has sobrevivido a un Javier? Consigue tu certificado oficial.
+¿Has sobrevivido a un Javier? Consigue tu certificado oficial. **Primero necesitas 500 puntos o más en [Atrapa a Javier](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/)** — el juego te avisa cuando lo desbloqueas y te lleva directamente.
 
 <p align="center">
   <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/"><b>👉 Consigue tu certificado 👈</b></a>
 </p>
 
-1. Escribe tu nombre.
-2. Elige a qué sobreviviste: _El último push_, _un `--force` en viernes_, _2.847 líneas de `!important`_...
-3. Descárgalo en PNG o compártelo. Perfecto para LinkedIn.
+1. Saca 500+ en Atrapa a Javier.
+2. Escribe tu nombre.
+3. Elige a qué sobreviviste: _El último push_, _un `--force` en viernes_, _2.847 líneas de `!important`_...
+4. Descárgalo en PNG o compártelo. Perfecto para LinkedIn.
 
 Lleva número de certificado, fecha, la firma (muy desordenada) de Javier, la firma de Shema y un sello oficial de **SUPERVIVIENTE**. En español o en inglés.
 
