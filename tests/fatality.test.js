@@ -6,6 +6,8 @@ import {
   FATALITY_EFFECTS,
   FATALITY_SCRIPT,
   MAX_CANCEL_BUTTONS,
+  MEMES,
+  MEME_KINDS,
   TAUNTS,
   nextCancelCount,
 } from "../demo/js/fatality-script.js";
@@ -45,5 +47,19 @@ test("every effect has an animated emoji that exists / cada efecto tiene un emoj
     const emoji = EFFECT_EMOJI[effect];
     assert.ok(emoji?.text, effect);
     assert.ok(existsSync(new URL(`../assets/emoji/${emoji.name}.webp`, import.meta.url)), emoji.name);
+  }
+});
+
+test("memes are in order, inside the show and of known kinds / los memes van en orden, dentro del show y son conocidos", () => {
+  const end = FATALITY_SCRIPT.at(-1).at;
+  const times = MEMES.map((meme) => meme.at);
+  assert.deepEqual(
+    times,
+    [...times].sort((a, b) => a - b),
+  );
+  for (const meme of MEMES) {
+    assert.ok(MEME_KINDS.includes(meme.kind), meme.kind);
+    assert.ok(meme.at > 0 && meme.at < end, `${meme.kind} at ${meme.at}`);
+    if (meme.en || meme.es) assert.ok(meme.en && meme.es, meme.kind);
   }
 });

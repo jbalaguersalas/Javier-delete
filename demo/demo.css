@@ -1639,3 +1639,327 @@ html body .fatality-window span {
   white-space: normal !important;
   writing-mode: horizontal-tb !important;
 }
+
+/* ===== Fatality-push · internet memes, recreated with CSS / memes de internet, recreados con CSS =====
+   No copyrighted images: shapes, gradients and text only.
+   Sin imágenes con derechos: solo formas, degradados y texto. */
+html body .fatality-memes {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+html body .fatality-memes,
+html body .fatality-memes * {
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  letter-spacing: normal !important;
+  text-align: center !important;
+  direction: ltr !important;
+  border-radius: 0;
+}
+html body .meme {
+  position: absolute !important;
+}
+
+/* Hitmarker: the white "X" from shooter montages. / La "X" blanca de los montajes de shooters. */
+html body .meme-hitmarker {
+  left: var(--x) !important;
+  top: var(--y) !important;
+  width: 70px !important;
+  height: 70px !important;
+  background:
+    linear-gradient(45deg, transparent 46%, #fff 46% 54%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, #fff 46% 54%, transparent 54%) !important;
+  mask-image: radial-gradient(circle, transparent 28%, #000 29%) !important;
+  filter: drop-shadow(0 0 2px #000) !important;
+  animation: meme-pop 0.45s ease-out forwards !important;
+}
+
+/* MLG text: rainbow, huge, rotated. / Texto MLG: arcoíris, enorme y girado. */
+html body .meme-mlg {
+  left: var(--x) !important;
+  top: var(--y) !important;
+  font:
+    900 clamp(32px, 6vw, 72px) / 1 Impact,
+    "Arial Black",
+    sans-serif !important;
+  color: #fff !important;
+  -webkit-text-stroke: 3px #000 !important;
+  background: linear-gradient(90deg, #ff0, #f0f, #0ff, #0f0) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(4px 4px 0 #000) !important;
+  transform: rotate(var(--r)) !important;
+  animation: meme-mlg 1.3s ease-out forwards !important;
+}
+
+/* Achievement unlocked toast. / Aviso de logro desbloqueado. */
+html body .meme-achievement {
+  left: 50% !important;
+  bottom: 6vh !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 320px !important;
+  padding: 10px 22px 10px 10px !important;
+  border-radius: 40px !important;
+  background: rgba(20, 20, 20, 0.92) !important;
+  box-shadow: 0 0 24px rgba(0, 255, 120, 0.6) !important;
+  color: #fff !important;
+  font:
+    600 15px/1.3 system-ui,
+    sans-serif !important;
+  text-align: left !important;
+  transform: translateX(-50%) !important;
+  animation: meme-toast 2.6s ease-in-out forwards !important;
+}
+html body .meme-achievement * {
+  text-align: left !important;
+}
+html body .meme-trophy {
+  display: grid !important;
+  place-items: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  background: #2ecc71 !important;
+  font-size: 24px !important;
+}
+html body .meme-achievement small {
+  color: #9be7b4 !important;
+  font-size: 12px !important;
+}
+
+/* DEAL WITH IT: pixel sunglasses fall from the sky. / Gafas de píxeles que caen del cielo. */
+html body .meme-dealwithit {
+  left: 50% !important;
+  top: 30% !important;
+  display: grid !important;
+  justify-items: center !important;
+  gap: 18px !important;
+  transform: translateX(-50%) !important;
+}
+html body .meme-dealwithit i {
+  display: block !important;
+  width: 260px !important;
+  height: 52px !important;
+  background:
+    linear-gradient(#000 0 0) 0 0 / 100% 14px no-repeat,
+    linear-gradient(#000 0 0) 10px 14px / 100px 38px no-repeat,
+    linear-gradient(#000 0 0) 150px 14px / 100px 38px no-repeat,
+    linear-gradient(#fff 0 0) 24px 20px / 14px 8px no-repeat,
+    linear-gradient(#fff 0 0) 164px 20px / 14px 8px no-repeat !important;
+  animation: meme-glasses 1s cubic-bezier(0.5, 0, 0.6, 1.4) both !important;
+}
+html body .meme-dealwithit b {
+  padding: 6px 14px !important;
+  background: #000 !important;
+  color: #fff !important;
+  font:
+    900 34px/1 Impact,
+    "Arial Black",
+    sans-serif !important;
+  animation: meme-zoom 0.6s ease-out 1s both !important;
+}
+
+/* SUBSCRIBE button with the bell. / Botón de SUSCRIBIRSE con la campana. */
+html body .meme-subscribe {
+  right: 6vw !important;
+  top: 12vh !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 14px 26px !important;
+  border-radius: 4px !important;
+  background: #cc0000 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5) !important;
+  color: #fff !important;
+  font:
+    700 22px/1 Roboto,
+    Arial,
+    sans-serif !important;
+  animation: meme-subscribe 2.4s ease-in-out forwards !important;
+}
+html body .meme-subscribe span {
+  display: inline-block !important;
+  animation: meme-bell 0.5s ease-in-out infinite alternate !important;
+}
+
+/* WASTED: the whole page goes grey and slow. / La página se pone gris y lenta. */
+html body .meme-wasted {
+  inset: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  background: rgba(40, 40, 40, 0.55) !important;
+  backdrop-filter: grayscale(1) blur(1px) !important;
+  animation: meme-fade 2.4s ease-out forwards !important;
+}
+html body .meme-wasted b {
+  padding: 8px 60px !important;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.85) 20% 80%, transparent) !important;
+  color: #c0392b !important;
+  font:
+    400 clamp(56px, 11vw, 140px) / 1 "Pricedown",
+    Impact,
+    "Arial Black",
+    sans-serif !important;
+  letter-spacing: 0.06em !important;
+  text-shadow: 3px 3px 0 #000 !important;
+  animation: meme-zoom 2.4s ease-out forwards !important;
+}
+
+/* To be continued: sepia freeze and the arrow. / Continuará: congelado en sepia y la flecha. */
+html body .meme-continued {
+  inset: 0 !important;
+  background: rgba(120, 90, 40, 0.35) !important;
+  backdrop-filter: sepia(1) contrast(1.2) !important;
+}
+html body .meme-continued b {
+  position: absolute !important;
+  left: 4vw !important;
+  bottom: 6vh !important;
+  padding: 10px 26px 10px 20px !important;
+  border: 3px solid #d8c9a0 !important;
+  background: #3b3428 !important;
+  color: #e6dbbf !important;
+  font:
+    italic 800 clamp(20px, 3vw, 34px) / 1 Georgia,
+    serif !important;
+  clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%) !important;
+  animation: meme-slide 0.5s ease-out both !important;
+}
+
+/* Directed by: black screen, white serif text. / Dirigido por: pantalla negra, texto blanco. */
+html body .meme-credits {
+  inset: 0 !important;
+  z-index: 1 !important;
+  display: grid !important;
+  place-items: center !important;
+  background: #000 !important;
+  animation: meme-fade-in 0.3s ease-out both !important;
+}
+html body .meme-credits b {
+  color: #fff !important;
+  font:
+    400 clamp(28px, 5vw, 60px) / 1.2 Georgia,
+    "Times New Roman",
+    serif !important;
+  letter-spacing: 0.08em !important;
+}
+
+/* More chaos: the whole page zooms in and out slowly, like a bad camera. / La página hace zoom como una mala cámara. */
+html[data-fatality="trapped"] body,
+html[data-fatality="collapse"] body {
+  animation: meme-camera 2.2s ease-in-out infinite alternate !important;
+}
+
+@keyframes meme-pop {
+  from {
+    scale: 1.8;
+    opacity: 0;
+  }
+  30% {
+    scale: 1;
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes meme-mlg {
+  from {
+    scale: 0.2;
+  }
+  25% {
+    scale: 1.3;
+  }
+  40% {
+    scale: 1;
+  }
+  to {
+    scale: 1.1;
+    opacity: 0;
+  }
+}
+@keyframes meme-toast {
+  from,
+  to {
+    translate: 0 160%;
+  }
+  15%,
+  85% {
+    translate: 0 0;
+  }
+}
+@keyframes meme-glasses {
+  from {
+    translate: 0 -60vh;
+  }
+}
+@keyframes meme-subscribe {
+  from,
+  to {
+    scale: 0;
+  }
+  12%,
+  88% {
+    scale: 1;
+  }
+}
+@keyframes meme-bell {
+  to {
+    rotate: 25deg;
+  }
+}
+@keyframes meme-fade {
+  80% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes meme-zoom {
+  from {
+    scale: 1.6;
+    opacity: 0;
+  }
+  20% {
+    scale: 1;
+    opacity: 1;
+  }
+  to {
+    scale: 1.05;
+  }
+}
+@keyframes meme-slide {
+  from {
+    translate: -120% 0;
+  }
+}
+@keyframes meme-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes meme-camera {
+  to {
+    scale: 1.04;
+    rotate: 0.8deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .meme,
+  html body .meme *,
+  html[data-fatality] body {
+    animation: none !important;
+  }
+  html body .meme-hitmarker,
+  html body .meme-mlg {
+    display: none !important;
+  }
+}

@@ -130,6 +130,44 @@ export const ERROR_MESSAGES = [
   { en: "Production: ☠️ critical", es: "Producción: ☠️ crítico" },
 ];
 
+// Classic internet memes, recreated with CSS (no copyrighted images). `at` = ms from the start.
+// Memes clásicos de internet, recreados con CSS (sin imágenes con derechos). `at` = ms desde el inicio.
+//   hitmarker  · the "X" from shooter videos / la "X" de los vídeos de shooters
+//   mlg        · "+100", "WOMBO COMBO", "OH BABY A TRIPLE" / el texto de los montajes MLG
+//   achievement· "Achievement unlocked" toast / el aviso de logro desbloqueado
+//   dealwithit · pixel sunglasses dropping onto the title / gafas de píxeles cayendo
+//   subscribe  · the red "SUBSCRIBE" button with a bell / el botón rojo de suscribirse
+//   wasted     · grey screen + "WASTED" / pantalla gris + "WASTED"
+//   continued  · sepia freeze + "To be continued" arrow / congelado sepia + flecha
+//   credits    · "Directed by Javier" / "Dirigido por Javier"
+export const MEMES = [
+  { at: 2600, kind: "hitmarker" },
+  { at: 3000, kind: "mlg", en: "+100", es: "+100" },
+  { at: 3500, kind: "hitmarker" },
+  { at: 4300, kind: "achievement", en: "Achievement unlocked: Pushed to main", es: "Logro desbloqueado: push a main" },
+  { at: 5200, kind: "mlg", en: "WOMBO COMBO", es: "WOMBO COMBO" },
+  { at: 5600, kind: "hitmarker" },
+  { at: 6200, kind: "dealwithit" },
+  { at: 7000, kind: "mlg", en: "OH BABY A TRIPLE", es: "OH BABY A TRIPLE" },
+  { at: 8000, kind: "subscribe" },
+  { at: 9200, kind: "achievement", en: "Achievement unlocked: 0 tests", es: "Logro desbloqueado: 0 tests" },
+  { at: 9700, kind: "hitmarker" },
+  { at: 10400, kind: "wasted", en: "WASTED", es: "WASTED" },
+  { at: 15000, kind: "continued", en: "To be continued", es: "Continuará" },
+  { at: 18200, kind: "credits", en: "Directed by JAVIER", es: "Dirigido por JAVIER" },
+];
+
+export const MEME_KINDS = [
+  "hitmarker",
+  "mlg",
+  "achievement",
+  "dealwithit",
+  "subscribe",
+  "wasted",
+  "continued",
+  "credits",
+];
+
 export const MAX_CANCEL_BUTTONS = 16;
 
 /** How many Cancel buttons there are after a click: they double, up to a maximum. / Cuántos hay tras un clic. */

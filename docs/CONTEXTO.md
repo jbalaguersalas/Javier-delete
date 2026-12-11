@@ -36,6 +36,7 @@ Un homenaje de humor (en **inglés y español**) a **Javier**, un desarrollador 
   - `git revert`: falla a veces. Tras The Last Push el primero falla siempre y el segundo funciona siempre.
   - **📱 Móvil de Javier** (estilo iPhone): 𝕏 de coches, derrapes y Lambos, À Punt Motor en directo y Slack silenciado.
   - Sonidos opcionales.
+  - **☠️ Fatality-push**: ojos, arañas, ventanas de error, jumpscare y memes clásicos recreados con CSS (hitmarkers, MLG, logro desbloqueado, DEAL WITH IT, SUBSCRIBE, WASTED, Continuará, Dirigido por). Sin imágenes con derechos.
   - **☠️ Fatality-push**: simulación local de unos 20 segundos; restaurable con un botón o recargando, sin acciones reales.
 - **🕹 Juego "Atrapa a Javier"** (`game/`): tablero de 9 servidores, 30 segundos, combos, daño en producción, récord y rangos.
   - Teclado numérico, ratón o táctil.
@@ -43,6 +44,7 @@ Un homenaje de humor (en **inglés y español**) a **Javier**, un desarrollador 
   - **La página se rompe**: golpea un test (2 niveles) o deja escapar a Javier (1 nivel); cada 3 Javieres seguidos reparan 1 nivel. Hay 7 niveles.
   - **Reto a un amigo** con `?beat=puntos`.
   - Sonidos opcionales.
+  - **☠️ Fatality-push**: ojos, arañas, ventanas de error, jumpscare y memes clásicos recreados con CSS (hitmarkers, MLG, logro desbloqueado, DEAL WITH IT, SUBSCRIBE, WASTED, Continuará, Dirigido por). Sin imágenes con derechos.
 - **🏅 Certificado** (`certificate/`): "Sobreviví a Javier" dibujado en `<canvas>`, en PNG, en EN/ES y con número de certificado.
 - **📟 Javierómetro** (`meter/`): explicado en detalle en la sección 5.
 - **💖 Donaciones**: 3 niveles (3 €, 10 € y 25 €). Hay botón de Ko-fi en la portada y en los README, y botón **Sponsor** en GitHub (`.github/FUNDING.yml`).
