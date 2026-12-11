@@ -218,10 +218,23 @@ Javier pops up on the production servers ready to push. **You have 30 seconds to
 - 😈 **JAVIER** (red, solid border): hit him before he pushes. Each push he gets through damages production.
 - 🧪 **TEAM** (green, dashed border): **don't hit them**. They are writing tests. You lose points.
 - 🔥 **Combos:** catch several in a row for extra points. With sound on, every combo step sounds higher.
+- 🧨 **The page breaks:** every teammate you hit breaks it a level (fonts, tilts, psychedelic colours, a flipped nav and a banner at level 5). Catching Javier **repairs** it one level. Full chaos is level 5: Comic Sans everywhere, psychedelic colours, the nav upside down and a banner. The board and the buttons always stay usable.
 - ⏱ It gets faster and faster, and the last 5 seconds tick. If production reaches **100% damage**, you lose: _500 Internal Server Error_.
 - 🏆 Your record is saved in your browser. Ranks: ☕ Intern · 🐣 Junior · 🛡 Senior · 🏆 Javier hunter.
 
 Play with the mouse, by touch on mobile, or with the **numeric keypad** (7 8 9 = top row, 1 2 3 = bottom row).
+
+### 💀 Fatality
+
+If production reaches **100% damage**, Javier wins — and the page does not go quietly. After a photosensitivity warning, **20 seconds of pure chaos** begin:
+
+- 🌈 Rapid colour flashing that makes the screen pulse
+- 💻 Error popups flooding: _"JAVIER_PUSHED_TO_MAIN · 500 Internal Server Error"_, _"git reset --hard HEAD~47 · 47 commits deleted"_...
+- 💀 A countdown banner: _"JAVIER WAS HERE · 20s"_
+
+After 20 seconds, the page restores and shows the final score. Can you keep playing under those conditions? No. That's the point.
+
+> ⚠️ **Photosensitivity:** a warning is always shown before the fatality starts. Turn on "reduce motion" in your system to get a calmer version.
 
 ### 📣 Challenge a friend
 
@@ -231,17 +244,22 @@ When the game ends, press **Challenge a friend**. It shares (or copies) a messag
 
 Whoever opens it sees _"🎯 A friend scored 890 points. Beat them!"_, and at the end: **challenge beaten**, **tie** or **not this time**.
 
+### 🏅 Certificate unlock
+
+Score **500 or more points** to unlock the [official Javier survivor certificate](https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/). The game tells you when you've made it.
+
 ## 🏅 Certificate: I survived Javier
 
-Did you survive a Javier? Get your official certificate.
+Did you survive a Javier? Get your official certificate. **You need 500 or more points in [Catch Javier](https://jbalaguersalas.github.io/The-last-Push-ByJavier/game/)** first — the game tells you when you've unlocked it and takes you straight there.
 
 <p align="center">
   <a href="https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/"><b>👉 Get your certificate 👈</b></a>
 </p>
 
-1. Type your name.
-2. Choose what you survived: _The Last Push_, _a `--force` on a Friday_, _2,847 lines of `!important`_...
-3. Download it as PNG, or share it. Perfect for LinkedIn.
+1. Score 500+ in Catch Javier.
+2. Type your name.
+3. Choose what you survived: _The Last Push_, _a `--force` on a Friday_, _2,847 lines of `!important`_...
+4. Download it as PNG, or share it. Perfect for LinkedIn.
 
 It comes with a certificate number, the date, Javier's (very messy) signature, Shema's signature and an official **SURVIVOR** stamp. In English or Spanish.
 
