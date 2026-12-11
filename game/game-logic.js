@@ -4,6 +4,10 @@
 export const GAME_SECONDS = 30;
 export const MAX_DAMAGE = 100;
 export const HOLES = 9;
+export const MAX_GLITCH = 7;
+export const CERTIFICATE_POINTS = 500;
+export const CERTIFICATE_SCORE_KEY = "jv-certificate-score";
+export const earnsCertificate = (score) => Number.isFinite(score) && score >= CERTIFICATE_POINTS;
 
 // Keys laid out like a numeric keypad: 7 8 9 on top, 1 2 3 at the bottom.
 // Teclas como en un teclado numérico: 7 8 9 arriba, 1 2 3 abajo.
@@ -19,6 +23,33 @@ const DAMAGE_PER_TEAMMATE = 8;
 const MIN_SHOW_MS = 650;
 const START_SHOW_MS = 1400;
 const TEAMMATE_CHANCE = 0.2;
+const GLITCH_PER_TEST = 2;
+const GLITCH_PER_ESCAPE = 1;
+const GLITCH_PER_MISS = 1;
+const COMBO_TO_REPAIR = 3;
+
+// ----- Javier's faces / Las caras de Javier -----
+// Animated emoji in assets/emoji/ (Noto Animated Emoji, CC BY 4.0). `text` is used with reduced motion.
+// Emojis animados en assets/emoji/. `text` se usa con movimiento reducido.
+export const JAVIER_FACES = [
+  { name: "zany", text: "🤪" },
+  { name: "nerd", text: "🤓" },
+  { name: "cool", text: "😎" },
+  { name: "woozy", text: "🥴" },
+  { name: "clown", text: "🤡" },
+  { name: "wink-tongue", text: "😜" },
+  { name: "melting", text: "🫠" },
+  { name: "cowboy", text: "🤠" },
+  { name: "disguise", text: "🥸" },
+  { name: "grimace", text: "😬" },
+];
+export const CAUGHT_FACE = { name: "dizzy", text: "😵" };
+
+/** A random face index, never the same as the previous one. / Un índice al azar, nunca el mismo que el anterior. */
+export function nextFace(previous = -1, random = Math.random(), count = JAVIER_FACES.length) {
+  const index = Math.floor(random * count);
+  return index === previous ? (index + 1) % count : index;
+}
 
 export function createGame() {
   return {
@@ -29,24 +60,17 @@ export function createGame() {
     caught: 0,
     escaped: 0,
     testsHit: 0,
+    glitch: 0,
     timeLeft: GAME_SECONDS,
     over: false,
   };
 }
 
 // ----- The page breaks too / La página también se rompe -----
-// Hitting a test breaks the page one level. Doing things right also breaks it:
-// every CATCHES_PER_GLITCH Javiers caught, he takes revenge.
-// Golpear un test rompe la página un nivel. Hacerlo bien también la rompe:
-// cada CATCHES_PER_GLITCH Javieres pillados, se venga.
+const clampGlitch = (level) => Math.max(0, Math.min(MAX_GLITCH, level));
 
-export const MAX_GLITCH = 5;
-const CATCHES_PER_GLITCH = 10;
-
-/** How broken the page is, from 0 (clean) to MAX_GLITCH. / Cuánto se ha roto la página, de 0 a MAX_GLITCH. */
-export function glitchLevel(game) {
-  return Math.min(MAX_GLITCH, game.testsHit + Math.floor(game.caught / CATCHES_PER_GLITCH));
-}
+/** Current damage to the page. / Daño actual de la página. */
+export const glitchLevel = (game) => game.glitch;
 
 /** How long Javier stays visible: shorter as time runs out. / Cuánto se ve a Javier: menos según pasa el tiempo. */
 export function showTime(timeLeft) {
@@ -67,12 +91,15 @@ function finish(game) {
  * Qué hace un golpe según quién esté en el hueco. Un Javier recién pillado, o un hueco vacío,
  * no hace nada (un doble clic nunca debe contar como golpear a un compañero).
  *
+ * An empty hole is a miss: you hit where nobody was. / Un hueco vacío es un fallo: diste donde no había nadie.
+ *
  * @param {"javier" | "teammate" | "caught" | null} who
- * @returns {"catch" | "penalty" | "ignore"}
+ * @returns {"catch" | "penalty" | "miss" | "ignore"}
  */
 export function hitResult(who) {
   if (who === "javier") return "catch";
   if (who === "teammate") return "penalty";
+  if (who === null) return "miss";
   return "ignore";
 }
 
@@ -86,6 +113,7 @@ export function catchJavier(game) {
     combo,
     bestCombo: Math.max(game.bestCombo, combo),
     caught: game.caught + 1,
+    glitch: combo % COMBO_TO_REPAIR === 0 ? clampGlitch(game.glitch - 1) : game.glitch,
     score: game.score + POINTS_PER_CATCH + bonus,
   });
 }
@@ -97,6 +125,7 @@ export function javierEscaped(game) {
     ...game,
     combo: 0,
     escaped: game.escaped + 1,
+    glitch: clampGlitch(game.glitch + GLITCH_PER_ESCAPE),
     damage: Math.min(MAX_DAMAGE, game.damage + DAMAGE_PER_ESCAPE),
   });
 }
@@ -108,9 +137,16 @@ export function hitTeammate(game) {
     ...game,
     combo: 0,
     testsHit: game.testsHit + 1,
+    glitch: clampGlitch(game.glitch + GLITCH_PER_TEST),
     score: Math.max(0, game.score + POINTS_PER_TEAMMATE),
     damage: Math.min(MAX_DAMAGE, game.damage + DAMAGE_PER_TEAMMATE),
   });
+}
+
+/** The player hit an empty hole: the streak ends and the page breaks a bit. / Golpe al aire: se corta la racha y la página se rompe un poco. */
+export function missHit(game) {
+  if (game.over) return game;
+  return finish({ ...game, combo: 0, glitch: clampGlitch(game.glitch + GLITCH_PER_MISS) });
 }
 
 export function tick(game) {

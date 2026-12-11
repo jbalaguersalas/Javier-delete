@@ -17,7 +17,7 @@
 | Certificado | https://jbalaguersalas.github.io/The-last-Push-ByJavier/certificate/ |
 | **Javierómetro** | https://jbalaguersalas.github.io/The-last-Push-ByJavier/meter/ |
 | Donaciones | https://ko-fi.com/Shema0 |
-| Carpeta local | `C:\Users\TB Val 07.DESKTOP-G93BCBN\Javier-delete` (pendiente de renombrar) |
+| Carpeta local | `Javier-delete`, en tu carpeta de usuario (pendiente de renombrar) |
 
 ---
 
@@ -34,20 +34,22 @@ Un homenaje de humor (en **inglés y español**) a **Javier**, un desarrollador 
 - **💀 Demo** (`demo/`): una web limpia y un panel con 3 niveles de destrucción.
   - `git push` (37 bugs) · `git push --force` (412 bugs) · `☢️ The Last Push`: colores locos, ventanas de error, glitch, consola, lluvia de emojis y **pantalla azul**. Antes pide confirmación por fotosensibilidad.
   - `git revert`: falla a veces. Tras The Last Push el primero falla siempre y el segundo funciona siempre.
-  - **📱 Móvil de Javier**: 𝕏, partido de fútbol en directo y Slack silenciado.
+  - **📱 Móvil de Javier** (estilo iPhone): 𝕏 de coches, derrapes y Lambos, À Punt Motor en directo y Slack silenciado.
   - Sonidos opcionales.
+  - **☠️ Fatality-push**: ojos, arañas, ventanas de error, jumpscare y memes clásicos recreados con CSS (hitmarkers, MLG, logro desbloqueado, DEAL WITH IT, SUBSCRIBE, WASTED, Continuará, Dirigido por). Dura unos 20 s, sin acciones reales; se restaura con un botón o recargando. Sin imágenes con derechos.
 - **🕹 Juego "Atrapa a Javier"** (`game/`): tablero de 9 servidores, 30 segundos, combos, daño en producción, récord y rangos.
   - Teclado numérico, ratón o táctil.
   - Javier 😈 "JAVIER" contra compañero 🧪 "TEAM", distinguibles sin depender del color.
-  - **La página se rompe un nivel** (de 1 a 5) cada vez que golpeas un test y cada 10 Javieres pillados.
+  - **La página se rompe**: golpea un test (2 niveles) o deja escapar a Javier (1 nivel); cada 3 Javieres seguidos reparan 1 nivel. Hay 7 niveles.
   - **Reto a un amigo** con `?beat=puntos`.
   - Sonidos opcionales.
+  - **☠️ Fatality-push**: ojos, arañas, ventanas de error, jumpscare y memes clásicos recreados con CSS (hitmarkers, MLG, logro desbloqueado, DEAL WITH IT, SUBSCRIBE, WASTED, Continuará, Dirigido por). Sin imágenes con derechos.
 - **🏅 Certificado** (`certificate/`): "Sobreviví a Javier" dibujado en `<canvas>`, en PNG, en EN/ES y con número de certificado.
 - **📟 Javierómetro** (`meter/`): explicado en detalle en la sección 5.
 - **💖 Donaciones**: 3 niveles (3 €, 10 € y 25 €). Hay botón de Ko-fi en la portada y en los README, y botón **Sponsor** en GitHub (`.github/FUNDING.yml`).
 
 ### Comando `bin/javier` (Bash)
-- `push`, `css <archivo>` (copia "javierizada", nunca sobrescribe), `excuse`, `resolution`, `bugs`, `last-push [--calm]`.
+- `push`, `css <archivo>` (copia "javierizada", nunca sobrescribe), `excuse`, `resolution`, `bugs`, `last-push [--calm]`, `fatality-push` (hackeo falso de unos 20 s: Ctrl+C se burla dos veces y a la tercera sale; solo imprime texto).
 - `blame [autor]`: analiza el historial real de git, da el "nivel Javier" e **imprime una insignia para el README**.
 - Respeta `NO_COLOR`. Los comandos desconocidos dan error. Se puede cargar con `source` para los tests.
 
