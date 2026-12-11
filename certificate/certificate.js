@@ -290,6 +290,30 @@ function getCertScore() {
 if (getCertScore() < CERT_MIN) {
   document.getElementById("cert-locked").hidden = false;
   document.getElementById("cert-content").hidden = true;
+
+  // Show best score hint in the locked state so the player knows how close they are.
+  // Muestra la mejor puntuación para que el jugador sepa cuánto le falta.
+  const bestScore = (() => {
+    try {
+      const v = parseInt(localStorage.getItem("jv-catch-record"), 10);
+      return Number.isFinite(v) ? v : 0;
+    } catch {
+      return 0;
+    }
+  })();
+  const lockedMsg = document.querySelector(".cert-locked-msg");
+  if (lockedMsg && bestScore > 0) {
+    const need = Math.max(0, CERT_MIN - bestScore);
+    const extra = document.createElement("p");
+    extra.style.marginTop = "12px";
+    extra.style.fontWeight = "700";
+    extra.style.color = "var(--accent)";
+    extra.textContent =
+      need === 0
+        ? "✅ You have the score! Reload to unlock. / ¡Tienes la puntuación! Recarga para desbloquear."
+        : `🎯 Your best: ${bestScore} pts. Need ${need} more. / Tu mejor: ${bestScore} pts. Faltan ${need}.`;
+    lockedMsg.appendChild(extra);
+  }
 }
 
 document.fonts.ready.then(update);

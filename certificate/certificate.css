@@ -57,6 +57,59 @@ canvas {
   background: var(--surface);
   line-height: 1.6;
 }
+/* Locked state: animated border and lock icon */
+#cert-locked {
+  text-align: center;
+  padding: 32px 16px;
+}
+
+#cert-locked .btn {
+  margin-top: 16px;
+}
+
+.cert-locked-msg {
+  position: relative;
+  animation: lock-breathe 2.5s ease-in-out infinite;
+}
+
+.cert-locked-msg::before {
+  content: "🔒";
+  display: block;
+  font-size: 48px;
+  margin-bottom: 16px;
+  animation: lock-shake 2s ease-in-out infinite;
+}
+
+@keyframes lock-breathe {
+  0%,
+  100% {
+    border-color: var(--border);
+    box-shadow: none;
+  }
+  50% {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(255, 214, 10, 0.3);
+  }
+}
+
+@keyframes lock-shake {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-8deg);
+  }
+  40% {
+    transform: rotate(8deg);
+  }
+  60% {
+    transform: rotate(-5deg);
+  }
+  80% {
+    transform: rotate(5deg);
+  }
+}
 @media (max-width: 700px) {
   form {
     grid-template-columns: 1fr;
